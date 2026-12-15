@@ -1,0 +1,83 @@
+# PerpAlpha 1-10w USD 三所实战配置模板（Binance + Bybit + OKX）
+# 使用方式：复制为 local.yaml，修改 total_capital_usd 后执行 Phase 1 验毒与模拟浸泡
+
+portfolio:
+  profile_name: "perp_alpha_3venue_v1"
+  total_capital_usd: 30000.0        # 支持 10,000 - 100,000 USD 线性缩放
+  # 资金三所预分配：避免极端行情跨所转账拥堵
+  venue_allocation:
+    binance: 0.34                   # 主战场：CTA 流动性最优 + 跨所套利一腿
+    bybit: 0.33                     # UTA 统一账户：期现套息（~1.1x 占用）+ 跨所套利一腿
+    okx: 0.33                       # 跨币种保证金：期现套息 + 跨所套利一腿
+
+  # 双核资金预算（总计 1.00）
+  strategy_budget:
+    carry_engine: 0.60              # 核心1：Delta-Neutral 资金费套息（跨所永续 + UTA 期现）
+    cta_engine: 0.40                # 核心2：低频 12h 纯数学多空 CTA
+
+risk:
+  kill_switch_file: ".runtime/KILL_SWITCH"
+  max_daily_drawdown_pct: 3.5       # 组合单日最大回撤 3.5% 强制停开新仓
+  max_portfolio_gross_leverage: 2.2 # 组合总名义杠杆硬顶
+  cta_hard_leverage_cap: 2.0        # CTA 方向腿严格 <= 2x
+  carry_leg_leverage_cap: 3.0       # Carry 单腿逐仓 <= 3x（强平距 > 30%）
+  min_liq_stop_buffer_ratio: 2.2    # 强平距 / 止损距 >= 2.2x
+  require_no_withdrawal_scope: true # 启动前强制核验三所 API Key 无提币权限
+  reconcile_interval_sec: 30        # 私有 WS + 周期 REST 对账间隔
+  margin_health_warning_mmr: 0.45   # 任一交易所维持保证金率达 45% 自动双腿降仓
+
+carry:
+  # 模式 1：跨所永续资金费套利（双边 Maker 成本仅 ~6-8 bps，牛熊通吃）
+  cross_venue_perp:
+    enabled: true
+    min_net_apy_pct: 12.0           # 扣除 2x 换手摊销后的最低入场净年化
+    exit_net_apy_pct: 2.0           # 净年化跌破 2% 且持有满 min_hold_hours 后离场
+    min_hold_hours: 24.0
+    max_open_pairs: 4
+    per_pair_capital_pct: 0.15      # 单对最多占 Carry 预算的 15%
+    maker_fee_bps_per_leg: 2.0      # VIP0 永续 Maker 2bps
+    estimated_slippage_bps: 2.0
+    legging_hedge_timeout_sec: 8.0  # 一腿成交后另一腿超过 8s 未成立即 IOC/市价拉平
+
+  # 模式 2：Bybit UTA / OKX 跨币种统一账户期现套息（资金占用 ~1.1x）
+  uta_spot_perp:
+    enabled: true
+    venues: ["bybit", "okx"]
+    capital_multiplier: 1.12        # 统一账户抵押模式，显著优于经典 1.5x
+    min_net_apy_pct: 10.0           # 跑赢无风险 USDT 收益（~4.5%）+ 安全垫
+    exit_funding_8h_dec: 0.00002    # 资金费率连续转平/转负即优雅退场
+    roundtrip_cost_bps: 14.0        # 统一账户现货 Maker + 永续 Maker 估算
+    max_open_pairs: 3
+
+cta:
+  frozen_version: "perp_alpha_cta_v4_1_24h_202612"
+  execution_venue: "binance"        # 主执行所（流动性最深，备选 bybit）
+  universe:
+    - BTCUSDT
+    - ETHUSDT
+    - SOLUSDT
+    - BNBUSDT
+    - XRPUSDT
+    - DOGEUSDT
+    - LINKUSDT
+    - AVAXUSDT
+    - SUIUSDT
+    - ADAUSDT
+    - LTCUSDT
+    - AAVEUSDT
+  interval: "1h"
+  rebalance_bars: 24                # 每 24h（日频）调仓，大幅压低年换手至 <60x
+  target_vol_ann: 0.22              # 22% 年化目标波动率（实盘舒适回撤区）
+  min_gross_leverage: 0.20
+  max_gross_leverage: 1.60
+  max_single_weight: 0.20           # 单币种最高 20% 权重
+  response_mode: "man_ahl_bell"     # Man AHL (2015) 钟形防暴拉过热
+  gp_fee_bps_one_way: 8.0           # Gârleanu-Pedersen (2013) 强平滑防震荡磨损
+  no_trade_band: 0.10
+  use_true_ledoit_wolf: true        # 真 Ledoit-Wolf (2004) 组合波动率目标
+  maker_chase_timeout_sec: 45       # 挂 Post-Only 追价 45s，省 60% 手续费
+
+alerts:
+  telegram_enabled: false           # Phase 2 填入 Bot Token & Chat ID
+  daily_report_utc_hour: 0
+  drift_alert_slippage_mult: 1.5

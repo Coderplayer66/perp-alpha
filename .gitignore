@@ -1,0 +1,26 @@
+# Runtime, secrets & local state (NEVER commit!)
+.runtime/
+*.sqlite3
+*.sqlite3-wal
+*.sqlite3-shm
+*.pqv
+*.pqkey
+*.pem
+*.key
+.env
+*.env
+
+# Python / build / IDE
+.venv/
+venv/
+__pycache__/
+*.py[cod]
+*.egg-info/
+dist/
+build/
+.pytest_cache/
+.ruff_cache/
+.DS_Store
+
+# Internal agent handoff notes
+HANDOFF*.md

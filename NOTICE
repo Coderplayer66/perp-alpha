@@ -1,0 +1,15 @@
+PerpAlpha — 3-Venue Crypto Perpetuals Quantitative Research & Paper Execution Engine
+
+This project is licensed under the Apache License, Version 2.0 (see LICENSE).
+
+Third-Party & Upstream Attributions:
+- Selected low-level security and exchange protocol primitives under
+  `src/perp_alpha/vendor_prism/` (SovereignVault, API scope auditor, HMAC audit chain,
+  Binance/Bybit/OKX signing protocol, and pure-Python RFC 6455 WebSocket primitives)
+  were surgically extracted and decoupled from PrismQuant
+  (https://github.com/Alan-su712/PrismQuant), licensed under the Apache License, Version 2.0.
+- All quantitative strategy cores (analytical Ledoit-Wolf shrinkage, 365-day DSR &
+  behavioral perturbation anti-lookahead verifier, low-turnover CTA v4.1, cross-venue
+  Carry scanner & dual-leg legging-recovery executor, SQLite WAL idempotent order store,
+  MakerChaser, Stop-Order Watchdog reconciler, Bybit/OKX private WS parsers, and
+  read-only public visual dashboard) are independently engineered for PerpAlpha.

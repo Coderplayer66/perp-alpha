@@ -1,0 +1,39 @@
+services:
+  perp-alpha:
+    build: .
+    container_name: perp-alpha-daemon
+    restart: unless-stopped
+    env_file:
+      - path: ./.runtime/tg.env
+        required: false
+    volumes:
+      - ./config:/app/config:ro
+      - ./.runtime:/app/.runtime
+    environment:
+      - TZ=UTC
+    logging:
+      driver: json-file
+      options:
+        max-size: "20m"
+        max-file: "5"
+
+  perp-alpha-dashboard:
+    build: .
+    container_name: perp-alpha-dashboard
+    restart: unless-stopped
+    # Strictly loopback-only on VPS host by default! Access via SSH port forwarding:
+    # ssh -N -L 18780:127.0.0.1:8780 -i ~/.ssh/<your_key>.pem azureuser@<YOUR_VPS_IP>
+    # For public read-only HTTPS hosting, use `docker-compose.public.yml` with Caddy!
+    ports:
+      - "127.0.0.1:8780:8780"
+    command: ["python3", "-m", "perp_alpha.dashboard.server", "--host", "0.0.0.0", "--port", "8780", "--read-only"]
+    volumes:
+      - ./config:/app/config:ro
+      - ./.runtime:/app/.runtime
+    environment:
+      - TZ=UTC
+    logging:
+      driver: json-file
+      options:
+        max-size: "10m"
+        max-file: "3"

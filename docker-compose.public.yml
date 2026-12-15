@@ -1,0 +1,30 @@
+# Public Read-Only HTTPS Showcase Overlay
+# Usage on VPS (after setting Azure DNS label + opening TCP 80/443 in NSG & ufw):
+#   echo "PUBLIC_DOMAIN=<your-label>.southafricanorth.cloudapp.azure.com" > .runtime/public.env
+#   docker compose -f docker-compose.yml -f docker-compose.public.yml --env-file .runtime/public.env up -d --build
+
+services:
+  perp-alpha-dashboard:
+    # Enforce strict read-only public mode (POST /api/kill returns 403)
+    command: ["python3", "-m", "perp_alpha.dashboard.server", "--host", "0.0.0.0", "--port", "8780", "--read-only"]
+
+  caddy:
+    image: caddy:2-alpine
+    container_name: perp-alpha-caddy
+    restart: unless-stopped
+    depends_on:
+      - perp-alpha-dashboard
+    ports:
+      - "80:80"
+      - "443:443"
+    environment:
+      - PUBLIC_DOMAIN=${PUBLIC_DOMAIN}
+    volumes:
+      - ./deploy/caddy/Caddyfile:/etc/caddy/Caddyfile:ro
+      - ./.runtime/caddy_data:/data
+      - ./.runtime/caddy_config:/config
+    logging:
+      driver: json-file
+      options:
+        max-size: "10m"
+        max-file: "3"

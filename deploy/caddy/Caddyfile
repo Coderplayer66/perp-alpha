@@ -1,0 +1,22 @@
+# PerpAlpha Public Read-Only Dashboard — Automatic HTTPS via Caddy
+# Set PUBLIC_DOMAIN in .runtime/public.env (e.g., perp-alpha.southafricanorth.cloudapp.azure.com)
+
+{$PUBLIC_DOMAIN} {
+    encode gzip zstd
+
+    # Defense-in-depth: block all non-GET/HEAD requests at the reverse proxy layer
+    @blocked_methods {
+        not method GET HEAD
+    }
+    respond @blocked_methods "Read-only public telemetry dashboard" 403
+
+    header {
+        Strict-Transport-Security "max-age=31536000; includeSubDomains"
+        X-Content-Type-Options "nosniff"
+        X-Frame-Options "DENY"
+        Referrer-Policy "no-referrer"
+        -Server
+    }
+
+    reverse_proxy perp-alpha-dashboard:8780
+}
