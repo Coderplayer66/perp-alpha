@@ -23,6 +23,11 @@ import yaml
 
 from perp_alpha.data.market_fetcher import fetch_funding_snapshot_3venues
 from perp_alpha.execution.carry_executor import DualLegCarryExecutor
+from perp_alpha.execution.quant_guard_client import (
+    GuardedExecutionBridge,
+    QuantGuardClient,
+    QuantGuardConfig,
+)
 from perp_alpha.execution.reconciler import (
     ExchangePosition,
     ExchangeStopOrder,
@@ -52,8 +57,9 @@ class PerpAlphaRunner:
         config: Mapping[str, Any],
         runtime_dir: Path,
         live_mode: bool = False,
-        bridge: ThreeVenueExecutionBridge | None = None,
+        bridge: ThreeVenueExecutionBridge | GuardedExecutionBridge | None = None,
         telegram: TelegramController | None = None,
+        quant_guard_config: QuantGuardConfig | None = None,
     ) -> None:
         self.config = dict(config)
         self.runtime_dir = Path(runtime_dir)
@@ -61,18 +67,68 @@ class PerpAlphaRunner:
         self.live_mode = bool(live_mode)
         self.kill_switch_path = self.runtime_dir / "KILL_SWITCH"
         self.store = ExecutionStateStore(self.runtime_dir / "perp_alpha.sqlite3")
-        self.bridge = bridge or ThreeVenueExecutionBridge(
-            kill_switch_path=self.kill_switch_path,
-            dry_run=(not self.live_mode),
-        )
+        self.telegram = telegram or self._init_telegram_from_env()
+
+        if bridge is not None:
+            self.bridge: Any = bridge
+        else:
+            inner = ThreeVenueExecutionBridge(
+                kill_switch_path=self.kill_switch_path,
+                dry_run=(not self.live_mode),
+            )
+            qg_cfg = quant_guard_config or self._init_quant_guard_from_config(self.config)
+            if qg_cfg is not None:
+                self.bridge = GuardedExecutionBridge(
+                    client=QuantGuardClient(qg_cfg),
+                    kill_switch_path=self.kill_switch_path,
+                    inner_bridge=inner,
+                    max_leverage=inner.max_leverage,
+                    on_hitl_hold=self._notify_hitl_hold,
+                )
+            else:
+                self.bridge = inner
+
         self.carry_executor = DualLegCarryExecutor(
             store=self.store,
             place_order_fn=self.bridge.place_carry_leg_order,
         )
-        self.telegram = telegram or self._init_telegram_from_env()
         self._stop_requested = False
         self._cycles_completed = 0
         self._last_daily_report_date = ""
+
+    @staticmethod
+    def _init_quant_guard_from_config(config: Mapping[str, Any]) -> QuantGuardConfig | None:
+        """Opt-in QuantGuard switch (default OFF). Requires explicit `quant_guard.enabled: true`
+        in YAML or `QUANT_GUARD_ENABLED=1` env var, plus a non-empty bearer token.
+        """
+        qg_raw = config.get("quant_guard") if isinstance(config.get("quant_guard"), Mapping) else {}
+        env_flag = os.environ.get("QUANT_GUARD_ENABLED", "").strip().lower() in {"1", "true", "yes"}
+        cfg_enabled = bool(qg_raw.get("enabled", False)) if qg_raw else False
+        if not (cfg_enabled or env_flag):
+            return None
+
+        url = (os.environ.get("QUANT_GUARD_URL", "").strip() or str(qg_raw.get("base_url", "")).strip())
+        token_env_name = str(qg_raw.get("token_env", "QUANT_GUARD_TOKEN")).strip() or "QUANT_GUARD_TOKEN"
+        token = os.environ.get(token_env_name, "").strip()
+        if not url or not token:
+            raise RuntimeError(
+                f"QuantGuard enabled in config, but missing URL or bearer token env '{token_env_name}' (fail-closed)."
+            )
+        mode = str(os.environ.get("QUANT_GUARD_MODE", "") or qg_raw.get("mode", "gateway_execute")).strip().lower()
+        timeout_sec = float(qg_raw.get("timeout_sec", 4.0))
+        return QuantGuardConfig(
+            base_url=url,
+            bearer_token=token,
+            timeout_sec=timeout_sec,
+            mode=mode,  # type: ignore[arg-type]
+        )
+
+    def _notify_hitl_hold(self, decision: dict[str, Any]) -> None:
+        if self.telegram is None or not hasattr(self.telegram, "send_alert"):
+            return
+        prop_id = decision.get("proposal_id", "")
+        msg = decision.get("message", "Order held for human TOTP approval")
+        self.telegram.send_alert(f"[QuantGuard HITL] Proposal {prop_id}: {msg}")
 
     def _init_telegram_from_env(self) -> TelegramController | None:
         token = os.environ.get("PERP_ALPHA_TG_TOKEN", "").strip()
@@ -187,6 +243,10 @@ class PerpAlphaRunner:
             funding_matrix.append(row)
         funding_matrix.sort(key=lambda r: r["spread_apy"], reverse=True)
 
+        hold_events: list[dict[str, Any]] = []
+        if hasattr(self.bridge, "reconcile_pending_holds"):
+            hold_events = self.bridge.reconcile_pending_holds()
+
         self._cycles_completed += 1
         cycle_summary = {
             "ts_utc": now_iso,
@@ -198,6 +258,7 @@ class PerpAlphaRunner:
             "missing_stops": len(rec.missing_stops),
             "stops_repaired": len(rec.stops_repaired),
             "margin_warnings": rec.margin_warnings,
+            "quant_guard_holds_reconciled": hold_events,
             "eligible_carry_opps": [o.__dict__ for o in opps[:5]],
             "funding_matrix": funding_matrix[:15],
         }

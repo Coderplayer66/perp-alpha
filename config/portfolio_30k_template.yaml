@@ -81,3 +81,10 @@ alerts:
   telegram_enabled: false           # Phase 2 填入 Bot Token & Chat ID
   daily_report_utc_hour: 0
   drift_alert_slippage_mult: 1.5
+
+quant_guard:
+  enabled: false                    # 默认关闭；联调时显式设为 true 并设置 QUANT_GUARD_TOKEN 环境变量
+  base_url: "http://127.0.0.1:8790"
+  mode: "gateway_execute"           # 仅使用 gateway_execute（由 QuantGuard 自取行情并执行）
+  token_env: "QUANT_GUARD_TOKEN"
+  timeout_sec: 4.0
