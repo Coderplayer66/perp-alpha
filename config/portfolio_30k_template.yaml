@@ -87,4 +87,4 @@ quant_guard:
   base_url: "http://127.0.0.1:8790"
   mode: "gateway_execute"           # 仅使用 gateway_execute（由 QuantGuard 自取行情并执行）
   token_env: "QUANT_GUARD_TOKEN"
-  timeout_sec: 4.0
+  timeout_sec: 15.0                 # 预留网关服务端实时拉取交易所行情的延迟窗口

@@ -497,6 +497,8 @@ class TestQuantGuardClientIntegration(unittest.TestCase):
     def test_runner_daemon_switch_default_off_and_fail_closed(self) -> None:
         tpl_cfg = load_portfolio_config(ROOT / "config" / "portfolio_30k_template.yaml")
         self.assertFalse(tpl_cfg["quant_guard"]["enabled"])
+        self.assertGreaterEqual(float(tpl_cfg["quant_guard"]["timeout_sec"]), 15.0)
+        self.assertGreaterEqual(QuantGuardConfig().timeout_sec, 15.0)
 
         # Default OFF: even if URL & TOKEN exist in env, runner stays on ThreeVenueExecutionBridge
         with patch.dict(

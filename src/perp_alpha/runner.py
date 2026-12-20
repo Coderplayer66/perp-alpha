@@ -115,7 +115,7 @@ class PerpAlphaRunner:
                 f"QuantGuard enabled in config, but missing URL or bearer token env '{token_env_name}' (fail-closed)."
             )
         mode = str(os.environ.get("QUANT_GUARD_MODE", "") or qg_raw.get("mode", "gateway_execute")).strip().lower()
-        timeout_sec = float(qg_raw.get("timeout_sec", 4.0))
+        timeout_sec = float(qg_raw.get("timeout_sec", 15.0))
         return QuantGuardConfig(
             base_url=url,
             bearer_token=token,

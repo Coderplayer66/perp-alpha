@@ -38,7 +38,7 @@ def _redact(text: str, token: str) -> str:
 class QuantGuardConfig:
     base_url: str = "http://127.0.0.1:8790"
     bearer_token: str = field(default="", repr=False)
-    timeout_sec: float = 4.0
+    timeout_sec: float = 15.0
     mode: Literal["gateway_execute", "pretrade_gate"] = "gateway_execute"
     allow_unsafe_pretrade_gate: bool = False
     default_stop_loss_pct: float = 3.5
