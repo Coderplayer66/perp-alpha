@@ -1,0 +1,6015 @@
+{
+  "server_utc": "2026-12-26T21:20:03+00:00",
+  "read_only": true,
+  "mode": "PAPER",
+  "kill_switch": {
+    "active": false,
+    "reason": ""
+  },
+  "portfolio": {
+    "profile_name": "perp_alpha_3venue_v1",
+    "total_capital_usd": 30000.0,
+    "venue_allocation": {
+      "binance": 0.34,
+      "bybit": 0.33,
+      "okx": 0.33
+    },
+    "strategy_budget": {
+      "carry_engine": 0.6,
+      "cta_engine": 0.4
+    }
+  },
+  "risk": {
+    "kill_switch_file": ".runtime/KILL_SWITCH",
+    "max_daily_drawdown_pct": 3.5,
+    "max_portfolio_gross_leverage": 2.2,
+    "cta_hard_leverage_cap": 2.0,
+    "carry_leg_leverage_cap": 3.0,
+    "min_liq_stop_buffer_ratio": 2.2,
+    "require_no_withdrawal_scope": true,
+    "reconcile_interval_sec": 30,
+    "margin_health_warning_mmr": 0.45
+  },
+  "cta_config": {
+    "frozen_version": "perp_alpha_cta_v4_1_24h_202612",
+    "execution_venue": "binance",
+    "universe": [
+      "BTCUSDT",
+      "ETHUSDT",
+      "SOLUSDT",
+      "BNBUSDT",
+      "XRPUSDT",
+      "DOGEUSDT",
+      "LINKUSDT",
+      "AVAXUSDT",
+      "SUIUSDT",
+      "ADAUSDT",
+      "LTCUSDT",
+      "AAVEUSDT"
+    ],
+    "interval": "1h",
+    "rebalance_bars": 24,
+    "target_vol_ann": 0.22,
+    "min_gross_leverage": 0.2,
+    "max_gross_leverage": 1.6,
+    "max_single_weight": 0.2,
+    "response_mode": "man_ahl_bell",
+    "gp_fee_bps_one_way": 8.0,
+    "no_trade_band": 0.1,
+    "use_true_ledoit_wolf": true,
+    "maker_chase_timeout_sec": 45
+  },
+  "soak": {
+    "db_exists": true,
+    "total_events": 30351,
+    "error_events": 4,
+    "funding_fetch_errors": 4,
+    "latest_cycle": {
+      "ts_utc": "2026-12-26T20:59:32+00:00",
+      "mode": "PAPER",
+      "cycle": 29794,
+      "kill_switch_active": false,
+      "reconcile_ok": true,
+      "position_drifts": 0,
+      "missing_stops": 0,
+      "stops_repaired": 0,
+      "margin_warnings": [],
+      "eligible_carry_opps": [
+        {
+          "symbol": "ADAUSDT",
+          "mode": "CROSS_VENUE_PERP",
+          "long_venue": "binance",
+          "short_venue": "okx",
+          "gross_apy_pct": 29.03,
+          "amortized_cost_apy_pct": 9.0,
+          "net_apy_on_capital_pct": 20.03,
+          "basis_spread_bps": -15.65,
+          "score": 20.03
+        }
+      ],
+      "funding_matrix": [
+        {
+          "symbol": "ADAUSDT",
+          "binance_apy": -25.41,
+          "bybit_apy": -3.38,
+          "okx_apy": 3.62,
+          "mark_price": 0.1278,
+          "spread_apy": 29.03
+        },
+        {
+          "symbol": "SUIUSDT",
+          "binance_apy": -4.9,
+          "bybit_apy": 10.95,
+          "okx_apy": 7.85,
+          "mark_price": 0.572,
+          "spread_apy": 15.85
+        },
+        {
+          "symbol": "SOLUSDT",
+          "binance_apy": 4.6,
+          "bybit_apy": -6.35,
+          "okx_apy": -8.25,
+          "mark_price": 60.29,
+          "spread_apy": 12.85
+        },
+        {
+          "symbol": "AAVEUSDT",
+          "binance_apy": -7.42,
+          "bybit_apy": -10.09,
+          "okx_apy": -20.04,
+          "mark_price": 94.38,
+          "spread_apy": 12.62
+        },
+        {
+          "symbol": "BNBUSDT",
+          "binance_apy": 0.0,
+          "bybit_apy": 10.95,
+          "okx_apy": 2.14,
+          "mark_price": 467.2513,
+          "spread_apy": 10.95
+        },
+        {
+          "symbol": "AVAXUSDT",
+          "binance_apy": -13.26,
+          "bybit_apy": -3.42,
+          "okx_apy": -10.22,
+          "mark_price": 5.744,
+          "spread_apy": 9.84
+        },
+        {
+          "symbol": "LTCUSDT",
+          "binance_apy": -2.67,
+          "bybit_apy": -0.6,
+          "okx_apy": 4.82,
+          "mark_price": 42.22,
+          "spread_apy": 7.49
+        },
+        {
+          "symbol": "LINKUSDT",
+          "binance_apy": -3.01,
+          "bybit_apy": 4.37,
+          "okx_apy": 3.2,
+          "mark_price": 7.836,
+          "spread_apy": 7.38
+        },
+        {
+          "symbol": "XRPUSDT",
+          "binance_apy": 7.33,
+          "bybit_apy": 10.95,
+          "okx_apy": 5.76,
+          "mark_price": 0.8068,
+          "spread_apy": 5.19
+        },
+        {
+          "symbol": "DOGEUSDT",
+          "binance_apy": 9.47,
+          "bybit_apy": 5.3,
+          "okx_apy": 6.74,
+          "mark_price": 0.0492,
+          "spread_apy": 4.17
+        },
+        {
+          "symbol": "BTCUSDT",
+          "binance_apy": 3.99,
+          "bybit_apy": 1.07,
+          "okx_apy": 0.01,
+          "mark_price": 49412.9,
+          "spread_apy": 3.98
+        },
+        {
+          "symbol": "ETHUSDT",
+          "binance_apy": 3.54,
+          "bybit_apy": 1.43,
+          "okx_apy": 1.34,
+          "mark_price": 1578.92,
+          "spread_apy": 2.2
+        }
+      ]
+    },
+    "cycle_series": [
+      {
+        "ts_utc": "2026-12-26T20:37:58+00:00",
+        "cycle": 29755,
+        "reconcile_ok": true,
+        "opp_count": 1,
+        "top_net_apy_pct": 23.13,
+        "drifts": 0
+      },
+      {
+        "ts_utc": "2026-12-26T20:38:28+00:00",
+        "cycle": 29756,
+        "reconcile_ok": true,
+        "opp_count": 1,
+        "top_net_apy_pct": 23.13,
+        "drifts": 0
+      },
+      {
+        "ts_utc": "2026-12-26T20:39:03+00:00",
+        "cycle": 29757,
+        "reconcile_ok": true,
+        "opp_count": 1,
+        "top_net_apy_pct": 22.6,
+        "drifts": 0
+      },
+      {
+        "ts_utc": "2026-12-26T20:39:33+00:00",
+        "cycle": 29758,
+        "reconcile_ok": true,
+        "opp_count": 1,
+        "top_net_apy_pct": 22.6,
+        "drifts": 0
+      },
+      {
+        "ts_utc": "2026-12-26T20:40:10+00:00",
+        "cycle": 29759,
+        "reconcile_ok": true,
+        "opp_count": 1,
+        "top_net_apy_pct": 23.95,
+        "drifts": 0
+      },
+      {
+        "ts_utc": "2026-12-26T20:40:40+00:00",
+        "cycle": 29760,
+        "reconcile_ok": true,
+        "opp_count": 1,
+        "top_net_apy_pct": 23.95,
+        "drifts": 0
+      },
+      {
+        "ts_utc": "2026-12-26T20:41:16+00:00",
+        "cycle": 29761,
+        "reconcile_ok": true,
+        "opp_count": 1,
+        "top_net_apy_pct": 22.17,
+        "drifts": 0
+      },
+      {
+        "ts_utc": "2026-12-26T20:41:46+00:00",
+        "cycle": 29762,
+        "reconcile_ok": true,
+        "opp_count": 1,
+        "top_net_apy_pct": 22.17,
+        "drifts": 0
+      },
+      {
+        "ts_utc": "2026-12-26T20:42:23+00:00",
+        "cycle": 29763,
+        "reconcile_ok": true,
+        "opp_count": 1,
+        "top_net_apy_pct": 23.45,
+        "drifts": 0
+      },
+      {
+        "ts_utc": "2026-12-26T20:42:53+00:00",
+        "cycle": 29764,
+        "reconcile_ok": true,
+        "opp_count": 1,
+        "top_net_apy_pct": 23.45,
+        "drifts": 0
+      },
+      {
+        "ts_utc": "2026-12-26T20:43:28+00:00",
+        "cycle": 29765,
+        "reconcile_ok": true,
+        "opp_count": 1,
+        "top_net_apy_pct": 22.45,
+        "drifts": 0
+      },
+      {
+        "ts_utc": "2026-12-26T20:43:58+00:00",
+        "cycle": 29766,
+        "reconcile_ok": true,
+        "opp_count": 1,
+        "top_net_apy_pct": 22.45,
+        "drifts": 0
+      },
+      {
+        "ts_utc": "2026-12-26T20:44:36+00:00",
+        "cycle": 29767,
+        "reconcile_ok": true,
+        "opp_count": 1,
+        "top_net_apy_pct": 19.39,
+        "drifts": 0
+      },
+      {
+        "ts_utc": "2026-12-26T20:45:06+00:00",
+        "cycle": 29768,
+        "reconcile_ok": true,
+        "opp_count": 1,
+        "top_net_apy_pct": 19.39,
+        "drifts": 0
+      },
+      {
+        "ts_utc": "2026-12-26T20:45:41+00:00",
+        "cycle": 29769,
+        "reconcile_ok": true,
+        "opp_count": 1,
+        "top_net_apy_pct": 23.99,
+        "drifts": 0
+      },
+      {
+        "ts_utc": "2026-12-26T20:46:11+00:00",
+        "cycle": 29770,
+        "reconcile_ok": true,
+        "opp_count": 1,
+        "top_net_apy_pct": 23.99,
+        "drifts": 0
+      },
+      {
+        "ts_utc": "2026-12-26T20:46:47+00:00",
+        "cycle": 29771,
+        "reconcile_ok": true,
+        "opp_count": 1,
+        "top_net_apy_pct": 22.33,
+        "drifts": 0
+      },
+      {
+        "ts_utc": "2026-12-26T20:47:17+00:00",
+        "cycle": 29772,
+        "reconcile_ok": true,
+        "opp_count": 1,
+        "top_net_apy_pct": 22.33,
+        "drifts": 0
+      },
+      {
+        "ts_utc": "2026-12-26T20:47:54+00:00",
+        "cycle": 29773,
+        "reconcile_ok": true,
+        "opp_count": 1,
+        "top_net_apy_pct": 20.53,
+        "drifts": 0
+      },
+      {
+        "ts_utc": "2026-12-26T20:48:24+00:00",
+        "cycle": 29774,
+        "reconcile_ok": true,
+        "opp_count": 1,
+        "top_net_apy_pct": 20.53,
+        "drifts": 0
+      },
+      {
+        "ts_utc": "2026-12-26T20:49:01+00:00",
+        "cycle": 29775,
+        "reconcile_ok": true,
+        "opp_count": 1,
+        "top_net_apy_pct": 22.63,
+        "drifts": 0
+      },
+      {
+        "ts_utc": "2026-12-26T20:49:31+00:00",
+        "cycle": 29776,
+        "reconcile_ok": true,
+        "opp_count": 1,
+        "top_net_apy_pct": 22.63,
+        "drifts": 0
+      },
+      {
+        "ts_utc": "2026-12-26T20:50:09+00:00",
+        "cycle": 29777,
+        "reconcile_ok": true,
+        "opp_count": 1,
+        "top_net_apy_pct": 22.82,
+        "drifts": 0
+      },
+      {
+        "ts_utc": "2026-12-26T20:50:39+00:00",
+        "cycle": 29778,
+        "reconcile_ok": true,
+        "opp_count": 1,
+        "top_net_apy_pct": 22.82,
+        "drifts": 0
+      },
+      {
+        "ts_utc": "2026-12-26T20:51:14+00:00",
+        "cycle": 29779,
+        "reconcile_ok": true,
+        "opp_count": 1,
+        "top_net_apy_pct": 22.89,
+        "drifts": 0
+      },
+      {
+        "ts_utc": "2026-12-26T20:51:44+00:00",
+        "cycle": 29780,
+        "reconcile_ok": true,
+        "opp_count": 1,
+        "top_net_apy_pct": 22.89,
+        "drifts": 0
+      },
+      {
+        "ts_utc": "2026-12-26T20:52:20+00:00",
+        "cycle": 29781,
+        "reconcile_ok": true,
+        "opp_count": 1,
+        "top_net_apy_pct": 22.31,
+        "drifts": 0
+      },
+      {
+        "ts_utc": "2026-12-26T20:52:50+00:00",
+        "cycle": 29782,
+        "reconcile_ok": true,
+        "opp_count": 1,
+        "top_net_apy_pct": 22.31,
+        "drifts": 0
+      },
+      {
+        "ts_utc": "2026-12-26T20:53:26+00:00",
+        "cycle": 29783,
+        "reconcile_ok": true,
+        "opp_count": 1,
+        "top_net_apy_pct": 23.38,
+        "drifts": 0
+      },
+      {
+        "ts_utc": "2026-12-26T20:53:56+00:00",
+        "cycle": 29784,
+        "reconcile_ok": true,
+        "opp_count": 1,
+        "top_net_apy_pct": 23.38,
+        "drifts": 0
+      },
+      {
+        "ts_utc": "2026-12-26T20:54:33+00:00",
+        "cycle": 29785,
+        "reconcile_ok": true,
+        "opp_count": 2,
+        "top_net_apy_pct": 20.3,
+        "drifts": 0
+      },
+      {
+        "ts_utc": "2026-12-26T20:55:03+00:00",
+        "cycle": 29786,
+        "reconcile_ok": true,
+        "opp_count": 2,
+        "top_net_apy_pct": 20.3,
+        "drifts": 0
+      },
+      {
+        "ts_utc": "2026-12-26T20:55:38+00:00",
+        "cycle": 29787,
+        "reconcile_ok": true,
+        "opp_count": 2,
+        "top_net_apy_pct": 25.41,
+        "drifts": 0
+      },
+      {
+        "ts_utc": "2026-12-26T20:56:08+00:00",
+        "cycle": 29788,
+        "reconcile_ok": true,
+        "opp_count": 2,
+        "top_net_apy_pct": 25.41,
+        "drifts": 0
+      },
+      {
+        "ts_utc": "2026-12-26T20:56:47+00:00",
+        "cycle": 29789,
+        "reconcile_ok": true,
+        "opp_count": 1,
+        "top_net_apy_pct": 20.67,
+        "drifts": 0
+      },
+      {
+        "ts_utc": "2026-12-26T20:57:17+00:00",
+        "cycle": 29790,
+        "reconcile_ok": true,
+        "opp_count": 1,
+        "top_net_apy_pct": 20.67,
+        "drifts": 0
+      },
+      {
+        "ts_utc": "2026-12-26T20:57:54+00:00",
+        "cycle": 29791,
+        "reconcile_ok": true,
+        "opp_count": 2,
+        "top_net_apy_pct": 21.52,
+        "drifts": 0
+      },
+      {
+        "ts_utc": "2026-12-26T20:58:24+00:00",
+        "cycle": 29792,
+        "reconcile_ok": true,
+        "opp_count": 2,
+        "top_net_apy_pct": 21.52,
+        "drifts": 0
+      },
+      {
+        "ts_utc": "2026-12-26T20:59:02+00:00",
+        "cycle": 29793,
+        "reconcile_ok": true,
+        "opp_count": 1,
+        "top_net_apy_pct": 20.03,
+        "drifts": 0
+      },
+      {
+        "ts_utc": "2026-12-26T20:59:32+00:00",
+        "cycle": 29794,
+        "reconcile_ok": true,
+        "opp_count": 1,
+        "top_net_apy_pct": 20.03,
+        "drifts": 0
+      }
+    ]
+  },
+  "funding_matrix": [
+    {
+      "symbol": "ADAUSDT",
+      "binance_apy": -25.41,
+      "bybit_apy": -3.38,
+      "okx_apy": 3.62,
+      "mark_price": 0.1278,
+      "spread_apy": 29.03
+    },
+    {
+      "symbol": "SUIUSDT",
+      "binance_apy": -4.9,
+      "bybit_apy": 10.95,
+      "okx_apy": 7.85,
+      "mark_price": 0.572,
+      "spread_apy": 15.85
+    },
+    {
+      "symbol": "SOLUSDT",
+      "binance_apy": 4.6,
+      "bybit_apy": -6.35,
+      "okx_apy": -8.25,
+      "mark_price": 60.29,
+      "spread_apy": 12.85
+    },
+    {
+      "symbol": "AAVEUSDT",
+      "binance_apy": -7.42,
+      "bybit_apy": -10.09,
+      "okx_apy": -20.04,
+      "mark_price": 94.38,
+      "spread_apy": 12.62
+    },
+    {
+      "symbol": "BNBUSDT",
+      "binance_apy": 0.0,
+      "bybit_apy": 10.95,
+      "okx_apy": 2.14,
+      "mark_price": 467.2513,
+      "spread_apy": 10.95
+    },
+    {
+      "symbol": "AVAXUSDT",
+      "binance_apy": -13.26,
+      "bybit_apy": -3.42,
+      "okx_apy": -10.22,
+      "mark_price": 5.744,
+      "spread_apy": 9.84
+    },
+    {
+      "symbol": "LTCUSDT",
+      "binance_apy": -2.67,
+      "bybit_apy": -0.6,
+      "okx_apy": 4.82,
+      "mark_price": 42.22,
+      "spread_apy": 7.49
+    },
+    {
+      "symbol": "LINKUSDT",
+      "binance_apy": -3.01,
+      "bybit_apy": 4.37,
+      "okx_apy": 3.2,
+      "mark_price": 7.836,
+      "spread_apy": 7.38
+    },
+    {
+      "symbol": "XRPUSDT",
+      "binance_apy": 7.33,
+      "bybit_apy": 10.95,
+      "okx_apy": 5.76,
+      "mark_price": 0.8068,
+      "spread_apy": 5.19
+    },
+    {
+      "symbol": "DOGEUSDT",
+      "binance_apy": 9.47,
+      "bybit_apy": 5.3,
+      "okx_apy": 6.74,
+      "mark_price": 0.0492,
+      "spread_apy": 4.17
+    },
+    {
+      "symbol": "BTCUSDT",
+      "binance_apy": 3.99,
+      "bybit_apy": 1.07,
+      "okx_apy": 0.01,
+      "mark_price": 49412.9,
+      "spread_apy": 3.98
+    },
+    {
+      "symbol": "ETHUSDT",
+      "binance_apy": 3.54,
+      "bybit_apy": 1.43,
+      "okx_apy": 1.34,
+      "mark_price": 1578.92,
+      "spread_apy": 2.2
+    }
+  ],
+  "carry_opportunities": [
+    {
+      "symbol": "ADAUSDT",
+      "mode": "CROSS_VENUE_PERP",
+      "long_venue": "binance",
+      "short_venue": "okx",
+      "gross_apy_pct": 29.03,
+      "amortized_cost_apy_pct": 9.0,
+      "net_apy_on_capital_pct": 20.03,
+      "basis_spread_bps": -15.65,
+      "score": 20.03
+    }
+  ],
+  "active_carry_pairs": [],
+  "recent_orders": [],
+  "recent_events": [
+    {
+      "id": 30351,
+      "ts_utc": "2026-12-26T20:59:32.083+00:00",
+      "event_type": "RUNNER_CYCLE",
+      "severity": "INFO",
+      "payload": {
+        "ts_utc": "2026-12-26T20:59:32+00:00",
+        "mode": "PAPER",
+        "cycle": 29794,
+        "kill_switch_active": false,
+        "reconcile_ok": true,
+        "position_drifts": 0,
+        "missing_stops": 0,
+        "stops_repaired": 0,
+        "margin_warnings": [],
+        "eligible_carry_opps": [
+          {
+            "symbol": "ADAUSDT",
+            "mode": "CROSS_VENUE_PERP",
+            "long_venue": "binance",
+            "short_venue": "okx",
+            "gross_apy_pct": 29.03,
+            "amortized_cost_apy_pct": 9.0,
+            "net_apy_on_capital_pct": 20.03,
+            "basis_spread_bps": -15.65,
+            "score": 20.03
+          }
+        ],
+        "funding_matrix": [
+          {
+            "symbol": "ADAUSDT",
+            "binance_apy": -25.41,
+            "bybit_apy": -3.38,
+            "okx_apy": 3.62,
+            "mark_price": 0.1278,
+            "spread_apy": 29.03
+          },
+          {
+            "symbol": "SUIUSDT",
+            "binance_apy": -4.9,
+            "bybit_apy": 10.95,
+            "okx_apy": 7.85,
+            "mark_price": 0.572,
+            "spread_apy": 15.85
+          },
+          {
+            "symbol": "SOLUSDT",
+            "binance_apy": 4.6,
+            "bybit_apy": -6.35,
+            "okx_apy": -8.25,
+            "mark_price": 60.29,
+            "spread_apy": 12.85
+          },
+          {
+            "symbol": "AAVEUSDT",
+            "binance_apy": -7.42,
+            "bybit_apy": -10.09,
+            "okx_apy": -20.04,
+            "mark_price": 94.38,
+            "spread_apy": 12.62
+          },
+          {
+            "symbol": "BNBUSDT",
+            "binance_apy": 0.0,
+            "bybit_apy": 10.95,
+            "okx_apy": 2.14,
+            "mark_price": 467.2513,
+            "spread_apy": 10.95
+          },
+          {
+            "symbol": "AVAXUSDT",
+            "binance_apy": -13.26,
+            "bybit_apy": -3.42,
+            "okx_apy": -10.22,
+            "mark_price": 5.744,
+            "spread_apy": 9.84
+          },
+          {
+            "symbol": "LTCUSDT",
+            "binance_apy": -2.67,
+            "bybit_apy": -0.6,
+            "okx_apy": 4.82,
+            "mark_price": 42.22,
+            "spread_apy": 7.49
+          },
+          {
+            "symbol": "LINKUSDT",
+            "binance_apy": -3.01,
+            "bybit_apy": 4.37,
+            "okx_apy": 3.2,
+            "mark_price": 7.836,
+            "spread_apy": 7.38
+          },
+          {
+            "symbol": "XRPUSDT",
+            "binance_apy": 7.33,
+            "bybit_apy": 10.95,
+            "okx_apy": 5.76,
+            "mark_price": 0.8068,
+            "spread_apy": 5.19
+          },
+          {
+            "symbol": "DOGEUSDT",
+            "binance_apy": 9.47,
+            "bybit_apy": 5.3,
+            "okx_apy": 6.74,
+            "mark_price": 0.0492,
+            "spread_apy": 4.17
+          },
+          {
+            "symbol": "BTCUSDT",
+            "binance_apy": 3.99,
+            "bybit_apy": 1.07,
+            "okx_apy": 0.01,
+            "mark_price": 49412.9,
+            "spread_apy": 3.98
+          },
+          {
+            "symbol": "ETHUSDT",
+            "binance_apy": 3.54,
+            "bybit_apy": 1.43,
+            "okx_apy": 1.34,
+            "mark_price": 1578.92,
+            "spread_apy": 2.2
+          }
+        ]
+      }
+    },
+    {
+      "id": 30350,
+      "ts_utc": "2026-12-26T20:59:02.072+00:00",
+      "event_type": "RUNNER_CYCLE",
+      "severity": "INFO",
+      "payload": {
+        "ts_utc": "2026-12-26T20:59:02+00:00",
+        "mode": "PAPER",
+        "cycle": 29793,
+        "kill_switch_active": false,
+        "reconcile_ok": true,
+        "position_drifts": 0,
+        "missing_stops": 0,
+        "stops_repaired": 0,
+        "margin_warnings": [],
+        "eligible_carry_opps": [
+          {
+            "symbol": "ADAUSDT",
+            "mode": "CROSS_VENUE_PERP",
+            "long_venue": "binance",
+            "short_venue": "okx",
+            "gross_apy_pct": 29.03,
+            "amortized_cost_apy_pct": 9.0,
+            "net_apy_on_capital_pct": 20.03,
+            "basis_spread_bps": -15.65,
+            "score": 20.03
+          }
+        ],
+        "funding_matrix": [
+          {
+            "symbol": "ADAUSDT",
+            "binance_apy": -25.41,
+            "bybit_apy": -3.38,
+            "okx_apy": 3.62,
+            "mark_price": 0.1278,
+            "spread_apy": 29.03
+          },
+          {
+            "symbol": "SUIUSDT",
+            "binance_apy": -4.9,
+            "bybit_apy": 10.95,
+            "okx_apy": 7.85,
+            "mark_price": 0.572,
+            "spread_apy": 15.85
+          },
+          {
+            "symbol": "SOLUSDT",
+            "binance_apy": 4.6,
+            "bybit_apy": -6.35,
+            "okx_apy": -8.25,
+            "mark_price": 60.29,
+            "spread_apy": 12.85
+          },
+          {
+            "symbol": "AAVEUSDT",
+            "binance_apy": -7.42,
+            "bybit_apy": -10.09,
+            "okx_apy": -20.04,
+            "mark_price": 94.38,
+            "spread_apy": 12.62
+          },
+          {
+            "symbol": "BNBUSDT",
+            "binance_apy": 0.0,
+            "bybit_apy": 10.95,
+            "okx_apy": 2.14,
+            "mark_price": 467.2513,
+            "spread_apy": 10.95
+          },
+          {
+            "symbol": "AVAXUSDT",
+            "binance_apy": -13.26,
+            "bybit_apy": -3.42,
+            "okx_apy": -10.22,
+            "mark_price": 5.744,
+            "spread_apy": 9.84
+          },
+          {
+            "symbol": "LTCUSDT",
+            "binance_apy": -2.67,
+            "bybit_apy": -0.6,
+            "okx_apy": 4.82,
+            "mark_price": 42.22,
+            "spread_apy": 7.49
+          },
+          {
+            "symbol": "LINKUSDT",
+            "binance_apy": -3.01,
+            "bybit_apy": 4.37,
+            "okx_apy": 3.2,
+            "mark_price": 7.836,
+            "spread_apy": 7.38
+          },
+          {
+            "symbol": "XRPUSDT",
+            "binance_apy": 7.33,
+            "bybit_apy": 10.95,
+            "okx_apy": 5.76,
+            "mark_price": 0.8068,
+            "spread_apy": 5.19
+          },
+          {
+            "symbol": "DOGEUSDT",
+            "binance_apy": 9.47,
+            "bybit_apy": 5.3,
+            "okx_apy": 6.74,
+            "mark_price": 0.0492,
+            "spread_apy": 4.17
+          },
+          {
+            "symbol": "BTCUSDT",
+            "binance_apy": 3.99,
+            "bybit_apy": 1.07,
+            "okx_apy": 0.01,
+            "mark_price": 49412.9,
+            "spread_apy": 3.98
+          },
+          {
+            "symbol": "ETHUSDT",
+            "binance_apy": 3.54,
+            "bybit_apy": 1.43,
+            "okx_apy": 1.34,
+            "mark_price": 1578.92,
+            "spread_apy": 2.2
+          }
+        ]
+      }
+    },
+    {
+      "id": 30349,
+      "ts_utc": "2026-12-26T20:58:24.642+00:00",
+      "event_type": "RUNNER_CYCLE",
+      "severity": "INFO",
+      "payload": {
+        "ts_utc": "2026-12-26T20:58:24+00:00",
+        "mode": "PAPER",
+        "cycle": 29792,
+        "kill_switch_active": false,
+        "reconcile_ok": true,
+        "position_drifts": 0,
+        "missing_stops": 0,
+        "stops_repaired": 0,
+        "margin_warnings": [],
+        "eligible_carry_opps": [
+          {
+            "symbol": "ADAUSDT",
+            "mode": "CROSS_VENUE_PERP",
+            "long_venue": "binance",
+            "short_venue": "okx",
+            "gross_apy_pct": 29.28,
+            "amortized_cost_apy_pct": 7.76,
+            "net_apy_on_capital_pct": 21.52,
+            "basis_spread_bps": -12.27,
+            "score": 21.52
+          },
+          {
+            "symbol": "SUIUSDT",
+            "mode": "CROSS_VENUE_PERP",
+            "long_venue": "binance",
+            "short_venue": "bybit",
+            "gross_apy_pct": 15.85,
+            "amortized_cost_apy_pct": 3.49,
+            "net_apy_on_capital_pct": 12.36,
+            "basis_spread_bps": -0.57,
+            "score": 12.36
+          }
+        ],
+        "funding_matrix": [
+          {
+            "symbol": "ADAUSDT",
+            "binance_apy": -25.75,
+            "bybit_apy": -3.77,
+            "okx_apy": 3.53,
+            "mark_price": 0.1278,
+            "spread_apy": 29.28
+          },
+          {
+            "symbol": "SUIUSDT",
+            "binance_apy": -4.9,
+            "bybit_apy": 10.95,
+            "okx_apy": 7.76,
+            "mark_price": 0.5718,
+            "spread_apy": 15.85
+          },
+          {
+            "symbol": "SOLUSDT",
+            "binance_apy": 4.61,
+            "bybit_apy": -6.35,
+            "okx_apy": -8.21,
+            "mark_price": 60.2728,
+            "spread_apy": 12.82
+          },
+          {
+            "symbol": "AAVEUSDT",
+            "binance_apy": -7.45,
+            "bybit_apy": -10.09,
+            "okx_apy": -19.96,
+            "mark_price": 94.3996,
+            "spread_apy": 12.51
+          },
+          {
+            "symbol": "BNBUSDT",
+            "binance_apy": 0.0,
+            "bybit_apy": 10.95,
+            "okx_apy": 2.13,
+            "mark_price": 467.2779,
+            "spread_apy": 10.95
+          },
+          {
+            "symbol": "AVAXUSDT",
+            "binance_apy": -13.12,
+            "bybit_apy": -3.34,
+            "okx_apy": -10.1,
+            "mark_price": 5.7424,
+            "spread_apy": 9.78
+          },
+          {
+            "symbol": "LTCUSDT",
+            "binance_apy": -2.59,
+            "bybit_apy": -0.51,
+            "okx_apy": 4.98,
+            "mark_price": 42.23,
+            "spread_apy": 7.57
+          },
+          {
+            "symbol": "LINKUSDT",
+            "binance_apy": -2.94,
+            "bybit_apy": 4.48,
+            "okx_apy": 3.34,
+            "mark_price": 7.837,
+            "spread_apy": 7.42
+          },
+          {
+            "symbol": "XRPUSDT",
+            "binance_apy": 7.32,
+            "bybit_apy": 10.95,
+            "okx_apy": 5.78,
+            "mark_price": 0.8068,
+            "spread_apy": 5.17
+          },
+          {
+            "symbol": "DOGEUSDT",
+            "binance_apy": 9.54,
+            "bybit_apy": 5.3,
+            "okx_apy": 6.72,
+            "mark_price": 0.0492,
+            "spread_apy": 4.24
+          },
+          {
+            "symbol": "BTCUSDT",
+            "binance_apy": 4.02,
+            "bybit_apy": 1.07,
+            "okx_apy": 0.01,
+            "mark_price": 49405.4,
+            "spread_apy": 4.01
+          },
+          {
+            "symbol": "ETHUSDT",
+            "binance_apy": 3.59,
+            "bybit_apy": 1.43,
+            "okx_apy": 1.36,
+            "mark_price": 1578.741,
+            "spread_apy": 2.23
+          }
+        ]
+      }
+    },
+    {
+      "id": 30348,
+      "ts_utc": "2026-12-26T20:57:54.633+00:00",
+      "event_type": "RUNNER_CYCLE",
+      "severity": "INFO",
+      "payload": {
+        "ts_utc": "2026-12-26T20:57:54+00:00",
+        "mode": "PAPER",
+        "cycle": 29791,
+        "kill_switch_active": false,
+        "reconcile_ok": true,
+        "position_drifts": 0,
+        "missing_stops": 0,
+        "stops_repaired": 0,
+        "margin_warnings": [],
+        "eligible_carry_opps": [
+          {
+            "symbol": "ADAUSDT",
+            "mode": "CROSS_VENUE_PERP",
+            "long_venue": "binance",
+            "short_venue": "okx",
+            "gross_apy_pct": 29.28,
+            "amortized_cost_apy_pct": 7.76,
+            "net_apy_on_capital_pct": 21.52,
+            "basis_spread_bps": -12.27,
+            "score": 21.52
+          },
+          {
+            "symbol": "SUIUSDT",
+            "mode": "CROSS_VENUE_PERP",
+            "long_venue": "binance",
+            "short_venue": "bybit",
+            "gross_apy_pct": 15.85,
+            "amortized_cost_apy_pct": 3.49,
+            "net_apy_on_capital_pct": 12.36,
+            "basis_spread_bps": -0.57,
+            "score": 12.36
+          }
+        ],
+        "funding_matrix": [
+          {
+            "symbol": "ADAUSDT",
+            "binance_apy": -25.75,
+            "bybit_apy": -3.77,
+            "okx_apy": 3.53,
+            "mark_price": 0.1278,
+            "spread_apy": 29.28
+          },
+          {
+            "symbol": "SUIUSDT",
+            "binance_apy": -4.9,
+            "bybit_apy": 10.95,
+            "okx_apy": 7.76,
+            "mark_price": 0.5718,
+            "spread_apy": 15.85
+          },
+          {
+            "symbol": "SOLUSDT",
+            "binance_apy": 4.61,
+            "bybit_apy": -6.35,
+            "okx_apy": -8.21,
+            "mark_price": 60.2728,
+            "spread_apy": 12.82
+          },
+          {
+            "symbol": "AAVEUSDT",
+            "binance_apy": -7.45,
+            "bybit_apy": -10.09,
+            "okx_apy": -19.96,
+            "mark_price": 94.3996,
+            "spread_apy": 12.51
+          },
+          {
+            "symbol": "BNBUSDT",
+            "binance_apy": 0.0,
+            "bybit_apy": 10.95,
+            "okx_apy": 2.13,
+            "mark_price": 467.2779,
+            "spread_apy": 10.95
+          },
+          {
+            "symbol": "AVAXUSDT",
+            "binance_apy": -13.12,
+            "bybit_apy": -3.34,
+            "okx_apy": -10.1,
+            "mark_price": 5.7424,
+            "spread_apy": 9.78
+          },
+          {
+            "symbol": "LTCUSDT",
+            "binance_apy": -2.59,
+            "bybit_apy": -0.51,
+            "okx_apy": 4.98,
+            "mark_price": 42.23,
+            "spread_apy": 7.57
+          },
+          {
+            "symbol": "LINKUSDT",
+            "binance_apy": -2.94,
+            "bybit_apy": 4.48,
+            "okx_apy": 3.34,
+            "mark_price": 7.837,
+            "spread_apy": 7.42
+          },
+          {
+            "symbol": "XRPUSDT",
+            "binance_apy": 7.32,
+            "bybit_apy": 10.95,
+            "okx_apy": 5.78,
+            "mark_price": 0.8068,
+            "spread_apy": 5.17
+          },
+          {
+            "symbol": "DOGEUSDT",
+            "binance_apy": 9.54,
+            "bybit_apy": 5.3,
+            "okx_apy": 6.72,
+            "mark_price": 0.0492,
+            "spread_apy": 4.24
+          },
+          {
+            "symbol": "BTCUSDT",
+            "binance_apy": 4.02,
+            "bybit_apy": 1.07,
+            "okx_apy": 0.01,
+            "mark_price": 49405.4,
+            "spread_apy": 4.01
+          },
+          {
+            "symbol": "ETHUSDT",
+            "binance_apy": 3.59,
+            "bybit_apy": 1.43,
+            "okx_apy": 1.36,
+            "mark_price": 1578.741,
+            "spread_apy": 2.23
+          }
+        ]
+      }
+    },
+    {
+      "id": 30347,
+      "ts_utc": "2026-12-26T20:57:17.214+00:00",
+      "event_type": "RUNNER_CYCLE",
+      "severity": "INFO",
+      "payload": {
+        "ts_utc": "2026-12-26T20:57:17+00:00",
+        "mode": "PAPER",
+        "cycle": 29790,
+        "kill_switch_active": false,
+        "reconcile_ok": true,
+        "position_drifts": 0,
+        "missing_stops": 0,
+        "stops_repaired": 0,
+        "margin_warnings": [],
+        "eligible_carry_opps": [
+          {
+            "symbol": "ADAUSDT",
+            "mode": "CROSS_VENUE_PERP",
+            "long_venue": "binance",
+            "short_venue": "okx",
+            "gross_apy_pct": 29.67,
+            "amortized_cost_apy_pct": 9.0,
+            "net_apy_on_capital_pct": 20.67,
+            "basis_spread_bps": -15.65,
+            "score": 20.67
+          }
+        ],
+        "funding_matrix": [
+          {
+            "symbol": "ADAUSDT",
+            "binance_apy": -26.03,
+            "bybit_apy": -4.16,
+            "okx_apy": 3.64,
+            "mark_price": 0.1278,
+            "spread_apy": 29.67
+          },
+          {
+            "symbol": "SUIUSDT",
+            "binance_apy": -4.79,
+            "bybit_apy": 10.95,
+            "okx_apy": 7.85,
+            "mark_price": 0.5718,
+            "spread_apy": 15.74
+          },
+          {
+            "symbol": "SOLUSDT",
+            "binance_apy": 4.61,
+            "bybit_apy": -6.35,
+            "okx_apy": -8.17,
+            "mark_price": 60.282,
+            "spread_apy": 12.78
+          },
+          {
+            "symbol": "AAVEUSDT",
+            "binance_apy": -7.55,
+            "bybit_apy": -10.06,
+            "okx_apy": -19.97,
+            "mark_price": 94.397,
+            "spread_apy": 12.42
+          },
+          {
+            "symbol": "BNBUSDT",
+            "binance_apy": 0.0,
+            "bybit_apy": 10.95,
+            "okx_apy": 2.07,
+            "mark_price": 467.2655,
+            "spread_apy": 10.95
+          },
+          {
+            "symbol": "AVAXUSDT",
+            "binance_apy": -13.06,
+            "bybit_apy": -3.26,
+            "okx_apy": -9.95,
+            "mark_price": 5.7432,
+            "spread_apy": 9.8
+          },
+          {
+            "symbol": "LTCUSDT",
+            "binance_apy": -2.59,
+            "bybit_apy": -0.6,
+            "okx_apy": 5.1,
+            "mark_price": 42.25,
+            "spread_apy": 7.69
+          },
+          {
+            "symbol": "LINKUSDT",
+            "binance_apy": -2.89,
+            "bybit_apy": 4.67,
+            "okx_apy": 3.4,
+            "mark_price": 7.838,
+            "spread_apy": 7.56
+          },
+          {
+            "symbol": "XRPUSDT",
+            "binance_apy": 7.25,
+            "bybit_apy": 10.95,
+            "okx_apy": 5.74,
+            "mark_price": 0.8069,
+            "spread_apy": 5.21
+          },
+          {
+            "symbol": "DOGEUSDT",
+            "binance_apy": 9.57,
+            "bybit_apy": 5.3,
+            "okx_apy": 6.7,
+            "mark_price": 0.0492,
+            "spread_apy": 4.27
+          },
+          {
+            "symbol": "BTCUSDT",
+            "binance_apy": 4.05,
+            "bybit_apy": 1.07,
+            "okx_apy": 0.07,
+            "mark_price": 49425.5,
+            "spread_apy": 3.98
+          },
+          {
+            "symbol": "ETHUSDT",
+            "binance_apy": 3.66,
+            "bybit_apy": 1.43,
+            "okx_apy": 1.37,
+            "mark_price": 1578.92,
+            "spread_apy": 2.29
+          }
+        ]
+      }
+    },
+    {
+      "id": 30346,
+      "ts_utc": "2026-12-26T20:56:47.203+00:00",
+      "event_type": "RUNNER_CYCLE",
+      "severity": "INFO",
+      "payload": {
+        "ts_utc": "2026-12-26T20:56:47+00:00",
+        "mode": "PAPER",
+        "cycle": 29789,
+        "kill_switch_active": false,
+        "reconcile_ok": true,
+        "position_drifts": 0,
+        "missing_stops": 0,
+        "stops_repaired": 0,
+        "margin_warnings": [],
+        "eligible_carry_opps": [
+          {
+            "symbol": "ADAUSDT",
+            "mode": "CROSS_VENUE_PERP",
+            "long_venue": "binance",
+            "short_venue": "okx",
+            "gross_apy_pct": 29.67,
+            "amortized_cost_apy_pct": 9.0,
+            "net_apy_on_capital_pct": 20.67,
+            "basis_spread_bps": -15.65,
+            "score": 20.67
+          }
+        ],
+        "funding_matrix": [
+          {
+            "symbol": "ADAUSDT",
+            "binance_apy": -26.03,
+            "bybit_apy": -4.16,
+            "okx_apy": 3.64,
+            "mark_price": 0.1278,
+            "spread_apy": 29.67
+          },
+          {
+            "symbol": "SUIUSDT",
+            "binance_apy": -4.79,
+            "bybit_apy": 10.95,
+            "okx_apy": 7.85,
+            "mark_price": 0.5718,
+            "spread_apy": 15.74
+          },
+          {
+            "symbol": "SOLUSDT",
+            "binance_apy": 4.61,
+            "bybit_apy": -6.35,
+            "okx_apy": -8.17,
+            "mark_price": 60.282,
+            "spread_apy": 12.78
+          },
+          {
+            "symbol": "AAVEUSDT",
+            "binance_apy": -7.55,
+            "bybit_apy": -10.06,
+            "okx_apy": -19.97,
+            "mark_price": 94.397,
+            "spread_apy": 12.42
+          },
+          {
+            "symbol": "BNBUSDT",
+            "binance_apy": 0.0,
+            "bybit_apy": 10.95,
+            "okx_apy": 2.07,
+            "mark_price": 467.2655,
+            "spread_apy": 10.95
+          },
+          {
+            "symbol": "AVAXUSDT",
+            "binance_apy": -13.06,
+            "bybit_apy": -3.26,
+            "okx_apy": -9.95,
+            "mark_price": 5.7432,
+            "spread_apy": 9.8
+          },
+          {
+            "symbol": "LTCUSDT",
+            "binance_apy": -2.59,
+            "bybit_apy": -0.6,
+            "okx_apy": 5.1,
+            "mark_price": 42.25,
+            "spread_apy": 7.69
+          },
+          {
+            "symbol": "LINKUSDT",
+            "binance_apy": -2.89,
+            "bybit_apy": 4.67,
+            "okx_apy": 3.4,
+            "mark_price": 7.838,
+            "spread_apy": 7.56
+          },
+          {
+            "symbol": "XRPUSDT",
+            "binance_apy": 7.25,
+            "bybit_apy": 10.95,
+            "okx_apy": 5.74,
+            "mark_price": 0.8069,
+            "spread_apy": 5.21
+          },
+          {
+            "symbol": "DOGEUSDT",
+            "binance_apy": 9.57,
+            "bybit_apy": 5.3,
+            "okx_apy": 6.7,
+            "mark_price": 0.0492,
+            "spread_apy": 4.27
+          },
+          {
+            "symbol": "BTCUSDT",
+            "binance_apy": 4.05,
+            "bybit_apy": 1.07,
+            "okx_apy": 0.07,
+            "mark_price": 49425.5,
+            "spread_apy": 3.98
+          },
+          {
+            "symbol": "ETHUSDT",
+            "binance_apy": 3.66,
+            "bybit_apy": 1.43,
+            "okx_apy": 1.37,
+            "mark_price": 1578.92,
+            "spread_apy": 2.29
+          }
+        ]
+      }
+    },
+    {
+      "id": 30345,
+      "ts_utc": "2026-12-26T20:56:08.211+00:00",
+      "event_type": "RUNNER_CYCLE",
+      "severity": "INFO",
+      "payload": {
+        "ts_utc": "2026-12-26T20:56:08+00:00",
+        "mode": "PAPER",
+        "cycle": 29788,
+        "kill_switch_active": false,
+        "reconcile_ok": true,
+        "position_drifts": 0,
+        "missing_stops": 0,
+        "stops_repaired": 0,
+        "margin_warnings": [],
+        "eligible_carry_opps": [
+          {
+            "symbol": "ADAUSDT",
+            "mode": "CROSS_VENUE_PERP",
+            "long_venue": "binance",
+            "short_venue": "okx",
+            "gross_apy_pct": 29.55,
+            "amortized_cost_apy_pct": 4.13,
+            "net_apy_on_capital_pct": 25.41,
+            "basis_spread_bps": -2.32,
+            "score": 25.41
+          },
+          {
+            "symbol": "SUIUSDT",
+            "mode": "CROSS_VENUE_PERP",
+            "long_venue": "binance",
+            "short_venue": "bybit",
+            "gross_apy_pct": 15.57,
+            "amortized_cost_apy_pct": 3.5,
+            "net_apy_on_capital_pct": 12.07,
+            "basis_spread_bps": -0.59,
+            "score": 12.07
+          }
+        ],
+        "funding_matrix": [
+          {
+            "symbol": "ADAUSDT",
+            "binance_apy": -26.15,
+            "bybit_apy": -4.56,
+            "okx_apy": 3.4,
+            "mark_price": 0.1277,
+            "spread_apy": 29.55
+          },
+          {
+            "symbol": "SUIUSDT",
+            "binance_apy": -4.62,
+            "bybit_apy": 10.95,
+            "okx_apy": 7.93,
+            "mark_price": 0.572,
+            "spread_apy": 15.57
+          },
+          {
+            "symbol": "SOLUSDT",
+            "binance_apy": 4.59,
+            "bybit_apy": -6.34,
+            "okx_apy": -8.21,
+            "mark_price": 60.2827,
+            "spread_apy": 12.8
+          },
+          {
+            "symbol": "AAVEUSDT",
+            "binance_apy": -7.54,
+            "bybit_apy": -10.11,
+            "okx_apy": -19.99,
+            "mark_price": 94.41,
+            "spread_apy": 12.45
+          },
+          {
+            "symbol": "BNBUSDT",
+            "binance_apy": 0.0,
+            "bybit_apy": 10.95,
+            "okx_apy": 2.07,
+            "mark_price": 467.3691,
+            "spread_apy": 10.95
+          },
+          {
+            "symbol": "AVAXUSDT",
+            "binance_apy": -12.99,
+            "bybit_apy": -3.33,
+            "okx_apy": -9.97,
+            "mark_price": 5.7462,
+            "spread_apy": 9.66
+          },
+          {
+            "symbol": "LTCUSDT",
+            "binance_apy": -2.59,
+            "bybit_apy": -0.6,
+            "okx_apy": 5.18,
+            "mark_price": 42.26,
+            "spread_apy": 7.77
+          },
+          {
+            "symbol": "LINKUSDT",
+            "binance_apy": -2.85,
+            "bybit_apy": 4.81,
+            "okx_apy": 3.45,
+            "mark_price": 7.8399,
+            "spread_apy": 7.66
+          },
+          {
+            "symbol": "XRPUSDT",
+            "binance_apy": 7.21,
+            "bybit_apy": 10.95,
+            "okx_apy": 5.7,
+            "mark_price": 0.807,
+            "spread_apy": 5.25
+          },
+          {
+            "symbol": "DOGEUSDT",
+            "binance_apy": 9.7,
+            "bybit_apy": 5.25,
+            "okx_apy": 6.78,
+            "mark_price": 0.0492,
+            "spread_apy": 4.45
+          },
+          {
+            "symbol": "BTCUSDT",
+            "binance_apy": 4.12,
+            "bybit_apy": 1.07,
+            "okx_apy": 0.11,
+            "mark_price": 49427.5198,
+            "spread_apy": 4.01
+          },
+          {
+            "symbol": "ETHUSDT",
+            "binance_apy": 3.73,
+            "bybit_apy": 1.39,
+            "okx_apy": 1.39,
+            "mark_price": 1579.1634,
+            "spread_apy": 2.34
+          }
+        ]
+      }
+    },
+    {
+      "id": 30344,
+      "ts_utc": "2026-12-26T20:55:38.202+00:00",
+      "event_type": "RUNNER_CYCLE",
+      "severity": "INFO",
+      "payload": {
+        "ts_utc": "2026-12-26T20:55:38+00:00",
+        "mode": "PAPER",
+        "cycle": 29787,
+        "kill_switch_active": false,
+        "reconcile_ok": true,
+        "position_drifts": 0,
+        "missing_stops": 0,
+        "stops_repaired": 0,
+        "margin_warnings": [],
+        "eligible_carry_opps": [
+          {
+            "symbol": "ADAUSDT",
+            "mode": "CROSS_VENUE_PERP",
+            "long_venue": "binance",
+            "short_venue": "okx",
+            "gross_apy_pct": 29.55,
+            "amortized_cost_apy_pct": 4.13,
+            "net_apy_on_capital_pct": 25.41,
+            "basis_spread_bps": -2.32,
+            "score": 25.41
+          },
+          {
+            "symbol": "SUIUSDT",
+            "mode": "CROSS_VENUE_PERP",
+            "long_venue": "binance",
+            "short_venue": "bybit",
+            "gross_apy_pct": 15.57,
+            "amortized_cost_apy_pct": 3.5,
+            "net_apy_on_capital_pct": 12.07,
+            "basis_spread_bps": -0.59,
+            "score": 12.07
+          }
+        ],
+        "funding_matrix": [
+          {
+            "symbol": "ADAUSDT",
+            "binance_apy": -26.15,
+            "bybit_apy": -4.56,
+            "okx_apy": 3.4,
+            "mark_price": 0.1277,
+            "spread_apy": 29.55
+          },
+          {
+            "symbol": "SUIUSDT",
+            "binance_apy": -4.62,
+            "bybit_apy": 10.95,
+            "okx_apy": 7.93,
+            "mark_price": 0.572,
+            "spread_apy": 15.57
+          },
+          {
+            "symbol": "SOLUSDT",
+            "binance_apy": 4.59,
+            "bybit_apy": -6.34,
+            "okx_apy": -8.21,
+            "mark_price": 60.2827,
+            "spread_apy": 12.8
+          },
+          {
+            "symbol": "AAVEUSDT",
+            "binance_apy": -7.54,
+            "bybit_apy": -10.11,
+            "okx_apy": -19.99,
+            "mark_price": 94.41,
+            "spread_apy": 12.45
+          },
+          {
+            "symbol": "BNBUSDT",
+            "binance_apy": 0.0,
+            "bybit_apy": 10.95,
+            "okx_apy": 2.07,
+            "mark_price": 467.3691,
+            "spread_apy": 10.95
+          },
+          {
+            "symbol": "AVAXUSDT",
+            "binance_apy": -12.99,
+            "bybit_apy": -3.33,
+            "okx_apy": -9.97,
+            "mark_price": 5.7462,
+            "spread_apy": 9.66
+          },
+          {
+            "symbol": "LTCUSDT",
+            "binance_apy": -2.59,
+            "bybit_apy": -0.6,
+            "okx_apy": 5.18,
+            "mark_price": 42.26,
+            "spread_apy": 7.77
+          },
+          {
+            "symbol": "LINKUSDT",
+            "binance_apy": -2.85,
+            "bybit_apy": 4.81,
+            "okx_apy": 3.45,
+            "mark_price": 7.8399,
+            "spread_apy": 7.66
+          },
+          {
+            "symbol": "XRPUSDT",
+            "binance_apy": 7.21,
+            "bybit_apy": 10.95,
+            "okx_apy": 5.7,
+            "mark_price": 0.807,
+            "spread_apy": 5.25
+          },
+          {
+            "symbol": "DOGEUSDT",
+            "binance_apy": 9.7,
+            "bybit_apy": 5.25,
+            "okx_apy": 6.78,
+            "mark_price": 0.0492,
+            "spread_apy": 4.45
+          },
+          {
+            "symbol": "BTCUSDT",
+            "binance_apy": 4.12,
+            "bybit_apy": 1.07,
+            "okx_apy": 0.11,
+            "mark_price": 49427.5198,
+            "spread_apy": 4.01
+          },
+          {
+            "symbol": "ETHUSDT",
+            "binance_apy": 3.73,
+            "bybit_apy": 1.39,
+            "okx_apy": 1.39,
+            "mark_price": 1579.1634,
+            "spread_apy": 2.34
+          }
+        ]
+      }
+    },
+    {
+      "id": 30343,
+      "ts_utc": "2026-12-26T20:55:03.317+00:00",
+      "event_type": "RUNNER_CYCLE",
+      "severity": "INFO",
+      "payload": {
+        "ts_utc": "2026-12-26T20:55:03+00:00",
+        "mode": "PAPER",
+        "cycle": 29786,
+        "kill_switch_active": false,
+        "reconcile_ok": true,
+        "position_drifts": 0,
+        "missing_stops": 0,
+        "stops_repaired": 0,
+        "margin_warnings": [],
+        "eligible_carry_opps": [
+          {
+            "symbol": "ADAUSDT",
+            "mode": "CROSS_VENUE_PERP",
+            "long_venue": "binance",
+            "short_venue": "okx",
+            "gross_apy_pct": 29.3,
+            "amortized_cost_apy_pct": 9.0,
+            "net_apy_on_capital_pct": 20.3,
+            "basis_spread_bps": -15.66,
+            "score": 20.3
+          },
+          {
+            "symbol": "SUIUSDT",
+            "mode": "CROSS_VENUE_PERP",
+            "long_venue": "binance",
+            "short_venue": "bybit",
+            "gross_apy_pct": 15.57,
+            "amortized_cost_apy_pct": 3.49,
+            "net_apy_on_capital_pct": 12.08,
+            "basis_spread_bps": -0.57,
+            "score": 12.08
+          }
+        ],
+        "funding_matrix": [
+          {
+            "symbol": "ADAUSDT",
+            "binance_apy": -26.15,
+            "bybit_apy": -4.38,
+            "okx_apy": 3.15,
+            "mark_price": 0.1277,
+            "spread_apy": 29.3
+          },
+          {
+            "symbol": "SUIUSDT",
+            "binance_apy": -4.62,
+            "bybit_apy": 10.95,
+            "okx_apy": 7.98,
+            "mark_price": 0.5716,
+            "spread_apy": 15.57
+          },
+          {
+            "symbol": "SOLUSDT",
+            "binance_apy": 4.59,
+            "bybit_apy": -6.19,
+            "okx_apy": -8.24,
+            "mark_price": 60.27,
+            "spread_apy": 12.83
+          },
+          {
+            "symbol": "AAVEUSDT",
+            "binance_apy": -7.54,
+            "bybit_apy": -10.03,
+            "okx_apy": -20.07,
+            "mark_price": 94.3932,
+            "spread_apy": 12.53
+          },
+          {
+            "symbol": "BNBUSDT",
+            "binance_apy": 0.0,
+            "bybit_apy": 10.95,
+            "okx_apy": 2.09,
+            "mark_price": 467.46,
+            "spread_apy": 10.95
+          },
+          {
+            "symbol": "AVAXUSDT",
+            "binance_apy": -12.99,
+            "bybit_apy": -3.33,
+            "okx_apy": -10.07,
+            "mark_price": 5.74,
+            "spread_apy": 9.66
+          },
+          {
+            "symbol": "LTCUSDT",
+            "binance_apy": -2.59,
+            "bybit_apy": -0.72,
+            "okx_apy": 5.12,
+            "mark_price": 42.23,
+            "spread_apy": 7.71
+          },
+          {
+            "symbol": "LINKUSDT",
+            "binance_apy": -2.85,
+            "bybit_apy": 4.81,
+            "okx_apy": 3.46,
+            "mark_price": 7.8368,
+            "spread_apy": 7.66
+          },
+          {
+            "symbol": "XRPUSDT",
+            "binance_apy": 7.21,
+            "bybit_apy": 10.95,
+            "okx_apy": 5.6,
+            "mark_price": 0.8068,
+            "spread_apy": 5.35
+          },
+          {
+            "symbol": "DOGEUSDT",
+            "binance_apy": 9.7,
+            "bybit_apy": 5.29,
+            "okx_apy": 6.76,
+            "mark_price": 0.0492,
+            "spread_apy": 4.41
+          },
+          {
+            "symbol": "BTCUSDT",
+            "binance_apy": 4.12,
+            "bybit_apy": 1.07,
+            "okx_apy": 0.16,
+            "mark_price": 49427.2866,
+            "spread_apy": 3.96
+          },
+          {
+            "symbol": "ETHUSDT",
+            "binance_apy": 3.73,
+            "bybit_apy": 1.39,
+            "okx_apy": 1.34,
+            "mark_price": 1578.8468,
+            "spread_apy": 2.39
+          }
+        ]
+      }
+    },
+    {
+      "id": 30342,
+      "ts_utc": "2026-12-26T20:54:33.307+00:00",
+      "event_type": "RUNNER_CYCLE",
+      "severity": "INFO",
+      "payload": {
+        "ts_utc": "2026-12-26T20:54:33+00:00",
+        "mode": "PAPER",
+        "cycle": 29785,
+        "kill_switch_active": false,
+        "reconcile_ok": true,
+        "position_drifts": 0,
+        "missing_stops": 0,
+        "stops_repaired": 0,
+        "margin_warnings": [],
+        "eligible_carry_opps": [
+          {
+            "symbol": "ADAUSDT",
+            "mode": "CROSS_VENUE_PERP",
+            "long_venue": "binance",
+            "short_venue": "okx",
+            "gross_apy_pct": 29.3,
+            "amortized_cost_apy_pct": 9.0,
+            "net_apy_on_capital_pct": 20.3,
+            "basis_spread_bps": -15.66,
+            "score": 20.3
+          },
+          {
+            "symbol": "SUIUSDT",
+            "mode": "CROSS_VENUE_PERP",
+            "long_venue": "binance",
+            "short_venue": "bybit",
+            "gross_apy_pct": 15.57,
+            "amortized_cost_apy_pct": 3.49,
+            "net_apy_on_capital_pct": 12.08,
+            "basis_spread_bps": -0.57,
+            "score": 12.08
+          }
+        ],
+        "funding_matrix": [
+          {
+            "symbol": "ADAUSDT",
+            "binance_apy": -26.15,
+            "bybit_apy": -4.38,
+            "okx_apy": 3.15,
+            "mark_price": 0.1277,
+            "spread_apy": 29.3
+          },
+          {
+            "symbol": "SUIUSDT",
+            "binance_apy": -4.62,
+            "bybit_apy": 10.95,
+            "okx_apy": 7.98,
+            "mark_price": 0.5716,
+            "spread_apy": 15.57
+          },
+          {
+            "symbol": "SOLUSDT",
+            "binance_apy": 4.59,
+            "bybit_apy": -6.19,
+            "okx_apy": -8.24,
+            "mark_price": 60.27,
+            "spread_apy": 12.83
+          },
+          {
+            "symbol": "AAVEUSDT",
+            "binance_apy": -7.54,
+            "bybit_apy": -10.03,
+            "okx_apy": -20.07,
+            "mark_price": 94.3932,
+            "spread_apy": 12.53
+          },
+          {
+            "symbol": "BNBUSDT",
+            "binance_apy": 0.0,
+            "bybit_apy": 10.95,
+            "okx_apy": 2.09,
+            "mark_price": 467.46,
+            "spread_apy": 10.95
+          },
+          {
+            "symbol": "AVAXUSDT",
+            "binance_apy": -12.99,
+            "bybit_apy": -3.33,
+            "okx_apy": -10.07,
+            "mark_price": 5.74,
+            "spread_apy": 9.66
+          },
+          {
+            "symbol": "LTCUSDT",
+            "binance_apy": -2.59,
+            "bybit_apy": -0.72,
+            "okx_apy": 5.12,
+            "mark_price": 42.23,
+            "spread_apy": 7.71
+          },
+          {
+            "symbol": "LINKUSDT",
+            "binance_apy": -2.85,
+            "bybit_apy": 4.81,
+            "okx_apy": 3.46,
+            "mark_price": 7.8368,
+            "spread_apy": 7.66
+          },
+          {
+            "symbol": "XRPUSDT",
+            "binance_apy": 7.21,
+            "bybit_apy": 10.95,
+            "okx_apy": 5.6,
+            "mark_price": 0.8068,
+            "spread_apy": 5.35
+          },
+          {
+            "symbol": "DOGEUSDT",
+            "binance_apy": 9.7,
+            "bybit_apy": 5.29,
+            "okx_apy": 6.76,
+            "mark_price": 0.0492,
+            "spread_apy": 4.41
+          },
+          {
+            "symbol": "BTCUSDT",
+            "binance_apy": 4.12,
+            "bybit_apy": 1.07,
+            "okx_apy": 0.16,
+            "mark_price": 49427.2866,
+            "spread_apy": 3.96
+          },
+          {
+            "symbol": "ETHUSDT",
+            "binance_apy": 3.73,
+            "bybit_apy": 1.39,
+            "okx_apy": 1.34,
+            "mark_price": 1578.8468,
+            "spread_apy": 2.39
+          }
+        ]
+      }
+    },
+    {
+      "id": 30341,
+      "ts_utc": "2026-12-26T20:53:56.111+00:00",
+      "event_type": "RUNNER_CYCLE",
+      "severity": "INFO",
+      "payload": {
+        "ts_utc": "2026-12-26T20:53:56+00:00",
+        "mode": "PAPER",
+        "cycle": 29784,
+        "kill_switch_active": false,
+        "reconcile_ok": true,
+        "position_drifts": 0,
+        "missing_stops": 0,
+        "stops_repaired": 0,
+        "margin_warnings": [],
+        "eligible_carry_opps": [
+          {
+            "symbol": "ADAUSDT",
+            "mode": "CROSS_VENUE_PERP",
+            "long_venue": "binance",
+            "short_venue": "okx",
+            "gross_apy_pct": 29.52,
+            "amortized_cost_apy_pct": 6.14,
+            "net_apy_on_capital_pct": 23.38,
+            "basis_spread_bps": -7.83,
+            "score": 23.38
+          }
+        ],
+        "funding_matrix": [
+          {
+            "symbol": "ADAUSDT",
+            "binance_apy": -26.26,
+            "bybit_apy": -4.2,
+            "okx_apy": 3.26,
+            "mark_price": 0.1277,
+            "spread_apy": 29.52
+          },
+          {
+            "symbol": "SUIUSDT",
+            "binance_apy": -4.55,
+            "bybit_apy": 10.95,
+            "okx_apy": 8.12,
+            "mark_price": 0.5719,
+            "spread_apy": 15.5
+          },
+          {
+            "symbol": "SOLUSDT",
+            "binance_apy": 4.54,
+            "bybit_apy": -6.19,
+            "okx_apy": -8.28,
+            "mark_price": 60.2515,
+            "spread_apy": 12.82
+          },
+          {
+            "symbol": "AAVEUSDT",
+            "binance_apy": -7.59,
+            "bybit_apy": -10.15,
+            "okx_apy": -20.08,
+            "mark_price": 94.39,
+            "spread_apy": 12.49
+          },
+          {
+            "symbol": "BNBUSDT",
+            "binance_apy": 0.0,
+            "bybit_apy": 10.95,
+            "okx_apy": 2.13,
+            "mark_price": 467.4681,
+            "spread_apy": 10.95
+          },
+          {
+            "symbol": "AVAXUSDT",
+            "binance_apy": -13.0,
+            "bybit_apy": -3.25,
+            "okx_apy": -9.93,
+            "mark_price": 5.743,
+            "spread_apy": 9.75
+          },
+          {
+            "symbol": "LTCUSDT",
+            "binance_apy": -2.6,
+            "bybit_apy": -0.72,
+            "okx_apy": 5.21,
+            "mark_price": 42.226,
+            "spread_apy": 7.81
+          },
+          {
+            "symbol": "LINKUSDT",
+            "binance_apy": -2.79,
+            "bybit_apy": 4.87,
+            "okx_apy": 3.51,
+            "mark_price": 7.837,
+            "spread_apy": 7.66
+          },
+          {
+            "symbol": "XRPUSDT",
+            "binance_apy": 7.21,
+            "bybit_apy": 10.95,
+            "okx_apy": 5.61,
+            "mark_price": 0.8064,
+            "spread_apy": 5.34
+          },
+          {
+            "symbol": "DOGEUSDT",
+            "binance_apy": 9.84,
+            "bybit_apy": 5.22,
+            "okx_apy": 6.93,
+            "mark_price": 0.0492,
+            "spread_apy": 4.62
+          },
+          {
+            "symbol": "BTCUSDT",
+            "binance_apy": 4.17,
+            "bybit_apy": 1.1,
+            "okx_apy": 0.22,
+            "mark_price": 49416.107,
+            "spread_apy": 3.95
+          },
+          {
+            "symbol": "ETHUSDT",
+            "binance_apy": 3.79,
+            "bybit_apy": 1.5,
+            "okx_apy": 1.35,
+            "mark_price": 1578.94,
+            "spread_apy": 2.44
+          }
+        ]
+      }
+    },
+    {
+      "id": 30340,
+      "ts_utc": "2026-12-26T20:53:26.102+00:00",
+      "event_type": "RUNNER_CYCLE",
+      "severity": "INFO",
+      "payload": {
+        "ts_utc": "2026-12-26T20:53:26+00:00",
+        "mode": "PAPER",
+        "cycle": 29783,
+        "kill_switch_active": false,
+        "reconcile_ok": true,
+        "position_drifts": 0,
+        "missing_stops": 0,
+        "stops_repaired": 0,
+        "margin_warnings": [],
+        "eligible_carry_opps": [
+          {
+            "symbol": "ADAUSDT",
+            "mode": "CROSS_VENUE_PERP",
+            "long_venue": "binance",
+            "short_venue": "okx",
+            "gross_apy_pct": 29.52,
+            "amortized_cost_apy_pct": 6.14,
+            "net_apy_on_capital_pct": 23.38,
+            "basis_spread_bps": -7.83,
+            "score": 23.38
+          }
+        ],
+        "funding_matrix": [
+          {
+            "symbol": "ADAUSDT",
+            "binance_apy": -26.26,
+            "bybit_apy": -4.2,
+            "okx_apy": 3.26,
+            "mark_price": 0.1277,
+            "spread_apy": 29.52
+          },
+          {
+            "symbol": "SUIUSDT",
+            "binance_apy": -4.55,
+            "bybit_apy": 10.95,
+            "okx_apy": 8.12,
+            "mark_price": 0.5719,
+            "spread_apy": 15.5
+          },
+          {
+            "symbol": "SOLUSDT",
+            "binance_apy": 4.54,
+            "bybit_apy": -6.19,
+            "okx_apy": -8.28,
+            "mark_price": 60.2515,
+            "spread_apy": 12.82
+          },
+          {
+            "symbol": "AAVEUSDT",
+            "binance_apy": -7.59,
+            "bybit_apy": -10.15,
+            "okx_apy": -20.08,
+            "mark_price": 94.39,
+            "spread_apy": 12.49
+          },
+          {
+            "symbol": "BNBUSDT",
+            "binance_apy": 0.0,
+            "bybit_apy": 10.95,
+            "okx_apy": 2.13,
+            "mark_price": 467.4681,
+            "spread_apy": 10.95
+          },
+          {
+            "symbol": "AVAXUSDT",
+            "binance_apy": -13.0,
+            "bybit_apy": -3.25,
+            "okx_apy": -9.93,
+            "mark_price": 5.743,
+            "spread_apy": 9.75
+          },
+          {
+            "symbol": "LTCUSDT",
+            "binance_apy": -2.6,
+            "bybit_apy": -0.72,
+            "okx_apy": 5.21,
+            "mark_price": 42.226,
+            "spread_apy": 7.81
+          },
+          {
+            "symbol": "LINKUSDT",
+            "binance_apy": -2.79,
+            "bybit_apy": 4.87,
+            "okx_apy": 3.51,
+            "mark_price": 7.837,
+            "spread_apy": 7.66
+          },
+          {
+            "symbol": "XRPUSDT",
+            "binance_apy": 7.21,
+            "bybit_apy": 10.95,
+            "okx_apy": 5.61,
+            "mark_price": 0.8064,
+            "spread_apy": 5.34
+          },
+          {
+            "symbol": "DOGEUSDT",
+            "binance_apy": 9.84,
+            "bybit_apy": 5.22,
+            "okx_apy": 6.93,
+            "mark_price": 0.0492,
+            "spread_apy": 4.62
+          },
+          {
+            "symbol": "BTCUSDT",
+            "binance_apy": 4.17,
+            "bybit_apy": 1.1,
+            "okx_apy": 0.22,
+            "mark_price": 49416.107,
+            "spread_apy": 3.95
+          },
+          {
+            "symbol": "ETHUSDT",
+            "binance_apy": 3.79,
+            "bybit_apy": 1.5,
+            "okx_apy": 1.35,
+            "mark_price": 1578.94,
+            "spread_apy": 2.44
+          }
+        ]
+      }
+    },
+    {
+      "id": 30339,
+      "ts_utc": "2026-12-26T20:52:50.975+00:00",
+      "event_type": "RUNNER_CYCLE",
+      "severity": "INFO",
+      "payload": {
+        "ts_utc": "2026-12-26T20:52:50+00:00",
+        "mode": "PAPER",
+        "cycle": 29782,
+        "kill_switch_active": false,
+        "reconcile_ok": true,
+        "position_drifts": 0,
+        "missing_stops": 0,
+        "stops_repaired": 0,
+        "margin_warnings": [],
+        "eligible_carry_opps": [
+          {
+            "symbol": "ADAUSDT",
+            "mode": "CROSS_VENUE_PERP",
+            "long_venue": "binance",
+            "short_venue": "okx",
+            "gross_apy_pct": 29.17,
+            "amortized_cost_apy_pct": 6.85,
+            "net_apy_on_capital_pct": 22.31,
+            "basis_spread_bps": -9.77,
+            "score": 22.31
+          }
+        ],
+        "funding_matrix": [
+          {
+            "symbol": "ADAUSDT",
+            "binance_apy": -26.15,
+            "bybit_apy": -4.6,
+            "okx_apy": 3.02,
+            "mark_price": 0.1276,
+            "spread_apy": 29.17
+          },
+          {
+            "symbol": "SUIUSDT",
+            "binance_apy": -4.33,
+            "bybit_apy": 10.95,
+            "okx_apy": 8.17,
+            "mark_price": 0.5715,
+            "spread_apy": 15.28
+          },
+          {
+            "symbol": "SOLUSDT",
+            "binance_apy": 4.53,
+            "bybit_apy": -6.19,
+            "okx_apy": -8.31,
+            "mark_price": 60.2235,
+            "spread_apy": 12.84
+          },
+          {
+            "symbol": "AAVEUSDT",
+            "binance_apy": -7.43,
+            "bybit_apy": -10.15,
+            "okx_apy": -20.14,
+            "mark_price": 94.3619,
+            "spread_apy": 12.71
+          },
+          {
+            "symbol": "BNBUSDT",
+            "binance_apy": 0.0,
+            "bybit_apy": 10.95,
+            "okx_apy": 2.12,
+            "mark_price": 467.42,
+            "spread_apy": 10.95
+          },
+          {
+            "symbol": "AVAXUSDT",
+            "binance_apy": -12.92,
+            "bybit_apy": -3.25,
+            "okx_apy": -9.95,
+            "mark_price": 5.7411,
+            "spread_apy": 9.67
+          },
+          {
+            "symbol": "LTCUSDT",
+            "binance_apy": -2.57,
+            "bybit_apy": -0.8,
+            "okx_apy": 5.25,
+            "mark_price": 42.2167,
+            "spread_apy": 7.82
+          },
+          {
+            "symbol": "LINKUSDT",
+            "binance_apy": -2.63,
+            "bybit_apy": 4.96,
+            "okx_apy": 3.53,
+            "mark_price": 7.8363,
+            "spread_apy": 7.59
+          },
+          {
+            "symbol": "XRPUSDT",
+            "binance_apy": 7.23,
+            "bybit_apy": 10.95,
+            "okx_apy": 5.57,
+            "mark_price": 0.8064,
+            "spread_apy": 5.38
+          },
+          {
+            "symbol": "DOGEUSDT",
+            "binance_apy": 9.99,
+            "bybit_apy": 5.22,
+            "okx_apy": 7.1,
+            "mark_price": 0.0492,
+            "spread_apy": 4.77
+          },
+          {
+            "symbol": "BTCUSDT",
+            "binance_apy": 4.21,
+            "bybit_apy": 1.1,
+            "okx_apy": 0.25,
+            "mark_price": 49402.0039,
+            "spread_apy": 3.96
+          },
+          {
+            "symbol": "ETHUSDT",
+            "binance_apy": 3.87,
+            "bybit_apy": 1.5,
+            "okx_apy": 1.33,
+            "mark_price": 1578.7028,
+            "spread_apy": 2.54
+          }
+        ]
+      }
+    },
+    {
+      "id": 30338,
+      "ts_utc": "2026-12-26T20:52:20.966+00:00",
+      "event_type": "RUNNER_CYCLE",
+      "severity": "INFO",
+      "payload": {
+        "ts_utc": "2026-12-26T20:52:20+00:00",
+        "mode": "PAPER",
+        "cycle": 29781,
+        "kill_switch_active": false,
+        "reconcile_ok": true,
+        "position_drifts": 0,
+        "missing_stops": 0,
+        "stops_repaired": 0,
+        "margin_warnings": [],
+        "eligible_carry_opps": [
+          {
+            "symbol": "ADAUSDT",
+            "mode": "CROSS_VENUE_PERP",
+            "long_venue": "binance",
+            "short_venue": "okx",
+            "gross_apy_pct": 29.17,
+            "amortized_cost_apy_pct": 6.85,
+            "net_apy_on_capital_pct": 22.31,
+            "basis_spread_bps": -9.77,
+            "score": 22.31
+          }
+        ],
+        "funding_matrix": [
+          {
+            "symbol": "ADAUSDT",
+            "binance_apy": -26.15,
+            "bybit_apy": -4.6,
+            "okx_apy": 3.02,
+            "mark_price": 0.1276,
+            "spread_apy": 29.17
+          },
+          {
+            "symbol": "SUIUSDT",
+            "binance_apy": -4.33,
+            "bybit_apy": 10.95,
+            "okx_apy": 8.17,
+            "mark_price": 0.5715,
+            "spread_apy": 15.28
+          },
+          {
+            "symbol": "SOLUSDT",
+            "binance_apy": 4.53,
+            "bybit_apy": -6.19,
+            "okx_apy": -8.31,
+            "mark_price": 60.2235,
+            "spread_apy": 12.84
+          },
+          {
+            "symbol": "AAVEUSDT",
+            "binance_apy": -7.43,
+            "bybit_apy": -10.15,
+            "okx_apy": -20.14,
+            "mark_price": 94.3619,
+            "spread_apy": 12.71
+          },
+          {
+            "symbol": "BNBUSDT",
+            "binance_apy": 0.0,
+            "bybit_apy": 10.95,
+            "okx_apy": 2.12,
+            "mark_price": 467.42,
+            "spread_apy": 10.95
+          },
+          {
+            "symbol": "AVAXUSDT",
+            "binance_apy": -12.92,
+            "bybit_apy": -3.25,
+            "okx_apy": -9.95,
+            "mark_price": 5.7411,
+            "spread_apy": 9.67
+          },
+          {
+            "symbol": "LTCUSDT",
+            "binance_apy": -2.57,
+            "bybit_apy": -0.8,
+            "okx_apy": 5.25,
+            "mark_price": 42.2167,
+            "spread_apy": 7.82
+          },
+          {
+            "symbol": "LINKUSDT",
+            "binance_apy": -2.63,
+            "bybit_apy": 4.96,
+            "okx_apy": 3.53,
+            "mark_price": 7.8363,
+            "spread_apy": 7.59
+          },
+          {
+            "symbol": "XRPUSDT",
+            "binance_apy": 7.23,
+            "bybit_apy": 10.95,
+            "okx_apy": 5.57,
+            "mark_price": 0.8064,
+            "spread_apy": 5.38
+          },
+          {
+            "symbol": "DOGEUSDT",
+            "binance_apy": 9.99,
+            "bybit_apy": 5.22,
+            "okx_apy": 7.1,
+            "mark_price": 0.0492,
+            "spread_apy": 4.77
+          },
+          {
+            "symbol": "BTCUSDT",
+            "binance_apy": 4.21,
+            "bybit_apy": 1.1,
+            "okx_apy": 0.25,
+            "mark_price": 49402.0039,
+            "spread_apy": 3.96
+          },
+          {
+            "symbol": "ETHUSDT",
+            "binance_apy": 3.87,
+            "bybit_apy": 1.5,
+            "okx_apy": 1.33,
+            "mark_price": 1578.7028,
+            "spread_apy": 2.54
+          }
+        ]
+      }
+    },
+    {
+      "id": 30337,
+      "ts_utc": "2026-12-26T20:51:44.535+00:00",
+      "event_type": "RUNNER_CYCLE",
+      "severity": "INFO",
+      "payload": {
+        "ts_utc": "2026-12-26T20:51:44+00:00",
+        "mode": "PAPER",
+        "cycle": 29780,
+        "kill_switch_active": false,
+        "reconcile_ok": true,
+        "position_drifts": 0,
+        "missing_stops": 0,
+        "stops_repaired": 0,
+        "margin_warnings": [],
+        "eligible_carry_opps": [
+          {
+            "symbol": "ADAUSDT",
+            "mode": "CROSS_VENUE_PERP",
+            "long_venue": "binance",
+            "short_venue": "okx",
+            "gross_apy_pct": 29.03,
+            "amortized_cost_apy_pct": 6.14,
+            "net_apy_on_capital_pct": 22.89,
+            "basis_spread_bps": -7.82,
+            "score": 22.89
+          }
+        ],
+        "funding_matrix": [
+          {
+            "symbol": "ADAUSDT",
+            "binance_apy": -26.15,
+            "bybit_apy": -5.01,
+            "okx_apy": 2.89,
+            "mark_price": 0.1278,
+            "spread_apy": 29.04
+          },
+          {
+            "symbol": "SUIUSDT",
+            "binance_apy": -4.28,
+            "bybit_apy": 10.95,
+            "okx_apy": 8.61,
+            "mark_price": 0.5719,
+            "spread_apy": 15.23
+          },
+          {
+            "symbol": "SOLUSDT",
+            "binance_apy": 4.53,
+            "bybit_apy": -6.19,
+            "okx_apy": -8.23,
+            "mark_price": 60.26,
+            "spread_apy": 12.76
+          },
+          {
+            "symbol": "AAVEUSDT",
+            "binance_apy": -7.43,
+            "bybit_apy": -9.94,
+            "okx_apy": -19.8,
+            "mark_price": 94.41,
+            "spread_apy": 12.37
+          },
+          {
+            "symbol": "BNBUSDT",
+            "binance_apy": 0.0,
+            "bybit_apy": 10.95,
+            "okx_apy": 2.07,
+            "mark_price": 467.6309,
+            "spread_apy": 10.95
+          },
+          {
+            "symbol": "AVAXUSDT",
+            "binance_apy": -12.92,
+            "bybit_apy": -3.25,
+            "okx_apy": -9.72,
+            "mark_price": 5.7452,
+            "spread_apy": 9.67
+          },
+          {
+            "symbol": "LTCUSDT",
+            "binance_apy": -2.57,
+            "bybit_apy": -0.9,
+            "okx_apy": 5.45,
+            "mark_price": 42.23,
+            "spread_apy": 8.02
+          },
+          {
+            "symbol": "LINKUSDT",
+            "binance_apy": -2.63,
+            "bybit_apy": 5.09,
+            "okx_apy": 3.76,
+            "mark_price": 7.842,
+            "spread_apy": 7.72
+          },
+          {
+            "symbol": "XRPUSDT",
+            "binance_apy": 7.23,
+            "bybit_apy": 10.95,
+            "okx_apy": 5.53,
+            "mark_price": 0.8068,
+            "spread_apy": 5.42
+          },
+          {
+            "symbol": "DOGEUSDT",
+            "binance_apy": 9.99,
+            "bybit_apy": 5.31,
+            "okx_apy": 7.34,
+            "mark_price": 0.0492,
+            "spread_apy": 4.68
+          },
+          {
+            "symbol": "BTCUSDT",
+            "binance_apy": 4.21,
+            "bybit_apy": 1.1,
+            "okx_apy": 0.28,
+            "mark_price": 49416.6711,
+            "spread_apy": 3.93
+          },
+          {
+            "symbol": "ETHUSDT",
+            "binance_apy": 3.87,
+            "bybit_apy": 1.5,
+            "okx_apy": 1.33,
+            "mark_price": 1579.42,
+            "spread_apy": 2.54
+          }
+        ]
+      }
+    },
+    {
+      "id": 30336,
+      "ts_utc": "2026-12-26T20:51:14.526+00:00",
+      "event_type": "RUNNER_CYCLE",
+      "severity": "INFO",
+      "payload": {
+        "ts_utc": "2026-12-26T20:51:14+00:00",
+        "mode": "PAPER",
+        "cycle": 29779,
+        "kill_switch_active": false,
+        "reconcile_ok": true,
+        "position_drifts": 0,
+        "missing_stops": 0,
+        "stops_repaired": 0,
+        "margin_warnings": [],
+        "eligible_carry_opps": [
+          {
+            "symbol": "ADAUSDT",
+            "mode": "CROSS_VENUE_PERP",
+            "long_venue": "binance",
+            "short_venue": "okx",
+            "gross_apy_pct": 29.03,
+            "amortized_cost_apy_pct": 6.14,
+            "net_apy_on_capital_pct": 22.89,
+            "basis_spread_bps": -7.82,
+            "score": 22.89
+          }
+        ],
+        "funding_matrix": [
+          {
+            "symbol": "ADAUSDT",
+            "binance_apy": -26.15,
+            "bybit_apy": -5.01,
+            "okx_apy": 2.89,
+            "mark_price": 0.1278,
+            "spread_apy": 29.04
+          },
+          {
+            "symbol": "SUIUSDT",
+            "binance_apy": -4.28,
+            "bybit_apy": 10.95,
+            "okx_apy": 8.61,
+            "mark_price": 0.5719,
+            "spread_apy": 15.23
+          },
+          {
+            "symbol": "SOLUSDT",
+            "binance_apy": 4.53,
+            "bybit_apy": -6.19,
+            "okx_apy": -8.23,
+            "mark_price": 60.26,
+            "spread_apy": 12.76
+          },
+          {
+            "symbol": "AAVEUSDT",
+            "binance_apy": -7.43,
+            "bybit_apy": -9.94,
+            "okx_apy": -19.8,
+            "mark_price": 94.41,
+            "spread_apy": 12.37
+          },
+          {
+            "symbol": "BNBUSDT",
+            "binance_apy": 0.0,
+            "bybit_apy": 10.95,
+            "okx_apy": 2.07,
+            "mark_price": 467.6309,
+            "spread_apy": 10.95
+          },
+          {
+            "symbol": "AVAXUSDT",
+            "binance_apy": -12.92,
+            "bybit_apy": -3.25,
+            "okx_apy": -9.72,
+            "mark_price": 5.7452,
+            "spread_apy": 9.67
+          },
+          {
+            "symbol": "LTCUSDT",
+            "binance_apy": -2.57,
+            "bybit_apy": -0.9,
+            "okx_apy": 5.45,
+            "mark_price": 42.23,
+            "spread_apy": 8.02
+          },
+          {
+            "symbol": "LINKUSDT",
+            "binance_apy": -2.63,
+            "bybit_apy": 5.09,
+            "okx_apy": 3.76,
+            "mark_price": 7.842,
+            "spread_apy": 7.72
+          },
+          {
+            "symbol": "XRPUSDT",
+            "binance_apy": 7.23,
+            "bybit_apy": 10.95,
+            "okx_apy": 5.53,
+            "mark_price": 0.8068,
+            "spread_apy": 5.42
+          },
+          {
+            "symbol": "DOGEUSDT",
+            "binance_apy": 9.99,
+            "bybit_apy": 5.31,
+            "okx_apy": 7.34,
+            "mark_price": 0.0492,
+            "spread_apy": 4.68
+          },
+          {
+            "symbol": "BTCUSDT",
+            "binance_apy": 4.21,
+            "bybit_apy": 1.1,
+            "okx_apy": 0.28,
+            "mark_price": 49416.6711,
+            "spread_apy": 3.93
+          },
+          {
+            "symbol": "ETHUSDT",
+            "binance_apy": 3.87,
+            "bybit_apy": 1.5,
+            "okx_apy": 1.33,
+            "mark_price": 1579.42,
+            "spread_apy": 2.54
+          }
+        ]
+      }
+    },
+    {
+      "id": 30335,
+      "ts_utc": "2026-12-26T20:50:39.347+00:00",
+      "event_type": "RUNNER_CYCLE",
+      "severity": "INFO",
+      "payload": {
+        "ts_utc": "2026-12-26T20:50:39+00:00",
+        "mode": "PAPER",
+        "cycle": 29778,
+        "kill_switch_active": false,
+        "reconcile_ok": true,
+        "position_drifts": 0,
+        "missing_stops": 0,
+        "stops_repaired": 0,
+        "margin_warnings": [],
+        "eligible_carry_opps": [
+          {
+            "symbol": "ADAUSDT",
+            "mode": "CROSS_VENUE_PERP",
+            "long_venue": "binance",
+            "short_venue": "okx",
+            "gross_apy_pct": 28.96,
+            "amortized_cost_apy_pct": 6.14,
+            "net_apy_on_capital_pct": 22.82,
+            "basis_spread_bps": -7.82,
+            "score": 22.82
+          }
+        ],
+        "funding_matrix": [
+          {
+            "symbol": "ADAUSDT",
+            "binance_apy": -26.32,
+            "bybit_apy": -5.25,
+            "okx_apy": 2.64,
+            "mark_price": 0.1278,
+            "spread_apy": 28.96
+          },
+          {
+            "symbol": "SUIUSDT",
+            "binance_apy": -4.28,
+            "bybit_apy": 10.95,
+            "okx_apy": 8.65,
+            "mark_price": 0.5721,
+            "spread_apy": 15.23
+          },
+          {
+            "symbol": "SOLUSDT",
+            "binance_apy": 4.55,
+            "bybit_apy": -6.19,
+            "okx_apy": -8.19,
+            "mark_price": 60.27,
+            "spread_apy": 12.74
+          },
+          {
+            "symbol": "AAVEUSDT",
+            "binance_apy": -7.3,
+            "bybit_apy": -9.77,
+            "okx_apy": -19.81,
+            "mark_price": 94.44,
+            "spread_apy": 12.51
+          },
+          {
+            "symbol": "BNBUSDT",
+            "binance_apy": 0.0,
+            "bybit_apy": 10.95,
+            "okx_apy": 2.08,
+            "mark_price": 467.67,
+            "spread_apy": 10.95
+          },
+          {
+            "symbol": "AVAXUSDT",
+            "binance_apy": -12.88,
+            "bybit_apy": -3.25,
+            "okx_apy": -9.63,
+            "mark_price": 5.746,
+            "spread_apy": 9.63
+          },
+          {
+            "symbol": "LTCUSDT",
+            "binance_apy": -2.5,
+            "bybit_apy": -1.08,
+            "okx_apy": 5.63,
+            "mark_price": 42.2218,
+            "spread_apy": 8.13
+          },
+          {
+            "symbol": "LINKUSDT",
+            "binance_apy": -2.59,
+            "bybit_apy": 5.32,
+            "okx_apy": 3.76,
+            "mark_price": 7.843,
+            "spread_apy": 7.91
+          },
+          {
+            "symbol": "XRPUSDT",
+            "binance_apy": 7.24,
+            "bybit_apy": 10.95,
+            "okx_apy": 5.57,
+            "mark_price": 0.8069,
+            "spread_apy": 5.38
+          },
+          {
+            "symbol": "DOGEUSDT",
+            "binance_apy": 10.16,
+            "bybit_apy": 5.54,
+            "okx_apy": 7.33,
+            "mark_price": 0.0492,
+            "spread_apy": 4.62
+          },
+          {
+            "symbol": "BTCUSDT",
+            "binance_apy": 4.22,
+            "bybit_apy": 1.1,
+            "okx_apy": 0.3,
+            "mark_price": 49428.4147,
+            "spread_apy": 3.92
+          },
+          {
+            "symbol": "ETHUSDT",
+            "binance_apy": 3.92,
+            "bybit_apy": 1.54,
+            "okx_apy": 1.33,
+            "mark_price": 1579.6096,
+            "spread_apy": 2.59
+          }
+        ]
+      }
+    },
+    {
+      "id": 30334,
+      "ts_utc": "2026-12-26T20:50:09.337+00:00",
+      "event_type": "RUNNER_CYCLE",
+      "severity": "INFO",
+      "payload": {
+        "ts_utc": "2026-12-26T20:50:09+00:00",
+        "mode": "PAPER",
+        "cycle": 29777,
+        "kill_switch_active": false,
+        "reconcile_ok": true,
+        "position_drifts": 0,
+        "missing_stops": 0,
+        "stops_repaired": 0,
+        "margin_warnings": [],
+        "eligible_carry_opps": [
+          {
+            "symbol": "ADAUSDT",
+            "mode": "CROSS_VENUE_PERP",
+            "long_venue": "binance",
+            "short_venue": "okx",
+            "gross_apy_pct": 28.96,
+            "amortized_cost_apy_pct": 6.14,
+            "net_apy_on_capital_pct": 22.82,
+            "basis_spread_bps": -7.82,
+            "score": 22.82
+          }
+        ],
+        "funding_matrix": [
+          {
+            "symbol": "ADAUSDT",
+            "binance_apy": -26.32,
+            "bybit_apy": -5.25,
+            "okx_apy": 2.64,
+            "mark_price": 0.1278,
+            "spread_apy": 28.96
+          },
+          {
+            "symbol": "SUIUSDT",
+            "binance_apy": -4.28,
+            "bybit_apy": 10.95,
+            "okx_apy": 8.65,
+            "mark_price": 0.5721,
+            "spread_apy": 15.23
+          },
+          {
+            "symbol": "SOLUSDT",
+            "binance_apy": 4.55,
+            "bybit_apy": -6.19,
+            "okx_apy": -8.19,
+            "mark_price": 60.27,
+            "spread_apy": 12.74
+          },
+          {
+            "symbol": "AAVEUSDT",
+            "binance_apy": -7.3,
+            "bybit_apy": -9.77,
+            "okx_apy": -19.81,
+            "mark_price": 94.44,
+            "spread_apy": 12.51
+          },
+          {
+            "symbol": "BNBUSDT",
+            "binance_apy": 0.0,
+            "bybit_apy": 10.95,
+            "okx_apy": 2.08,
+            "mark_price": 467.67,
+            "spread_apy": 10.95
+          },
+          {
+            "symbol": "AVAXUSDT",
+            "binance_apy": -12.88,
+            "bybit_apy": -3.25,
+            "okx_apy": -9.63,
+            "mark_price": 5.746,
+            "spread_apy": 9.63
+          },
+          {
+            "symbol": "LTCUSDT",
+            "binance_apy": -2.5,
+            "bybit_apy": -1.08,
+            "okx_apy": 5.63,
+            "mark_price": 42.2218,
+            "spread_apy": 8.13
+          },
+          {
+            "symbol": "LINKUSDT",
+            "binance_apy": -2.59,
+            "bybit_apy": 5.32,
+            "okx_apy": 3.76,
+            "mark_price": 7.843,
+            "spread_apy": 7.91
+          },
+          {
+            "symbol": "XRPUSDT",
+            "binance_apy": 7.24,
+            "bybit_apy": 10.95,
+            "okx_apy": 5.57,
+            "mark_price": 0.8069,
+            "spread_apy": 5.38
+          },
+          {
+            "symbol": "DOGEUSDT",
+            "binance_apy": 10.16,
+            "bybit_apy": 5.54,
+            "okx_apy": 7.33,
+            "mark_price": 0.0492,
+            "spread_apy": 4.62
+          },
+          {
+            "symbol": "BTCUSDT",
+            "binance_apy": 4.22,
+            "bybit_apy": 1.1,
+            "okx_apy": 0.3,
+            "mark_price": 49428.4147,
+            "spread_apy": 3.92
+          },
+          {
+            "symbol": "ETHUSDT",
+            "binance_apy": 3.92,
+            "bybit_apy": 1.54,
+            "okx_apy": 1.33,
+            "mark_price": 1579.6096,
+            "spread_apy": 2.59
+          }
+        ]
+      }
+    },
+    {
+      "id": 30333,
+      "ts_utc": "2026-12-26T20:49:31.538+00:00",
+      "event_type": "RUNNER_CYCLE",
+      "severity": "INFO",
+      "payload": {
+        "ts_utc": "2026-12-26T20:49:31+00:00",
+        "mode": "PAPER",
+        "cycle": 29776,
+        "kill_switch_active": false,
+        "reconcile_ok": true,
+        "position_drifts": 0,
+        "missing_stops": 0,
+        "stops_repaired": 0,
+        "margin_warnings": [],
+        "eligible_carry_opps": [
+          {
+            "symbol": "ADAUSDT",
+            "mode": "CROSS_VENUE_PERP",
+            "long_venue": "binance",
+            "short_venue": "okx",
+            "gross_apy_pct": 28.77,
+            "amortized_cost_apy_pct": 6.14,
+            "net_apy_on_capital_pct": 22.63,
+            "basis_spread_bps": -7.82,
+            "score": 22.63
+          }
+        ],
+        "funding_matrix": [
+          {
+            "symbol": "ADAUSDT",
+            "binance_apy": -26.37,
+            "bybit_apy": -5.09,
+            "okx_apy": 2.4,
+            "mark_price": 0.1278,
+            "spread_apy": 28.77
+          },
+          {
+            "symbol": "SUIUSDT",
+            "binance_apy": -4.3,
+            "bybit_apy": 10.95,
+            "okx_apy": 8.67,
+            "mark_price": 0.572,
+            "spread_apy": 15.25
+          },
+          {
+            "symbol": "AAVEUSDT",
+            "binance_apy": -7.12,
+            "bybit_apy": -9.67,
+            "okx_apy": -19.82,
+            "mark_price": 94.427,
+            "spread_apy": 12.7
+          },
+          {
+            "symbol": "SOLUSDT",
+            "binance_apy": 4.48,
+            "bybit_apy": -6.19,
+            "okx_apy": -8.15,
+            "mark_price": 60.2628,
+            "spread_apy": 12.63
+          },
+          {
+            "symbol": "BNBUSDT",
+            "binance_apy": 0.0,
+            "bybit_apy": 10.95,
+            "okx_apy": 2.01,
+            "mark_price": 467.58,
+            "spread_apy": 10.95
+          },
+          {
+            "symbol": "AVAXUSDT",
+            "binance_apy": -12.92,
+            "bybit_apy": -3.25,
+            "okx_apy": -9.71,
+            "mark_price": 5.746,
+            "spread_apy": 9.67
+          },
+          {
+            "symbol": "LTCUSDT",
+            "binance_apy": -2.4,
+            "bybit_apy": -1.12,
+            "okx_apy": 5.56,
+            "mark_price": 42.21,
+            "spread_apy": 7.96
+          },
+          {
+            "symbol": "LINKUSDT",
+            "binance_apy": -2.61,
+            "bybit_apy": 5.32,
+            "okx_apy": 3.86,
+            "mark_price": 7.8407,
+            "spread_apy": 7.93
+          },
+          {
+            "symbol": "XRPUSDT",
+            "binance_apy": 7.14,
+            "bybit_apy": 10.95,
+            "okx_apy": 5.53,
+            "mark_price": 0.8068,
+            "spread_apy": 5.42
+          },
+          {
+            "symbol": "DOGEUSDT",
+            "binance_apy": 10.4,
+            "bybit_apy": 5.63,
+            "okx_apy": 7.4,
+            "mark_price": 0.0492,
+            "spread_apy": 4.77
+          },
+          {
+            "symbol": "BTCUSDT",
+            "binance_apy": 4.13,
+            "bybit_apy": 1.1,
+            "okx_apy": 0.3,
+            "mark_price": 49416.7,
+            "spread_apy": 3.83
+          },
+          {
+            "symbol": "ETHUSDT",
+            "binance_apy": 3.94,
+            "bybit_apy": 1.52,
+            "okx_apy": 1.36,
+            "mark_price": 1579.572,
+            "spread_apy": 2.58
+          }
+        ]
+      }
+    },
+    {
+      "id": 30332,
+      "ts_utc": "2026-12-26T20:49:01.529+00:00",
+      "event_type": "RUNNER_CYCLE",
+      "severity": "INFO",
+      "payload": {
+        "ts_utc": "2026-12-26T20:49:01+00:00",
+        "mode": "PAPER",
+        "cycle": 29775,
+        "kill_switch_active": false,
+        "reconcile_ok": true,
+        "position_drifts": 0,
+        "missing_stops": 0,
+        "stops_repaired": 0,
+        "margin_warnings": [],
+        "eligible_carry_opps": [
+          {
+            "symbol": "ADAUSDT",
+            "mode": "CROSS_VENUE_PERP",
+            "long_venue": "binance",
+            "short_venue": "okx",
+            "gross_apy_pct": 28.77,
+            "amortized_cost_apy_pct": 6.14,
+            "net_apy_on_capital_pct": 22.63,
+            "basis_spread_bps": -7.82,
+            "score": 22.63
+          }
+        ],
+        "funding_matrix": [
+          {
+            "symbol": "ADAUSDT",
+            "binance_apy": -26.37,
+            "bybit_apy": -5.09,
+            "okx_apy": 2.4,
+            "mark_price": 0.1278,
+            "spread_apy": 28.77
+          },
+          {
+            "symbol": "SUIUSDT",
+            "binance_apy": -4.3,
+            "bybit_apy": 10.95,
+            "okx_apy": 8.67,
+            "mark_price": 0.572,
+            "spread_apy": 15.25
+          },
+          {
+            "symbol": "AAVEUSDT",
+            "binance_apy": -7.12,
+            "bybit_apy": -9.67,
+            "okx_apy": -19.82,
+            "mark_price": 94.427,
+            "spread_apy": 12.7
+          },
+          {
+            "symbol": "SOLUSDT",
+            "binance_apy": 4.48,
+            "bybit_apy": -6.19,
+            "okx_apy": -8.15,
+            "mark_price": 60.2628,
+            "spread_apy": 12.63
+          },
+          {
+            "symbol": "BNBUSDT",
+            "binance_apy": 0.0,
+            "bybit_apy": 10.95,
+            "okx_apy": 2.01,
+            "mark_price": 467.58,
+            "spread_apy": 10.95
+          },
+          {
+            "symbol": "AVAXUSDT",
+            "binance_apy": -12.92,
+            "bybit_apy": -3.25,
+            "okx_apy": -9.71,
+            "mark_price": 5.746,
+            "spread_apy": 9.67
+          },
+          {
+            "symbol": "LTCUSDT",
+            "binance_apy": -2.4,
+            "bybit_apy": -1.12,
+            "okx_apy": 5.56,
+            "mark_price": 42.21,
+            "spread_apy": 7.96
+          },
+          {
+            "symbol": "LINKUSDT",
+            "binance_apy": -2.61,
+            "bybit_apy": 5.32,
+            "okx_apy": 3.86,
+            "mark_price": 7.8407,
+            "spread_apy": 7.93
+          },
+          {
+            "symbol": "XRPUSDT",
+            "binance_apy": 7.14,
+            "bybit_apy": 10.95,
+            "okx_apy": 5.53,
+            "mark_price": 0.8068,
+            "spread_apy": 5.42
+          },
+          {
+            "symbol": "DOGEUSDT",
+            "binance_apy": 10.4,
+            "bybit_apy": 5.63,
+            "okx_apy": 7.4,
+            "mark_price": 0.0492,
+            "spread_apy": 4.77
+          },
+          {
+            "symbol": "BTCUSDT",
+            "binance_apy": 4.13,
+            "bybit_apy": 1.1,
+            "okx_apy": 0.3,
+            "mark_price": 49416.7,
+            "spread_apy": 3.83
+          },
+          {
+            "symbol": "ETHUSDT",
+            "binance_apy": 3.94,
+            "bybit_apy": 1.52,
+            "okx_apy": 1.36,
+            "mark_price": 1579.572,
+            "spread_apy": 2.58
+          }
+        ]
+      }
+    },
+    {
+      "id": 30331,
+      "ts_utc": "2026-12-26T20:48:24.724+00:00",
+      "event_type": "RUNNER_CYCLE",
+      "severity": "INFO",
+      "payload": {
+        "ts_utc": "2026-12-26T20:48:24+00:00",
+        "mode": "PAPER",
+        "cycle": 29774,
+        "kill_switch_active": false,
+        "reconcile_ok": true,
+        "position_drifts": 0,
+        "missing_stops": 0,
+        "stops_repaired": 0,
+        "margin_warnings": [],
+        "eligible_carry_opps": [
+          {
+            "symbol": "ADAUSDT",
+            "mode": "CROSS_VENUE_PERP",
+            "long_venue": "binance",
+            "short_venue": "okx",
+            "gross_apy_pct": 28.52,
+            "amortized_cost_apy_pct": 8.0,
+            "net_apy_on_capital_pct": 20.53,
+            "basis_spread_bps": -12.91,
+            "score": 20.53
+          }
+        ],
+        "funding_matrix": [
+          {
+            "symbol": "ADAUSDT",
+            "binance_apy": -26.37,
+            "bybit_apy": -4.93,
+            "okx_apy": 2.15,
+            "mark_price": 0.1278,
+            "spread_apy": 28.52
+          },
+          {
+            "symbol": "SUIUSDT",
+            "binance_apy": -4.3,
+            "bybit_apy": 10.95,
+            "okx_apy": 8.7,
+            "mark_price": 0.5722,
+            "spread_apy": 15.25
+          },
+          {
+            "symbol": "AAVEUSDT",
+            "binance_apy": -7.12,
+            "bybit_apy": -9.67,
+            "okx_apy": -19.73,
+            "mark_price": 94.46,
+            "spread_apy": 12.61
+          },
+          {
+            "symbol": "SOLUSDT",
+            "binance_apy": 4.48,
+            "bybit_apy": -6.19,
+            "okx_apy": -8.11,
+            "mark_price": 60.28,
+            "spread_apy": 12.59
+          },
+          {
+            "symbol": "BNBUSDT",
+            "binance_apy": 0.0,
+            "bybit_apy": 10.95,
+            "okx_apy": 2.04,
+            "mark_price": 467.67,
+            "spread_apy": 10.95
+          },
+          {
+            "symbol": "AVAXUSDT",
+            "binance_apy": -12.92,
+            "bybit_apy": -3.44,
+            "okx_apy": -9.64,
+            "mark_price": 5.7462,
+            "spread_apy": 9.48
+          },
+          {
+            "symbol": "LTCUSDT",
+            "binance_apy": -2.4,
+            "bybit_apy": -1.09,
+            "okx_apy": 5.7,
+            "mark_price": 42.2,
+            "spread_apy": 8.1
+          },
+          {
+            "symbol": "LINKUSDT",
+            "binance_apy": -2.61,
+            "bybit_apy": 5.32,
+            "okx_apy": 3.85,
+            "mark_price": 7.842,
+            "spread_apy": 7.93
+          },
+          {
+            "symbol": "XRPUSDT",
+            "binance_apy": 7.14,
+            "bybit_apy": 10.95,
+            "okx_apy": 5.49,
+            "mark_price": 0.8068,
+            "spread_apy": 5.46
+          },
+          {
+            "symbol": "DOGEUSDT",
+            "binance_apy": 10.4,
+            "bybit_apy": 5.74,
+            "okx_apy": 7.38,
+            "mark_price": 0.0492,
+            "spread_apy": 4.66
+          },
+          {
+            "symbol": "BTCUSDT",
+            "binance_apy": 4.13,
+            "bybit_apy": 1.1,
+            "okx_apy": 0.3,
+            "mark_price": 49431.9,
+            "spread_apy": 3.83
+          },
+          {
+            "symbol": "ETHUSDT",
+            "binance_apy": 3.94,
+            "bybit_apy": 1.64,
+            "okx_apy": 1.38,
+            "mark_price": 1579.91,
+            "spread_apy": 2.56
+          }
+        ]
+      }
+    },
+    {
+      "id": 30330,
+      "ts_utc": "2026-12-26T20:47:54.714+00:00",
+      "event_type": "RUNNER_CYCLE",
+      "severity": "INFO",
+      "payload": {
+        "ts_utc": "2026-12-26T20:47:54+00:00",
+        "mode": "PAPER",
+        "cycle": 29773,
+        "kill_switch_active": false,
+        "reconcile_ok": true,
+        "position_drifts": 0,
+        "missing_stops": 0,
+        "stops_repaired": 0,
+        "margin_warnings": [],
+        "eligible_carry_opps": [
+          {
+            "symbol": "ADAUSDT",
+            "mode": "CROSS_VENUE_PERP",
+            "long_venue": "binance",
+            "short_venue": "okx",
+            "gross_apy_pct": 28.52,
+            "amortized_cost_apy_pct": 8.0,
+            "net_apy_on_capital_pct": 20.53,
+            "basis_spread_bps": -12.91,
+            "score": 20.53
+          }
+        ],
+        "funding_matrix": [
+          {
+            "symbol": "ADAUSDT",
+            "binance_apy": -26.37,
+            "bybit_apy": -4.93,
+            "okx_apy": 2.15,
+            "mark_price": 0.1278,
+            "spread_apy": 28.52
+          },
+          {
+            "symbol": "SUIUSDT",
+            "binance_apy": -4.3,
+            "bybit_apy": 10.95,
+            "okx_apy": 8.7,
+            "mark_price": 0.5722,
+            "spread_apy": 15.25
+          },
+          {
+            "symbol": "AAVEUSDT",
+            "binance_apy": -7.12,
+            "bybit_apy": -9.67,
+            "okx_apy": -19.73,
+            "mark_price": 94.46,
+            "spread_apy": 12.61
+          },
+          {
+            "symbol": "SOLUSDT",
+            "binance_apy": 4.48,
+            "bybit_apy": -6.19,
+            "okx_apy": -8.11,
+            "mark_price": 60.28,
+            "spread_apy": 12.59
+          },
+          {
+            "symbol": "BNBUSDT",
+            "binance_apy": 0.0,
+            "bybit_apy": 10.95,
+            "okx_apy": 2.04,
+            "mark_price": 467.67,
+            "spread_apy": 10.95
+          },
+          {
+            "symbol": "AVAXUSDT",
+            "binance_apy": -12.92,
+            "bybit_apy": -3.44,
+            "okx_apy": -9.64,
+            "mark_price": 5.7462,
+            "spread_apy": 9.48
+          },
+          {
+            "symbol": "LTCUSDT",
+            "binance_apy": -2.4,
+            "bybit_apy": -1.09,
+            "okx_apy": 5.7,
+            "mark_price": 42.2,
+            "spread_apy": 8.1
+          },
+          {
+            "symbol": "LINKUSDT",
+            "binance_apy": -2.61,
+            "bybit_apy": 5.32,
+            "okx_apy": 3.85,
+            "mark_price": 7.842,
+            "spread_apy": 7.93
+          },
+          {
+            "symbol": "XRPUSDT",
+            "binance_apy": 7.14,
+            "bybit_apy": 10.95,
+            "okx_apy": 5.49,
+            "mark_price": 0.8068,
+            "spread_apy": 5.46
+          },
+          {
+            "symbol": "DOGEUSDT",
+            "binance_apy": 10.4,
+            "bybit_apy": 5.74,
+            "okx_apy": 7.38,
+            "mark_price": 0.0492,
+            "spread_apy": 4.66
+          },
+          {
+            "symbol": "BTCUSDT",
+            "binance_apy": 4.13,
+            "bybit_apy": 1.1,
+            "okx_apy": 0.3,
+            "mark_price": 49431.9,
+            "spread_apy": 3.83
+          },
+          {
+            "symbol": "ETHUSDT",
+            "binance_apy": 3.94,
+            "bybit_apy": 1.64,
+            "okx_apy": 1.38,
+            "mark_price": 1579.91,
+            "spread_apy": 2.56
+          }
+        ]
+      }
+    },
+    {
+      "id": 30329,
+      "ts_utc": "2026-12-26T20:47:17.817+00:00",
+      "event_type": "RUNNER_CYCLE",
+      "severity": "INFO",
+      "payload": {
+        "ts_utc": "2026-12-26T20:47:17+00:00",
+        "mode": "PAPER",
+        "cycle": 29772,
+        "kill_switch_active": false,
+        "reconcile_ok": true,
+        "position_drifts": 0,
+        "missing_stops": 0,
+        "stops_repaired": 0,
+        "margin_warnings": [],
+        "eligible_carry_opps": [
+          {
+            "symbol": "ADAUSDT",
+            "mode": "CROSS_VENUE_PERP",
+            "long_venue": "binance",
+            "short_venue": "okx",
+            "gross_apy_pct": 28.47,
+            "amortized_cost_apy_pct": 6.14,
+            "net_apy_on_capital_pct": 22.33,
+            "basis_spread_bps": -7.82,
+            "score": 22.33
+          }
+        ],
+        "funding_matrix": [
+          {
+            "symbol": "ADAUSDT",
+            "binance_apy": -26.56,
+            "bybit_apy": -4.91,
+            "okx_apy": 1.9,
+            "mark_price": 0.1278,
+            "spread_apy": 28.46
+          },
+          {
+            "symbol": "SUIUSDT",
+            "binance_apy": -4.32,
+            "bybit_apy": 10.95,
+            "okx_apy": 8.67,
+            "mark_price": 0.572,
+            "spread_apy": 15.27
+          },
+          {
+            "symbol": "SOLUSDT",
+            "binance_apy": 4.46,
+            "bybit_apy": -6.29,
+            "okx_apy": -8.15,
+            "mark_price": 60.2527,
+            "spread_apy": 12.61
+          },
+          {
+            "symbol": "AAVEUSDT",
+            "binance_apy": -7.03,
+            "bybit_apy": -9.56,
+            "okx_apy": -19.6,
+            "mark_price": 94.4423,
+            "spread_apy": 12.57
+          },
+          {
+            "symbol": "BNBUSDT",
+            "binance_apy": 0.0,
+            "bybit_apy": 10.95,
+            "okx_apy": 2.0,
+            "mark_price": 467.63,
+            "spread_apy": 10.95
+          },
+          {
+            "symbol": "AVAXUSDT",
+            "binance_apy": -12.92,
+            "bybit_apy": -3.57,
+            "okx_apy": -9.65,
+            "mark_price": 5.7456,
+            "spread_apy": 9.35
+          },
+          {
+            "symbol": "LTCUSDT",
+            "binance_apy": -2.41,
+            "bybit_apy": -1.37,
+            "okx_apy": 5.71,
+            "mark_price": 42.22,
+            "spread_apy": 8.12
+          },
+          {
+            "symbol": "LINKUSDT",
+            "binance_apy": -2.61,
+            "bybit_apy": 5.45,
+            "okx_apy": 3.83,
+            "mark_price": 7.8391,
+            "spread_apy": 8.06
+          },
+          {
+            "symbol": "XRPUSDT",
+            "binance_apy": 7.12,
+            "bybit_apy": 10.95,
+            "okx_apy": 5.45,
+            "mark_price": 0.8066,
+            "spread_apy": 5.5
+          },
+          {
+            "symbol": "DOGEUSDT",
+            "binance_apy": 10.45,
+            "bybit_apy": 5.57,
+            "okx_apy": 7.37,
+            "mark_price": 0.0492,
+            "spread_apy": 4.88
+          },
+          {
+            "symbol": "BTCUSDT",
+            "binance_apy": 4.07,
+            "bybit_apy": 1.1,
+            "okx_apy": 0.33,
+            "mark_price": 49430.2691,
+            "spread_apy": 3.74
+          },
+          {
+            "symbol": "ETHUSDT",
+            "binance_apy": 3.96,
+            "bybit_apy": 1.64,
+            "okx_apy": 1.36,
+            "mark_price": 1579.6926,
+            "spread_apy": 2.6
+          }
+        ]
+      }
+    },
+    {
+      "id": 30328,
+      "ts_utc": "2026-12-26T20:46:47.808+00:00",
+      "event_type": "RUNNER_CYCLE",
+      "severity": "INFO",
+      "payload": {
+        "ts_utc": "2026-12-26T20:46:47+00:00",
+        "mode": "PAPER",
+        "cycle": 29771,
+        "kill_switch_active": false,
+        "reconcile_ok": true,
+        "position_drifts": 0,
+        "missing_stops": 0,
+        "stops_repaired": 0,
+        "margin_warnings": [],
+        "eligible_carry_opps": [
+          {
+            "symbol": "ADAUSDT",
+            "mode": "CROSS_VENUE_PERP",
+            "long_venue": "binance",
+            "short_venue": "okx",
+            "gross_apy_pct": 28.47,
+            "amortized_cost_apy_pct": 6.14,
+            "net_apy_on_capital_pct": 22.33,
+            "basis_spread_bps": -7.82,
+            "score": 22.33
+          }
+        ],
+        "funding_matrix": [
+          {
+            "symbol": "ADAUSDT",
+            "binance_apy": -26.56,
+            "bybit_apy": -4.91,
+            "okx_apy": 1.9,
+            "mark_price": 0.1278,
+            "spread_apy": 28.46
+          },
+          {
+            "symbol": "SUIUSDT",
+            "binance_apy": -4.32,
+            "bybit_apy": 10.95,
+            "okx_apy": 8.67,
+            "mark_price": 0.572,
+            "spread_apy": 15.27
+          },
+          {
+            "symbol": "SOLUSDT",
+            "binance_apy": 4.46,
+            "bybit_apy": -6.29,
+            "okx_apy": -8.15,
+            "mark_price": 60.2527,
+            "spread_apy": 12.61
+          },
+          {
+            "symbol": "AAVEUSDT",
+            "binance_apy": -7.03,
+            "bybit_apy": -9.56,
+            "okx_apy": -19.6,
+            "mark_price": 94.4423,
+            "spread_apy": 12.57
+          },
+          {
+            "symbol": "BNBUSDT",
+            "binance_apy": 0.0,
+            "bybit_apy": 10.95,
+            "okx_apy": 2.0,
+            "mark_price": 467.63,
+            "spread_apy": 10.95
+          },
+          {
+            "symbol": "AVAXUSDT",
+            "binance_apy": -12.92,
+            "bybit_apy": -3.57,
+            "okx_apy": -9.65,
+            "mark_price": 5.7456,
+            "spread_apy": 9.35
+          },
+          {
+            "symbol": "LTCUSDT",
+            "binance_apy": -2.41,
+            "bybit_apy": -1.37,
+            "okx_apy": 5.71,
+            "mark_price": 42.22,
+            "spread_apy": 8.12
+          },
+          {
+            "symbol": "LINKUSDT",
+            "binance_apy": -2.61,
+            "bybit_apy": 5.45,
+            "okx_apy": 3.83,
+            "mark_price": 7.8391,
+            "spread_apy": 8.06
+          },
+          {
+            "symbol": "XRPUSDT",
+            "binance_apy": 7.12,
+            "bybit_apy": 10.95,
+            "okx_apy": 5.45,
+            "mark_price": 0.8066,
+            "spread_apy": 5.5
+          },
+          {
+            "symbol": "DOGEUSDT",
+            "binance_apy": 10.45,
+            "bybit_apy": 5.57,
+            "okx_apy": 7.37,
+            "mark_price": 0.0492,
+            "spread_apy": 4.88
+          },
+          {
+            "symbol": "BTCUSDT",
+            "binance_apy": 4.07,
+            "bybit_apy": 1.1,
+            "okx_apy": 0.33,
+            "mark_price": 49430.2691,
+            "spread_apy": 3.74
+          },
+          {
+            "symbol": "ETHUSDT",
+            "binance_apy": 3.96,
+            "bybit_apy": 1.64,
+            "okx_apy": 1.36,
+            "mark_price": 1579.6926,
+            "spread_apy": 2.6
+          }
+        ]
+      }
+    },
+    {
+      "id": 30327,
+      "ts_utc": "2026-12-26T20:46:11.443+00:00",
+      "event_type": "RUNNER_CYCLE",
+      "severity": "INFO",
+      "payload": {
+        "ts_utc": "2026-12-26T20:46:11+00:00",
+        "mode": "PAPER",
+        "cycle": 29770,
+        "kill_switch_active": false,
+        "reconcile_ok": true,
+        "position_drifts": 0,
+        "missing_stops": 0,
+        "stops_repaired": 0,
+        "margin_warnings": [],
+        "eligible_carry_opps": [
+          {
+            "symbol": "ADAUSDT",
+            "mode": "CROSS_VENUE_PERP",
+            "long_venue": "binance",
+            "short_venue": "okx",
+            "gross_apy_pct": 28.29,
+            "amortized_cost_apy_pct": 4.29,
+            "net_apy_on_capital_pct": 23.99,
+            "basis_spread_bps": -2.77,
+            "score": 23.99
+          }
+        ],
+        "funding_matrix": [
+          {
+            "symbol": "ADAUSDT",
+            "binance_apy": -26.63,
+            "bybit_apy": -5.33,
+            "okx_apy": 1.66,
+            "mark_price": 0.1275,
+            "spread_apy": 28.29
+          },
+          {
+            "symbol": "SUIUSDT",
+            "binance_apy": -4.19,
+            "bybit_apy": 10.95,
+            "okx_apy": 8.65,
+            "mark_price": 0.5717,
+            "spread_apy": 15.14
+          },
+          {
+            "symbol": "AAVEUSDT",
+            "binance_apy": -6.77,
+            "bybit_apy": -9.56,
+            "okx_apy": -19.56,
+            "mark_price": 94.4,
+            "spread_apy": 12.79
+          },
+          {
+            "symbol": "SOLUSDT",
+            "binance_apy": 4.46,
+            "bybit_apy": -6.39,
+            "okx_apy": -8.19,
+            "mark_price": 60.25,
+            "spread_apy": 12.65
+          },
+          {
+            "symbol": "BNBUSDT",
+            "binance_apy": 0.0,
+            "bybit_apy": 10.95,
+            "okx_apy": 1.96,
+            "mark_price": 467.5154,
+            "spread_apy": 10.95
+          },
+          {
+            "symbol": "AVAXUSDT",
+            "binance_apy": -12.88,
+            "bybit_apy": -3.65,
+            "okx_apy": -9.59,
+            "mark_price": 5.744,
+            "spread_apy": 9.23
+          },
+          {
+            "symbol": "LTCUSDT",
+            "binance_apy": -2.4,
+            "bybit_apy": -1.61,
+            "okx_apy": 5.79,
+            "mark_price": 42.22,
+            "spread_apy": 8.19
+          },
+          {
+            "symbol": "LINKUSDT",
+            "binance_apy": -2.54,
+            "bybit_apy": 5.55,
+            "okx_apy": 3.88,
+            "mark_price": 7.837,
+            "spread_apy": 8.09
+          },
+          {
+            "symbol": "XRPUSDT",
+            "binance_apy": 7.14,
+            "bybit_apy": 10.95,
+            "okx_apy": 5.41,
+            "mark_price": 0.8064,
+            "spread_apy": 5.54
+          },
+          {
+            "symbol": "DOGEUSDT",
+            "binance_apy": 10.58,
+            "bybit_apy": 5.46,
+            "okx_apy": 7.26,
+            "mark_price": 0.0492,
+            "spread_apy": 5.12
+          },
+          {
+            "symbol": "BTCUSDT",
+            "binance_apy": 4.02,
+            "bybit_apy": 1.1,
+            "okx_apy": 0.29,
+            "mark_price": 49423.8,
+            "spread_apy": 3.73
+          },
+          {
+            "symbol": "ETHUSDT",
+            "binance_apy": 3.95,
+            "bybit_apy": 1.64,
+            "okx_apy": 1.36,
+            "mark_price": 1579.4595,
+            "spread_apy": 2.59
+          }
+        ]
+      }
+    },
+    {
+      "id": 30326,
+      "ts_utc": "2026-12-26T20:45:41.433+00:00",
+      "event_type": "RUNNER_CYCLE",
+      "severity": "INFO",
+      "payload": {
+        "ts_utc": "2026-12-26T20:45:41+00:00",
+        "mode": "PAPER",
+        "cycle": 29769,
+        "kill_switch_active": false,
+        "reconcile_ok": true,
+        "position_drifts": 0,
+        "missing_stops": 0,
+        "stops_repaired": 0,
+        "margin_warnings": [],
+        "eligible_carry_opps": [
+          {
+            "symbol": "ADAUSDT",
+            "mode": "CROSS_VENUE_PERP",
+            "long_venue": "binance",
+            "short_venue": "okx",
+            "gross_apy_pct": 28.29,
+            "amortized_cost_apy_pct": 4.29,
+            "net_apy_on_capital_pct": 23.99,
+            "basis_spread_bps": -2.77,
+            "score": 23.99
+          }
+        ],
+        "funding_matrix": [
+          {
+            "symbol": "ADAUSDT",
+            "binance_apy": -26.63,
+            "bybit_apy": -5.33,
+            "okx_apy": 1.66,
+            "mark_price": 0.1275,
+            "spread_apy": 28.29
+          },
+          {
+            "symbol": "SUIUSDT",
+            "binance_apy": -4.19,
+            "bybit_apy": 10.95,
+            "okx_apy": 8.65,
+            "mark_price": 0.5717,
+            "spread_apy": 15.14
+          },
+          {
+            "symbol": "AAVEUSDT",
+            "binance_apy": -6.77,
+            "bybit_apy": -9.56,
+            "okx_apy": -19.56,
+            "mark_price": 94.4,
+            "spread_apy": 12.79
+          },
+          {
+            "symbol": "SOLUSDT",
+            "binance_apy": 4.46,
+            "bybit_apy": -6.39,
+            "okx_apy": -8.19,
+            "mark_price": 60.25,
+            "spread_apy": 12.65
+          },
+          {
+            "symbol": "BNBUSDT",
+            "binance_apy": 0.0,
+            "bybit_apy": 10.95,
+            "okx_apy": 1.96,
+            "mark_price": 467.5154,
+            "spread_apy": 10.95
+          },
+          {
+            "symbol": "AVAXUSDT",
+            "binance_apy": -12.88,
+            "bybit_apy": -3.65,
+            "okx_apy": -9.59,
+            "mark_price": 5.744,
+            "spread_apy": 9.23
+          },
+          {
+            "symbol": "LTCUSDT",
+            "binance_apy": -2.4,
+            "bybit_apy": -1.61,
+            "okx_apy": 5.79,
+            "mark_price": 42.22,
+            "spread_apy": 8.19
+          },
+          {
+            "symbol": "LINKUSDT",
+            "binance_apy": -2.54,
+            "bybit_apy": 5.55,
+            "okx_apy": 3.88,
+            "mark_price": 7.837,
+            "spread_apy": 8.09
+          },
+          {
+            "symbol": "XRPUSDT",
+            "binance_apy": 7.14,
+            "bybit_apy": 10.95,
+            "okx_apy": 5.41,
+            "mark_price": 0.8064,
+            "spread_apy": 5.54
+          },
+          {
+            "symbol": "DOGEUSDT",
+            "binance_apy": 10.58,
+            "bybit_apy": 5.46,
+            "okx_apy": 7.26,
+            "mark_price": 0.0492,
+            "spread_apy": 5.12
+          },
+          {
+            "symbol": "BTCUSDT",
+            "binance_apy": 4.02,
+            "bybit_apy": 1.1,
+            "okx_apy": 0.29,
+            "mark_price": 49423.8,
+            "spread_apy": 3.73
+          },
+          {
+            "symbol": "ETHUSDT",
+            "binance_apy": 3.95,
+            "bybit_apy": 1.64,
+            "okx_apy": 1.36,
+            "mark_price": 1579.4595,
+            "spread_apy": 2.59
+          }
+        ]
+      }
+    },
+    {
+      "id": 30325,
+      "ts_utc": "2026-12-26T20:45:06.069+00:00",
+      "event_type": "RUNNER_CYCLE",
+      "severity": "INFO",
+      "payload": {
+        "ts_utc": "2026-12-26T20:45:06+00:00",
+        "mode": "PAPER",
+        "cycle": 29768,
+        "kill_switch_active": false,
+        "reconcile_ok": true,
+        "position_drifts": 0,
+        "missing_stops": 0,
+        "stops_repaired": 0,
+        "margin_warnings": [],
+        "eligible_carry_opps": [
+          {
+            "symbol": "ADAUSDT",
+            "mode": "CROSS_VENUE_PERP",
+            "long_venue": "binance",
+            "short_venue": "okx",
+            "gross_apy_pct": 28.4,
+            "amortized_cost_apy_pct": 9.0,
+            "net_apy_on_capital_pct": 19.39,
+            "basis_spread_bps": -15.66,
+            "score": 19.39
+          }
+        ],
+        "funding_matrix": [
+          {
+            "symbol": "ADAUSDT",
+            "binance_apy": -26.63,
+            "bybit_apy": -5.24,
+            "okx_apy": 1.77,
+            "mark_price": 0.1277,
+            "spread_apy": 28.4
+          },
+          {
+            "symbol": "SUIUSDT",
+            "binance_apy": -4.04,
+            "bybit_apy": 10.95,
+            "okx_apy": 8.79,
+            "mark_price": 0.5717,
+            "spread_apy": 14.99
+          },
+          {
+            "symbol": "AAVEUSDT",
+            "binance_apy": -6.77,
+            "bybit_apy": -9.27,
+            "okx_apy": -19.47,
+            "mark_price": 94.42,
+            "spread_apy": 12.7
+          },
+          {
+            "symbol": "SOLUSDT",
+            "binance_apy": 4.46,
+            "bybit_apy": -6.46,
+            "okx_apy": -8.14,
+            "mark_price": 60.2516,
+            "spread_apy": 12.6
+          },
+          {
+            "symbol": "BNBUSDT",
+            "binance_apy": 0.0,
+            "bybit_apy": 10.95,
+            "okx_apy": 1.96,
+            "mark_price": 467.5141,
+            "spread_apy": 10.95
+          },
+          {
+            "symbol": "AVAXUSDT",
+            "binance_apy": -12.88,
+            "bybit_apy": -3.54,
+            "okx_apy": -9.48,
+            "mark_price": 5.745,
+            "spread_apy": 9.34
+          },
+          {
+            "symbol": "LTCUSDT",
+            "binance_apy": -2.4,
+            "bybit_apy": -1.61,
+            "okx_apy": 5.93,
+            "mark_price": 42.1793,
+            "spread_apy": 8.33
+          },
+          {
+            "symbol": "LINKUSDT",
+            "binance_apy": -2.54,
+            "bybit_apy": 5.65,
+            "okx_apy": 3.98,
+            "mark_price": 7.836,
+            "spread_apy": 8.19
+          },
+          {
+            "symbol": "XRPUSDT",
+            "binance_apy": 7.14,
+            "bybit_apy": 10.95,
+            "okx_apy": 5.48,
+            "mark_price": 0.807,
+            "spread_apy": 5.47
+          },
+          {
+            "symbol": "DOGEUSDT",
+            "binance_apy": 10.58,
+            "bybit_apy": 5.53,
+            "okx_apy": 7.33,
+            "mark_price": 0.0492,
+            "spread_apy": 5.05
+          },
+          {
+            "symbol": "BTCUSDT",
+            "binance_apy": 4.02,
+            "bybit_apy": 1.1,
+            "okx_apy": 0.31,
+            "mark_price": 49424.664,
+            "spread_apy": 3.71
+          },
+          {
+            "symbol": "ETHUSDT",
+            "binance_apy": 3.95,
+            "bybit_apy": 1.64,
+            "okx_apy": 1.4,
+            "mark_price": 1579.58,
+            "spread_apy": 2.55
+          }
+        ]
+      }
+    },
+    {
+      "id": 30324,
+      "ts_utc": "2026-12-26T20:44:36.056+00:00",
+      "event_type": "RUNNER_CYCLE",
+      "severity": "INFO",
+      "payload": {
+        "ts_utc": "2026-12-26T20:44:36+00:00",
+        "mode": "PAPER",
+        "cycle": 29767,
+        "kill_switch_active": false,
+        "reconcile_ok": true,
+        "position_drifts": 0,
+        "missing_stops": 0,
+        "stops_repaired": 0,
+        "margin_warnings": [],
+        "eligible_carry_opps": [
+          {
+            "symbol": "ADAUSDT",
+            "mode": "CROSS_VENUE_PERP",
+            "long_venue": "binance",
+            "short_venue": "okx",
+            "gross_apy_pct": 28.4,
+            "amortized_cost_apy_pct": 9.0,
+            "net_apy_on_capital_pct": 19.39,
+            "basis_spread_bps": -15.66,
+            "score": 19.39
+          }
+        ],
+        "funding_matrix": [
+          {
+            "symbol": "ADAUSDT",
+            "binance_apy": -26.63,
+            "bybit_apy": -5.24,
+            "okx_apy": 1.77,
+            "mark_price": 0.1277,
+            "spread_apy": 28.4
+          },
+          {
+            "symbol": "SUIUSDT",
+            "binance_apy": -4.04,
+            "bybit_apy": 10.95,
+            "okx_apy": 8.79,
+            "mark_price": 0.5717,
+            "spread_apy": 14.99
+          },
+          {
+            "symbol": "AAVEUSDT",
+            "binance_apy": -6.77,
+            "bybit_apy": -9.27,
+            "okx_apy": -19.47,
+            "mark_price": 94.42,
+            "spread_apy": 12.7
+          },
+          {
+            "symbol": "SOLUSDT",
+            "binance_apy": 4.46,
+            "bybit_apy": -6.46,
+            "okx_apy": -8.14,
+            "mark_price": 60.2516,
+            "spread_apy": 12.6
+          },
+          {
+            "symbol": "BNBUSDT",
+            "binance_apy": 0.0,
+            "bybit_apy": 10.95,
+            "okx_apy": 1.96,
+            "mark_price": 467.5141,
+            "spread_apy": 10.95
+          },
+          {
+            "symbol": "AVAXUSDT",
+            "binance_apy": -12.88,
+            "bybit_apy": -3.54,
+            "okx_apy": -9.48,
+            "mark_price": 5.745,
+            "spread_apy": 9.34
+          },
+          {
+            "symbol": "LTCUSDT",
+            "binance_apy": -2.4,
+            "bybit_apy": -1.61,
+            "okx_apy": 5.93,
+            "mark_price": 42.1793,
+            "spread_apy": 8.33
+          },
+          {
+            "symbol": "LINKUSDT",
+            "binance_apy": -2.54,
+            "bybit_apy": 5.65,
+            "okx_apy": 3.98,
+            "mark_price": 7.836,
+            "spread_apy": 8.19
+          },
+          {
+            "symbol": "XRPUSDT",
+            "binance_apy": 7.14,
+            "bybit_apy": 10.95,
+            "okx_apy": 5.48,
+            "mark_price": 0.807,
+            "spread_apy": 5.47
+          },
+          {
+            "symbol": "DOGEUSDT",
+            "binance_apy": 10.58,
+            "bybit_apy": 5.53,
+            "okx_apy": 7.33,
+            "mark_price": 0.0492,
+            "spread_apy": 5.05
+          },
+          {
+            "symbol": "BTCUSDT",
+            "binance_apy": 4.02,
+            "bybit_apy": 1.1,
+            "okx_apy": 0.31,
+            "mark_price": 49424.664,
+            "spread_apy": 3.71
+          },
+          {
+            "symbol": "ETHUSDT",
+            "binance_apy": 3.95,
+            "bybit_apy": 1.64,
+            "okx_apy": 1.4,
+            "mark_price": 1579.58,
+            "spread_apy": 2.55
+          }
+        ]
+      }
+    },
+    {
+      "id": 30323,
+      "ts_utc": "2026-12-26T20:43:58.729+00:00",
+      "event_type": "RUNNER_CYCLE",
+      "severity": "INFO",
+      "payload": {
+        "ts_utc": "2026-12-26T20:43:58+00:00",
+        "mode": "PAPER",
+        "cycle": 29766,
+        "kill_switch_active": false,
+        "reconcile_ok": true,
+        "position_drifts": 0,
+        "missing_stops": 0,
+        "stops_repaired": 0,
+        "margin_warnings": [],
+        "eligible_carry_opps": [
+          {
+            "symbol": "ADAUSDT",
+            "mode": "CROSS_VENUE_PERP",
+            "long_venue": "binance",
+            "short_venue": "okx",
+            "gross_apy_pct": 28.6,
+            "amortized_cost_apy_pct": 6.14,
+            "net_apy_on_capital_pct": 22.45,
+            "basis_spread_bps": -7.83,
+            "score": 22.45
+          }
+        ],
+        "funding_matrix": [
+          {
+            "symbol": "ADAUSDT",
+            "binance_apy": -26.72,
+            "bybit_apy": -5.67,
+            "okx_apy": 1.88,
+            "mark_price": 0.1277,
+            "spread_apy": 28.6
+          },
+          {
+            "symbol": "SUIUSDT",
+            "binance_apy": -4.04,
+            "bybit_apy": 10.95,
+            "okx_apy": 8.93,
+            "mark_price": 0.5717,
+            "spread_apy": 14.99
+          },
+          {
+            "symbol": "AAVEUSDT",
+            "binance_apy": -6.61,
+            "bybit_apy": -9.18,
+            "okx_apy": -19.38,
+            "mark_price": 94.4551,
+            "spread_apy": 12.77
+          },
+          {
+            "symbol": "SOLUSDT",
+            "binance_apy": 4.46,
+            "bybit_apy": -6.46,
+            "okx_apy": -8.18,
+            "mark_price": 60.26,
+            "spread_apy": 12.64
+          },
+          {
+            "symbol": "BNBUSDT",
+            "binance_apy": 0.0,
+            "bybit_apy": 10.95,
+            "okx_apy": 1.98,
+            "mark_price": 467.51,
+            "spread_apy": 10.95
+          },
+          {
+            "symbol": "AVAXUSDT",
+            "binance_apy": -12.83,
+            "bybit_apy": -3.63,
+            "okx_apy": -9.43,
+            "mark_price": 5.7462,
+            "spread_apy": 9.2
+          },
+          {
+            "symbol": "LTCUSDT",
+            "binance_apy": -2.33,
+            "bybit_apy": -1.78,
+            "okx_apy": 6.07,
+            "mark_price": 42.19,
+            "spread_apy": 8.4
+          },
+          {
+            "symbol": "LINKUSDT",
+            "binance_apy": -2.37,
+            "bybit_apy": 5.71,
+            "okx_apy": 4.2,
+            "mark_price": 7.8365,
+            "spread_apy": 8.08
+          },
+          {
+            "symbol": "XRPUSDT",
+            "binance_apy": 7.16,
+            "bybit_apy": 10.95,
+            "okx_apy": 5.5,
+            "mark_price": 0.8069,
+            "spread_apy": 5.45
+          },
+          {
+            "symbol": "DOGEUSDT",
+            "binance_apy": 10.69,
+            "bybit_apy": 5.53,
+            "okx_apy": 7.32,
+            "mark_price": 0.0492,
+            "spread_apy": 5.16
+          },
+          {
+            "symbol": "BTCUSDT",
+            "binance_apy": 3.99,
+            "bybit_apy": 1.04,
+            "okx_apy": 0.34,
+            "mark_price": 49424.9884,
+            "spread_apy": 3.65
+          },
+          {
+            "symbol": "ETHUSDT",
+            "binance_apy": 4.0,
+            "bybit_apy": 1.64,
+            "okx_apy": 1.39,
+            "mark_price": 1579.4207,
+            "spread_apy": 2.61
+          }
+        ]
+      }
+    },
+    {
+      "id": 30322,
+      "ts_utc": "2026-12-26T20:43:28.718+00:00",
+      "event_type": "RUNNER_CYCLE",
+      "severity": "INFO",
+      "payload": {
+        "ts_utc": "2026-12-26T20:43:28+00:00",
+        "mode": "PAPER",
+        "cycle": 29765,
+        "kill_switch_active": false,
+        "reconcile_ok": true,
+        "position_drifts": 0,
+        "missing_stops": 0,
+        "stops_repaired": 0,
+        "margin_warnings": [],
+        "eligible_carry_opps": [
+          {
+            "symbol": "ADAUSDT",
+            "mode": "CROSS_VENUE_PERP",
+            "long_venue": "binance",
+            "short_venue": "okx",
+            "gross_apy_pct": 28.6,
+            "amortized_cost_apy_pct": 6.14,
+            "net_apy_on_capital_pct": 22.45,
+            "basis_spread_bps": -7.83,
+            "score": 22.45
+          }
+        ],
+        "funding_matrix": [
+          {
+            "symbol": "ADAUSDT",
+            "binance_apy": -26.72,
+            "bybit_apy": -5.67,
+            "okx_apy": 1.88,
+            "mark_price": 0.1277,
+            "spread_apy": 28.6
+          },
+          {
+            "symbol": "SUIUSDT",
+            "binance_apy": -4.04,
+            "bybit_apy": 10.95,
+            "okx_apy": 8.93,
+            "mark_price": 0.5717,
+            "spread_apy": 14.99
+          },
+          {
+            "symbol": "AAVEUSDT",
+            "binance_apy": -6.61,
+            "bybit_apy": -9.18,
+            "okx_apy": -19.38,
+            "mark_price": 94.4551,
+            "spread_apy": 12.77
+          },
+          {
+            "symbol": "SOLUSDT",
+            "binance_apy": 4.46,
+            "bybit_apy": -6.46,
+            "okx_apy": -8.18,
+            "mark_price": 60.26,
+            "spread_apy": 12.64
+          },
+          {
+            "symbol": "BNBUSDT",
+            "binance_apy": 0.0,
+            "bybit_apy": 10.95,
+            "okx_apy": 1.98,
+            "mark_price": 467.51,
+            "spread_apy": 10.95
+          },
+          {
+            "symbol": "AVAXUSDT",
+            "binance_apy": -12.83,
+            "bybit_apy": -3.63,
+            "okx_apy": -9.43,
+            "mark_price": 5.7462,
+            "spread_apy": 9.2
+          },
+          {
+            "symbol": "LTCUSDT",
+            "binance_apy": -2.33,
+            "bybit_apy": -1.78,
+            "okx_apy": 6.07,
+            "mark_price": 42.19,
+            "spread_apy": 8.4
+          },
+          {
+            "symbol": "LINKUSDT",
+            "binance_apy": -2.37,
+            "bybit_apy": 5.71,
+            "okx_apy": 4.2,
+            "mark_price": 7.8365,
+            "spread_apy": 8.08
+          },
+          {
+            "symbol": "XRPUSDT",
+            "binance_apy": 7.16,
+            "bybit_apy": 10.95,
+            "okx_apy": 5.5,
+            "mark_price": 0.8069,
+            "spread_apy": 5.45
+          },
+          {
+            "symbol": "DOGEUSDT",
+            "binance_apy": 10.69,
+            "bybit_apy": 5.53,
+            "okx_apy": 7.32,
+            "mark_price": 0.0492,
+            "spread_apy": 5.16
+          },
+          {
+            "symbol": "BTCUSDT",
+            "binance_apy": 3.99,
+            "bybit_apy": 1.04,
+            "okx_apy": 0.34,
+            "mark_price": 49424.9884,
+            "spread_apy": 3.65
+          },
+          {
+            "symbol": "ETHUSDT",
+            "binance_apy": 4.0,
+            "bybit_apy": 1.64,
+            "okx_apy": 1.39,
+            "mark_price": 1579.4207,
+            "spread_apy": 2.61
+          }
+        ]
+      }
+    },
+    {
+      "id": 30321,
+      "ts_utc": "2026-12-26T20:42:53.688+00:00",
+      "event_type": "RUNNER_CYCLE",
+      "severity": "INFO",
+      "payload": {
+        "ts_utc": "2026-12-26T20:42:53+00:00",
+        "mode": "PAPER",
+        "cycle": 29764,
+        "kill_switch_active": false,
+        "reconcile_ok": true,
+        "position_drifts": 0,
+        "missing_stops": 0,
+        "stops_repaired": 0,
+        "margin_warnings": [],
+        "eligible_carry_opps": [
+          {
+            "symbol": "ADAUSDT",
+            "mode": "CROSS_VENUE_PERP",
+            "long_venue": "binance",
+            "short_venue": "okx",
+            "gross_apy_pct": 28.29,
+            "amortized_cost_apy_pct": 4.84,
+            "net_apy_on_capital_pct": 23.45,
+            "basis_spread_bps": -4.26,
+            "score": 23.45
+          }
+        ],
+        "funding_matrix": [
+          {
+            "symbol": "ADAUSDT",
+            "binance_apy": -26.66,
+            "bybit_apy": -5.49,
+            "okx_apy": 1.63,
+            "mark_price": 0.1277,
+            "spread_apy": 28.29
+          },
+          {
+            "symbol": "SUIUSDT",
+            "binance_apy": -3.84,
+            "bybit_apy": 10.95,
+            "okx_apy": 8.94,
+            "mark_price": 0.5718,
+            "spread_apy": 14.79
+          },
+          {
+            "symbol": "AAVEUSDT",
+            "binance_apy": -6.54,
+            "bybit_apy": -9.02,
+            "okx_apy": -19.34,
+            "mark_price": 94.4703,
+            "spread_apy": 12.8
+          },
+          {
+            "symbol": "SOLUSDT",
+            "binance_apy": 4.46,
+            "bybit_apy": -6.46,
+            "okx_apy": -8.14,
+            "mark_price": 60.269,
+            "spread_apy": 12.6
+          },
+          {
+            "symbol": "BNBUSDT",
+            "binance_apy": 0.0,
+            "bybit_apy": 10.95,
+            "okx_apy": 1.99,
+            "mark_price": 467.63,
+            "spread_apy": 10.95
+          },
+          {
+            "symbol": "AVAXUSDT",
+            "binance_apy": -12.76,
+            "bybit_apy": -3.55,
+            "okx_apy": -9.41,
+            "mark_price": 5.748,
+            "spread_apy": 9.21
+          },
+          {
+            "symbol": "LTCUSDT",
+            "binance_apy": -2.3,
+            "bybit_apy": -1.78,
+            "okx_apy": 6.21,
+            "mark_price": 42.2324,
+            "spread_apy": 8.51
+          },
+          {
+            "symbol": "LINKUSDT",
+            "binance_apy": -2.28,
+            "bybit_apy": 5.87,
+            "okx_apy": 4.35,
+            "mark_price": 7.839,
+            "spread_apy": 8.15
+          },
+          {
+            "symbol": "XRPUSDT",
+            "binance_apy": 7.16,
+            "bybit_apy": 10.95,
+            "okx_apy": 5.46,
+            "mark_price": 0.807,
+            "spread_apy": 5.49
+          },
+          {
+            "symbol": "DOGEUSDT",
+            "binance_apy": 10.81,
+            "bybit_apy": 5.53,
+            "okx_apy": 7.3,
+            "mark_price": 0.0492,
+            "spread_apy": 5.28
+          },
+          {
+            "symbol": "BTCUSDT",
+            "binance_apy": 3.94,
+            "bybit_apy": 1.04,
+            "okx_apy": 0.34,
+            "mark_price": 49434.8,
+            "spread_apy": 3.6
+          },
+          {
+            "symbol": "ETHUSDT",
+            "binance_apy": 4.04,
+            "bybit_apy": 1.64,
+            "okx_apy": 1.4,
+            "mark_price": 1579.6686,
+            "spread_apy": 2.64
+          }
+        ]
+      }
+    },
+    {
+      "id": 30320,
+      "ts_utc": "2026-12-26T20:42:23.674+00:00",
+      "event_type": "RUNNER_CYCLE",
+      "severity": "INFO",
+      "payload": {
+        "ts_utc": "2026-12-26T20:42:23+00:00",
+        "mode": "PAPER",
+        "cycle": 29763,
+        "kill_switch_active": false,
+        "reconcile_ok": true,
+        "position_drifts": 0,
+        "missing_stops": 0,
+        "stops_repaired": 0,
+        "margin_warnings": [],
+        "eligible_carry_opps": [
+          {
+            "symbol": "ADAUSDT",
+            "mode": "CROSS_VENUE_PERP",
+            "long_venue": "binance",
+            "short_venue": "okx",
+            "gross_apy_pct": 28.29,
+            "amortized_cost_apy_pct": 4.84,
+            "net_apy_on_capital_pct": 23.45,
+            "basis_spread_bps": -4.26,
+            "score": 23.45
+          }
+        ],
+        "funding_matrix": [
+          {
+            "symbol": "ADAUSDT",
+            "binance_apy": -26.66,
+            "bybit_apy": -5.49,
+            "okx_apy": 1.63,
+            "mark_price": 0.1277,
+            "spread_apy": 28.29
+          },
+          {
+            "symbol": "SUIUSDT",
+            "binance_apy": -3.84,
+            "bybit_apy": 10.95,
+            "okx_apy": 8.94,
+            "mark_price": 0.5718,
+            "spread_apy": 14.79
+          },
+          {
+            "symbol": "AAVEUSDT",
+            "binance_apy": -6.54,
+            "bybit_apy": -9.02,
+            "okx_apy": -19.34,
+            "mark_price": 94.4703,
+            "spread_apy": 12.8
+          },
+          {
+            "symbol": "SOLUSDT",
+            "binance_apy": 4.46,
+            "bybit_apy": -6.46,
+            "okx_apy": -8.14,
+            "mark_price": 60.269,
+            "spread_apy": 12.6
+          },
+          {
+            "symbol": "BNBUSDT",
+            "binance_apy": 0.0,
+            "bybit_apy": 10.95,
+            "okx_apy": 1.99,
+            "mark_price": 467.63,
+            "spread_apy": 10.95
+          },
+          {
+            "symbol": "AVAXUSDT",
+            "binance_apy": -12.76,
+            "bybit_apy": -3.55,
+            "okx_apy": -9.41,
+            "mark_price": 5.748,
+            "spread_apy": 9.21
+          },
+          {
+            "symbol": "LTCUSDT",
+            "binance_apy": -2.3,
+            "bybit_apy": -1.78,
+            "okx_apy": 6.21,
+            "mark_price": 42.2324,
+            "spread_apy": 8.51
+          },
+          {
+            "symbol": "LINKUSDT",
+            "binance_apy": -2.28,
+            "bybit_apy": 5.87,
+            "okx_apy": 4.35,
+            "mark_price": 7.839,
+            "spread_apy": 8.15
+          },
+          {
+            "symbol": "XRPUSDT",
+            "binance_apy": 7.16,
+            "bybit_apy": 10.95,
+            "okx_apy": 5.46,
+            "mark_price": 0.807,
+            "spread_apy": 5.49
+          },
+          {
+            "symbol": "DOGEUSDT",
+            "binance_apy": 10.81,
+            "bybit_apy": 5.53,
+            "okx_apy": 7.3,
+            "mark_price": 0.0492,
+            "spread_apy": 5.28
+          },
+          {
+            "symbol": "BTCUSDT",
+            "binance_apy": 3.94,
+            "bybit_apy": 1.04,
+            "okx_apy": 0.34,
+            "mark_price": 49434.8,
+            "spread_apy": 3.6
+          },
+          {
+            "symbol": "ETHUSDT",
+            "binance_apy": 4.04,
+            "bybit_apy": 1.64,
+            "okx_apy": 1.4,
+            "mark_price": 1579.6686,
+            "spread_apy": 2.64
+          }
+        ]
+      }
+    },
+    {
+      "id": 30319,
+      "ts_utc": "2026-12-26T20:41:46.562+00:00",
+      "event_type": "RUNNER_CYCLE",
+      "severity": "INFO",
+      "payload": {
+        "ts_utc": "2026-12-26T20:41:46+00:00",
+        "mode": "PAPER",
+        "cycle": 29762,
+        "kill_switch_active": false,
+        "reconcile_ok": true,
+        "position_drifts": 0,
+        "missing_stops": 0,
+        "stops_repaired": 0,
+        "margin_warnings": [],
+        "eligible_carry_opps": [
+          {
+            "symbol": "ADAUSDT",
+            "mode": "CROSS_VENUE_PERP",
+            "long_venue": "binance",
+            "short_venue": "okx",
+            "gross_apy_pct": 28.74,
+            "amortized_cost_apy_pct": 6.57,
+            "net_apy_on_capital_pct": 22.17,
+            "basis_spread_bps": -9.0,
+            "score": 22.17
+          }
+        ],
+        "funding_matrix": [
+          {
+            "symbol": "ADAUSDT",
+            "binance_apy": -26.89,
+            "bybit_apy": -4.78,
+            "okx_apy": 1.85,
+            "mark_price": 0.1277,
+            "spread_apy": 28.74
+          },
+          {
+            "symbol": "SUIUSDT",
+            "binance_apy": -3.76,
+            "bybit_apy": 10.95,
+            "okx_apy": 9.03,
+            "mark_price": 0.5719,
+            "spread_apy": 14.71
+          },
+          {
+            "symbol": "AAVEUSDT",
+            "binance_apy": -6.53,
+            "bybit_apy": -8.89,
+            "okx_apy": -19.22,
+            "mark_price": 94.4771,
+            "spread_apy": 12.69
+          },
+          {
+            "symbol": "SOLUSDT",
+            "binance_apy": 4.44,
+            "bybit_apy": -6.46,
+            "okx_apy": -8.14,
+            "mark_price": 60.2805,
+            "spread_apy": 12.58
+          },
+          {
+            "symbol": "BNBUSDT",
+            "binance_apy": 0.0,
+            "bybit_apy": 10.95,
+            "okx_apy": 2.0,
+            "mark_price": 467.5111,
+            "spread_apy": 10.95
+          },
+          {
+            "symbol": "AVAXUSDT",
+            "binance_apy": -12.82,
+            "bybit_apy": -3.48,
+            "okx_apy": -9.32,
+            "mark_price": 5.7496,
+            "spread_apy": 9.34
+          },
+          {
+            "symbol": "LTCUSDT",
+            "binance_apy": -2.29,
+            "bybit_apy": -1.99,
+            "okx_apy": 6.38,
+            "mark_price": 42.28,
+            "spread_apy": 8.67
+          },
+          {
+            "symbol": "LINKUSDT",
+            "binance_apy": -2.32,
+            "bybit_apy": 5.98,
+            "okx_apy": 4.56,
+            "mark_price": 7.8411,
+            "spread_apy": 8.3
+          },
+          {
+            "symbol": "XRPUSDT",
+            "binance_apy": 7.12,
+            "bybit_apy": 10.95,
+            "okx_apy": 5.43,
+            "mark_price": 0.8069,
+            "spread_apy": 5.52
+          },
+          {
+            "symbol": "DOGEUSDT",
+            "binance_apy": 10.89,
+            "bybit_apy": 5.53,
+            "okx_apy": 7.36,
+            "mark_price": 0.0492,
+            "spread_apy": 5.36
+          },
+          {
+            "symbol": "BTCUSDT",
+            "binance_apy": 3.86,
+            "bybit_apy": 1.04,
+            "okx_apy": 0.39,
+            "mark_price": 49434.7046,
+            "spread_apy": 3.47
+          },
+          {
+            "symbol": "ETHUSDT",
+            "binance_apy": 4.07,
+            "bybit_apy": 1.64,
+            "okx_apy": 1.39,
+            "mark_price": 1579.7969,
+            "spread_apy": 2.68
+          }
+        ]
+      }
+    },
+    {
+      "id": 30318,
+      "ts_utc": "2026-12-26T20:41:16.551+00:00",
+      "event_type": "RUNNER_CYCLE",
+      "severity": "INFO",
+      "payload": {
+        "ts_utc": "2026-12-26T20:41:16+00:00",
+        "mode": "PAPER",
+        "cycle": 29761,
+        "kill_switch_active": false,
+        "reconcile_ok": true,
+        "position_drifts": 0,
+        "missing_stops": 0,
+        "stops_repaired": 0,
+        "margin_warnings": [],
+        "eligible_carry_opps": [
+          {
+            "symbol": "ADAUSDT",
+            "mode": "CROSS_VENUE_PERP",
+            "long_venue": "binance",
+            "short_venue": "okx",
+            "gross_apy_pct": 28.74,
+            "amortized_cost_apy_pct": 6.57,
+            "net_apy_on_capital_pct": 22.17,
+            "basis_spread_bps": -9.0,
+            "score": 22.17
+          }
+        ],
+        "funding_matrix": [
+          {
+            "symbol": "ADAUSDT",
+            "binance_apy": -26.89,
+            "bybit_apy": -4.78,
+            "okx_apy": 1.85,
+            "mark_price": 0.1277,
+            "spread_apy": 28.74
+          },
+          {
+            "symbol": "SUIUSDT",
+            "binance_apy": -3.76,
+            "bybit_apy": 10.95,
+            "okx_apy": 9.03,
+            "mark_price": 0.5719,
+            "spread_apy": 14.71
+          },
+          {
+            "symbol": "AAVEUSDT",
+            "binance_apy": -6.53,
+            "bybit_apy": -8.89,
+            "okx_apy": -19.22,
+            "mark_price": 94.4771,
+            "spread_apy": 12.69
+          },
+          {
+            "symbol": "SOLUSDT",
+            "binance_apy": 4.44,
+            "bybit_apy": -6.46,
+            "okx_apy": -8.14,
+            "mark_price": 60.2805,
+            "spread_apy": 12.58
+          },
+          {
+            "symbol": "BNBUSDT",
+            "binance_apy": 0.0,
+            "bybit_apy": 10.95,
+            "okx_apy": 2.0,
+            "mark_price": 467.5111,
+            "spread_apy": 10.95
+          },
+          {
+            "symbol": "AVAXUSDT",
+            "binance_apy": -12.82,
+            "bybit_apy": -3.48,
+            "okx_apy": -9.32,
+            "mark_price": 5.7496,
+            "spread_apy": 9.34
+          },
+          {
+            "symbol": "LTCUSDT",
+            "binance_apy": -2.29,
+            "bybit_apy": -1.99,
+            "okx_apy": 6.38,
+            "mark_price": 42.28,
+            "spread_apy": 8.67
+          },
+          {
+            "symbol": "LINKUSDT",
+            "binance_apy": -2.32,
+            "bybit_apy": 5.98,
+            "okx_apy": 4.56,
+            "mark_price": 7.8411,
+            "spread_apy": 8.3
+          },
+          {
+            "symbol": "XRPUSDT",
+            "binance_apy": 7.12,
+            "bybit_apy": 10.95,
+            "okx_apy": 5.43,
+            "mark_price": 0.8069,
+            "spread_apy": 5.52
+          },
+          {
+            "symbol": "DOGEUSDT",
+            "binance_apy": 10.89,
+            "bybit_apy": 5.53,
+            "okx_apy": 7.36,
+            "mark_price": 0.0492,
+            "spread_apy": 5.36
+          },
+          {
+            "symbol": "BTCUSDT",
+            "binance_apy": 3.86,
+            "bybit_apy": 1.04,
+            "okx_apy": 0.39,
+            "mark_price": 49434.7046,
+            "spread_apy": 3.47
+          },
+          {
+            "symbol": "ETHUSDT",
+            "binance_apy": 4.07,
+            "bybit_apy": 1.64,
+            "okx_apy": 1.39,
+            "mark_price": 1579.7969,
+            "spread_apy": 2.68
+          }
+        ]
+      }
+    },
+    {
+      "id": 30317,
+      "ts_utc": "2026-12-26T20:40:40.050+00:00",
+      "event_type": "RUNNER_CYCLE",
+      "severity": "INFO",
+      "payload": {
+        "ts_utc": "2026-12-26T20:40:40+00:00",
+        "mode": "PAPER",
+        "cycle": 29760,
+        "kill_switch_active": false,
+        "reconcile_ok": true,
+        "position_drifts": 0,
+        "missing_stops": 0,
+        "stops_repaired": 0,
+        "margin_warnings": [],
+        "eligible_carry_opps": [
+          {
+            "symbol": "ADAUSDT",
+            "mode": "CROSS_VENUE_PERP",
+            "long_venue": "binance",
+            "short_venue": "okx",
+            "gross_apy_pct": 28.74,
+            "amortized_cost_apy_pct": 4.79,
+            "net_apy_on_capital_pct": 23.95,
+            "basis_spread_bps": -4.11,
+            "score": 23.95
+          }
+        ],
+        "funding_matrix": [
+          {
+            "symbol": "ADAUSDT",
+            "binance_apy": -26.89,
+            "bybit_apy": -4.6,
+            "okx_apy": 1.85,
+            "mark_price": 0.1278,
+            "spread_apy": 28.74
+          },
+          {
+            "symbol": "SUIUSDT",
+            "binance_apy": -3.76,
+            "bybit_apy": 10.95,
+            "okx_apy": 9.03,
+            "mark_price": 0.5727,
+            "spread_apy": 14.71
+          },
+          {
+            "symbol": "AAVEUSDT",
+            "binance_apy": -6.53,
+            "bybit_apy": -8.89,
+            "okx_apy": -19.22,
+            "mark_price": 94.49,
+            "spread_apy": 12.69
+          },
+          {
+            "symbol": "SOLUSDT",
+            "binance_apy": 4.44,
+            "bybit_apy": -6.45,
+            "okx_apy": -8.14,
+            "mark_price": 60.3,
+            "spread_apy": 12.58
+          },
+          {
+            "symbol": "BNBUSDT",
+            "binance_apy": 0.0,
+            "bybit_apy": 10.95,
+            "okx_apy": 2.0,
+            "mark_price": 467.7,
+            "spread_apy": 10.95
+          },
+          {
+            "symbol": "AVAXUSDT",
+            "binance_apy": -12.82,
+            "bybit_apy": -3.52,
+            "okx_apy": -9.32,
+            "mark_price": 5.75,
+            "spread_apy": 9.3
+          },
+          {
+            "symbol": "LTCUSDT",
+            "binance_apy": -2.29,
+            "bybit_apy": -2.45,
+            "okx_apy": 6.38,
+            "mark_price": 42.318,
+            "spread_apy": 8.83
+          },
+          {
+            "symbol": "LINKUSDT",
+            "binance_apy": -2.32,
+            "bybit_apy": 5.98,
+            "okx_apy": 4.56,
+            "mark_price": 7.844,
+            "spread_apy": 8.3
+          },
+          {
+            "symbol": "DOGEUSDT",
+            "binance_apy": 10.89,
+            "bybit_apy": 5.35,
+            "okx_apy": 7.36,
+            "mark_price": 0.0492,
+            "spread_apy": 5.54
+          },
+          {
+            "symbol": "XRPUSDT",
+            "binance_apy": 7.12,
+            "bybit_apy": 10.95,
+            "okx_apy": 5.43,
+            "mark_price": 0.8071,
+            "spread_apy": 5.52
+          },
+          {
+            "symbol": "BTCUSDT",
+            "binance_apy": 3.86,
+            "bybit_apy": 0.92,
+            "okx_apy": 0.39,
+            "mark_price": 49442.9,
+            "spread_apy": 3.47
+          },
+          {
+            "symbol": "ETHUSDT",
+            "binance_apy": 4.07,
+            "bybit_apy": 1.61,
+            "okx_apy": 1.39,
+            "mark_price": 1580.08,
+            "spread_apy": 2.68
+          }
+        ]
+      }
+    },
+    {
+      "id": 30316,
+      "ts_utc": "2026-12-26T20:40:10.040+00:00",
+      "event_type": "RUNNER_CYCLE",
+      "severity": "INFO",
+      "payload": {
+        "ts_utc": "2026-12-26T20:40:10+00:00",
+        "mode": "PAPER",
+        "cycle": 29759,
+        "kill_switch_active": false,
+        "reconcile_ok": true,
+        "position_drifts": 0,
+        "missing_stops": 0,
+        "stops_repaired": 0,
+        "margin_warnings": [],
+        "eligible_carry_opps": [
+          {
+            "symbol": "ADAUSDT",
+            "mode": "CROSS_VENUE_PERP",
+            "long_venue": "binance",
+            "short_venue": "okx",
+            "gross_apy_pct": 28.74,
+            "amortized_cost_apy_pct": 4.79,
+            "net_apy_on_capital_pct": 23.95,
+            "basis_spread_bps": -4.11,
+            "score": 23.95
+          }
+        ],
+        "funding_matrix": [
+          {
+            "symbol": "ADAUSDT",
+            "binance_apy": -26.89,
+            "bybit_apy": -4.6,
+            "okx_apy": 1.85,
+            "mark_price": 0.1278,
+            "spread_apy": 28.74
+          },
+          {
+            "symbol": "SUIUSDT",
+            "binance_apy": -3.76,
+            "bybit_apy": 10.95,
+            "okx_apy": 9.03,
+            "mark_price": 0.5727,
+            "spread_apy": 14.71
+          },
+          {
+            "symbol": "AAVEUSDT",
+            "binance_apy": -6.53,
+            "bybit_apy": -8.89,
+            "okx_apy": -19.22,
+            "mark_price": 94.49,
+            "spread_apy": 12.69
+          },
+          {
+            "symbol": "SOLUSDT",
+            "binance_apy": 4.44,
+            "bybit_apy": -6.45,
+            "okx_apy": -8.14,
+            "mark_price": 60.3,
+            "spread_apy": 12.58
+          },
+          {
+            "symbol": "BNBUSDT",
+            "binance_apy": 0.0,
+            "bybit_apy": 10.95,
+            "okx_apy": 2.0,
+            "mark_price": 467.7,
+            "spread_apy": 10.95
+          },
+          {
+            "symbol": "AVAXUSDT",
+            "binance_apy": -12.82,
+            "bybit_apy": -3.52,
+            "okx_apy": -9.32,
+            "mark_price": 5.75,
+            "spread_apy": 9.3
+          },
+          {
+            "symbol": "LTCUSDT",
+            "binance_apy": -2.29,
+            "bybit_apy": -2.45,
+            "okx_apy": 6.38,
+            "mark_price": 42.318,
+            "spread_apy": 8.83
+          },
+          {
+            "symbol": "LINKUSDT",
+            "binance_apy": -2.32,
+            "bybit_apy": 5.98,
+            "okx_apy": 4.56,
+            "mark_price": 7.844,
+            "spread_apy": 8.3
+          },
+          {
+            "symbol": "DOGEUSDT",
+            "binance_apy": 10.89,
+            "bybit_apy": 5.35,
+            "okx_apy": 7.36,
+            "mark_price": 0.0492,
+            "spread_apy": 5.54
+          },
+          {
+            "symbol": "XRPUSDT",
+            "binance_apy": 7.12,
+            "bybit_apy": 10.95,
+            "okx_apy": 5.43,
+            "mark_price": 0.8071,
+            "spread_apy": 5.52
+          },
+          {
+            "symbol": "BTCUSDT",
+            "binance_apy": 3.86,
+            "bybit_apy": 0.92,
+            "okx_apy": 0.39,
+            "mark_price": 49442.9,
+            "spread_apy": 3.47
+          },
+          {
+            "symbol": "ETHUSDT",
+            "binance_apy": 4.07,
+            "bybit_apy": 1.61,
+            "okx_apy": 1.39,
+            "mark_price": 1580.08,
+            "spread_apy": 2.68
+          }
+        ]
+      }
+    },
+    {
+      "id": 30315,
+      "ts_utc": "2026-12-26T20:39:33.186+00:00",
+      "event_type": "RUNNER_CYCLE",
+      "severity": "INFO",
+      "payload": {
+        "ts_utc": "2026-12-26T20:39:33+00:00",
+        "mode": "PAPER",
+        "cycle": 29758,
+        "kill_switch_active": false,
+        "reconcile_ok": true,
+        "position_drifts": 0,
+        "missing_stops": 0,
+        "stops_repaired": 0,
+        "margin_warnings": [],
+        "eligible_carry_opps": [
+          {
+            "symbol": "ADAUSDT",
+            "mode": "CROSS_VENUE_PERP",
+            "long_venue": "binance",
+            "short_venue": "okx",
+            "gross_apy_pct": 28.74,
+            "amortized_cost_apy_pct": 6.14,
+            "net_apy_on_capital_pct": 22.6,
+            "basis_spread_bps": -7.83,
+            "score": 22.6
+          }
+        ],
+        "funding_matrix": [
+          {
+            "symbol": "ADAUSDT",
+            "binance_apy": -27.03,
+            "bybit_apy": -4.8,
+            "okx_apy": 1.71,
+            "mark_price": 0.1277,
+            "spread_apy": 28.74
+          },
+          {
+            "symbol": "SUIUSDT",
+            "binance_apy": -3.81,
+            "bybit_apy": 10.95,
+            "okx_apy": 8.88,
+            "mark_price": 0.5724,
+            "spread_apy": 14.76
+          },
+          {
+            "symbol": "AAVEUSDT",
+            "binance_apy": -6.56,
+            "bybit_apy": -9.12,
+            "okx_apy": -19.24,
+            "mark_price": 94.4791,
+            "spread_apy": 12.68
+          },
+          {
+            "symbol": "SOLUSDT",
+            "binance_apy": 4.42,
+            "bybit_apy": -6.61,
+            "okx_apy": -8.13,
+            "mark_price": 60.28,
+            "spread_apy": 12.55
+          },
+          {
+            "symbol": "BNBUSDT",
+            "binance_apy": 0.0,
+            "bybit_apy": 10.95,
+            "okx_apy": 1.91,
+            "mark_price": 467.52,
+            "spread_apy": 10.95
+          },
+          {
+            "symbol": "AVAXUSDT",
+            "binance_apy": -12.84,
+            "bybit_apy": -3.52,
+            "okx_apy": -9.42,
+            "mark_price": 5.747,
+            "spread_apy": 9.32
+          },
+          {
+            "symbol": "LTCUSDT",
+            "binance_apy": -2.23,
+            "bybit_apy": -2.45,
+            "okx_apy": 6.3,
+            "mark_price": 42.29,
+            "spread_apy": 8.75
+          },
+          {
+            "symbol": "LINKUSDT",
+            "binance_apy": -2.51,
+            "bybit_apy": 5.76,
+            "okx_apy": 4.45,
+            "mark_price": 7.841,
+            "spread_apy": 8.27
+          },
+          {
+            "symbol": "DOGEUSDT",
+            "binance_apy": 10.95,
+            "bybit_apy": 5.35,
+            "okx_apy": 7.42,
+            "mark_price": 0.0492,
+            "spread_apy": 5.6
+          },
+          {
+            "symbol": "XRPUSDT",
+            "binance_apy": 7.04,
+            "bybit_apy": 10.95,
+            "okx_apy": 5.41,
+            "mark_price": 0.8067,
+            "spread_apy": 5.54
+          },
+          {
+            "symbol": "BTCUSDT",
+            "binance_apy": 3.71,
+            "bybit_apy": 0.92,
+            "okx_apy": 0.39,
+            "mark_price": 49425.8007,
+            "spread_apy": 3.32
+          },
+          {
+            "symbol": "ETHUSDT",
+            "binance_apy": 4.12,
+            "bybit_apy": 1.61,
+            "okx_apy": 1.37,
+            "mark_price": 1579.7087,
+            "spread_apy": 2.75
+          }
+        ]
+      }
+    },
+    {
+      "id": 30314,
+      "ts_utc": "2026-12-26T20:39:03.176+00:00",
+      "event_type": "RUNNER_CYCLE",
+      "severity": "INFO",
+      "payload": {
+        "ts_utc": "2026-12-26T20:39:03+00:00",
+        "mode": "PAPER",
+        "cycle": 29757,
+        "kill_switch_active": false,
+        "reconcile_ok": true,
+        "position_drifts": 0,
+        "missing_stops": 0,
+        "stops_repaired": 0,
+        "margin_warnings": [],
+        "eligible_carry_opps": [
+          {
+            "symbol": "ADAUSDT",
+            "mode": "CROSS_VENUE_PERP",
+            "long_venue": "binance",
+            "short_venue": "okx",
+            "gross_apy_pct": 28.74,
+            "amortized_cost_apy_pct": 6.14,
+            "net_apy_on_capital_pct": 22.6,
+            "basis_spread_bps": -7.83,
+            "score": 22.6
+          }
+        ],
+        "funding_matrix": [
+          {
+            "symbol": "ADAUSDT",
+            "binance_apy": -27.03,
+            "bybit_apy": -4.8,
+            "okx_apy": 1.71,
+            "mark_price": 0.1277,
+            "spread_apy": 28.74
+          },
+          {
+            "symbol": "SUIUSDT",
+            "binance_apy": -3.81,
+            "bybit_apy": 10.95,
+            "okx_apy": 8.88,
+            "mark_price": 0.5724,
+            "spread_apy": 14.76
+          },
+          {
+            "symbol": "AAVEUSDT",
+            "binance_apy": -6.56,
+            "bybit_apy": -9.12,
+            "okx_apy": -19.24,
+            "mark_price": 94.4791,
+            "spread_apy": 12.68
+          },
+          {
+            "symbol": "SOLUSDT",
+            "binance_apy": 4.42,
+            "bybit_apy": -6.61,
+            "okx_apy": -8.13,
+            "mark_price": 60.28,
+            "spread_apy": 12.55
+          },
+          {
+            "symbol": "BNBUSDT",
+            "binance_apy": 0.0,
+            "bybit_apy": 10.95,
+            "okx_apy": 1.91,
+            "mark_price": 467.52,
+            "spread_apy": 10.95
+          },
+          {
+            "symbol": "AVAXUSDT",
+            "binance_apy": -12.84,
+            "bybit_apy": -3.52,
+            "okx_apy": -9.42,
+            "mark_price": 5.747,
+            "spread_apy": 9.32
+          },
+          {
+            "symbol": "LTCUSDT",
+            "binance_apy": -2.23,
+            "bybit_apy": -2.45,
+            "okx_apy": 6.3,
+            "mark_price": 42.29,
+            "spread_apy": 8.75
+          },
+          {
+            "symbol": "LINKUSDT",
+            "binance_apy": -2.51,
+            "bybit_apy": 5.76,
+            "okx_apy": 4.45,
+            "mark_price": 7.841,
+            "spread_apy": 8.27
+          },
+          {
+            "symbol": "DOGEUSDT",
+            "binance_apy": 10.95,
+            "bybit_apy": 5.35,
+            "okx_apy": 7.42,
+            "mark_price": 0.0492,
+            "spread_apy": 5.6
+          },
+          {
+            "symbol": "XRPUSDT",
+            "binance_apy": 7.04,
+            "bybit_apy": 10.95,
+            "okx_apy": 5.41,
+            "mark_price": 0.8067,
+            "spread_apy": 5.54
+          },
+          {
+            "symbol": "BTCUSDT",
+            "binance_apy": 3.71,
+            "bybit_apy": 0.92,
+            "okx_apy": 0.39,
+            "mark_price": 49425.8007,
+            "spread_apy": 3.32
+          },
+          {
+            "symbol": "ETHUSDT",
+            "binance_apy": 4.12,
+            "bybit_apy": 1.61,
+            "okx_apy": 1.37,
+            "mark_price": 1579.7087,
+            "spread_apy": 2.75
+          }
+        ]
+      }
+    },
+    {
+      "id": 30313,
+      "ts_utc": "2026-12-26T20:38:28.239+00:00",
+      "event_type": "RUNNER_CYCLE",
+      "severity": "INFO",
+      "payload": {
+        "ts_utc": "2026-12-26T20:38:28+00:00",
+        "mode": "PAPER",
+        "cycle": 29756,
+        "kill_switch_active": false,
+        "reconcile_ok": true,
+        "position_drifts": 0,
+        "missing_stops": 0,
+        "stops_repaired": 0,
+        "margin_warnings": [],
+        "eligible_carry_opps": [
+          {
+            "symbol": "ADAUSDT",
+            "mode": "CROSS_VENUE_PERP",
+            "long_venue": "binance",
+            "short_venue": "okx",
+            "gross_apy_pct": 28.85,
+            "amortized_cost_apy_pct": 5.72,
+            "net_apy_on_capital_pct": 23.13,
+            "basis_spread_bps": -6.67,
+            "score": 23.13
+          }
+        ],
+        "funding_matrix": [
+          {
+            "symbol": "ADAUSDT",
+            "binance_apy": -27.03,
+            "bybit_apy": -4.61,
+            "okx_apy": 1.83,
+            "mark_price": 0.1277,
+            "spread_apy": 28.86
+          },
+          {
+            "symbol": "SUIUSDT",
+            "binance_apy": -3.79,
+            "bybit_apy": 10.95,
+            "okx_apy": 8.91,
+            "mark_price": 0.5724,
+            "spread_apy": 14.74
+          },
+          {
+            "symbol": "AAVEUSDT",
+            "binance_apy": -6.56,
+            "bybit_apy": -9.12,
+            "okx_apy": -19.14,
+            "mark_price": 94.44,
+            "spread_apy": 12.58
+          },
+          {
+            "symbol": "SOLUSDT",
+            "binance_apy": 4.42,
+            "bybit_apy": -6.76,
+            "okx_apy": -8.09,
+            "mark_price": 60.29,
+            "spread_apy": 12.51
+          },
+          {
+            "symbol": "BNBUSDT",
+            "binance_apy": 0.0,
+            "bybit_apy": 10.95,
+            "okx_apy": 1.92,
+            "mark_price": 467.52,
+            "spread_apy": 10.95
+          },
+          {
+            "symbol": "AVAXUSDT",
+            "binance_apy": -12.84,
+            "bybit_apy": -3.52,
+            "okx_apy": -9.27,
+            "mark_price": 5.748,
+            "spread_apy": 9.32
+          },
+          {
+            "symbol": "LTCUSDT",
+            "binance_apy": -2.23,
+            "bybit_apy": -2.36,
+            "okx_apy": 6.36,
+            "mark_price": 42.2223,
+            "spread_apy": 8.72
+          },
+          {
+            "symbol": "LINKUSDT",
+            "binance_apy": -2.51,
+            "bybit_apy": 5.76,
+            "okx_apy": 4.42,
+            "mark_price": 7.8398,
+            "spread_apy": 8.27
+          },
+          {
+            "symbol": "DOGEUSDT",
+            "binance_apy": 10.95,
+            "bybit_apy": 5.35,
+            "okx_apy": 7.5,
+            "mark_price": 0.0492,
+            "spread_apy": 5.6
+          },
+          {
+            "symbol": "XRPUSDT",
+            "binance_apy": 7.04,
+            "bybit_apy": 10.95,
+            "okx_apy": 5.37,
+            "mark_price": 0.8067,
+            "spread_apy": 5.58
+          },
+          {
+            "symbol": "BTCUSDT",
+            "binance_apy": 3.71,
+            "bybit_apy": 0.92,
+            "okx_apy": 0.36,
+            "mark_price": 49421.8274,
+            "spread_apy": 3.35
+          },
+          {
+            "symbol": "ETHUSDT",
+            "binance_apy": 4.12,
+            "bybit_apy": 1.61,
+            "okx_apy": 1.31,
+            "mark_price": 1579.41,
+            "spread_apy": 2.81
+          }
+        ]
+      }
+    },
+    {
+      "id": 30312,
+      "ts_utc": "2026-12-26T20:37:58.227+00:00",
+      "event_type": "RUNNER_CYCLE",
+      "severity": "INFO",
+      "payload": {
+        "ts_utc": "2026-12-26T20:37:58+00:00",
+        "mode": "PAPER",
+        "cycle": 29755,
+        "kill_switch_active": false,
+        "reconcile_ok": true,
+        "position_drifts": 0,
+        "missing_stops": 0,
+        "stops_repaired": 0,
+        "margin_warnings": [],
+        "eligible_carry_opps": [
+          {
+            "symbol": "ADAUSDT",
+            "mode": "CROSS_VENUE_PERP",
+            "long_venue": "binance",
+            "short_venue": "okx",
+            "gross_apy_pct": 28.85,
+            "amortized_cost_apy_pct": 5.72,
+            "net_apy_on_capital_pct": 23.13,
+            "basis_spread_bps": -6.67,
+            "score": 23.13
+          }
+        ],
+        "funding_matrix": [
+          {
+            "symbol": "ADAUSDT",
+            "binance_apy": -27.03,
+            "bybit_apy": -4.61,
+            "okx_apy": 1.83,
+            "mark_price": 0.1277,
+            "spread_apy": 28.86
+          },
+          {
+            "symbol": "SUIUSDT",
+            "binance_apy": -3.79,
+            "bybit_apy": 10.95,
+            "okx_apy": 8.91,
+            "mark_price": 0.5724,
+            "spread_apy": 14.74
+          },
+          {
+            "symbol": "AAVEUSDT",
+            "binance_apy": -6.56,
+            "bybit_apy": -9.12,
+            "okx_apy": -19.14,
+            "mark_price": 94.44,
+            "spread_apy": 12.58
+          },
+          {
+            "symbol": "SOLUSDT",
+            "binance_apy": 4.42,
+            "bybit_apy": -6.76,
+            "okx_apy": -8.09,
+            "mark_price": 60.29,
+            "spread_apy": 12.51
+          },
+          {
+            "symbol": "BNBUSDT",
+            "binance_apy": 0.0,
+            "bybit_apy": 10.95,
+            "okx_apy": 1.92,
+            "mark_price": 467.52,
+            "spread_apy": 10.95
+          },
+          {
+            "symbol": "AVAXUSDT",
+            "binance_apy": -12.84,
+            "bybit_apy": -3.52,
+            "okx_apy": -9.27,
+            "mark_price": 5.748,
+            "spread_apy": 9.32
+          },
+          {
+            "symbol": "LTCUSDT",
+            "binance_apy": -2.23,
+            "bybit_apy": -2.36,
+            "okx_apy": 6.36,
+            "mark_price": 42.2223,
+            "spread_apy": 8.72
+          },
+          {
+            "symbol": "LINKUSDT",
+            "binance_apy": -2.51,
+            "bybit_apy": 5.76,
+            "okx_apy": 4.42,
+            "mark_price": 7.8398,
+            "spread_apy": 8.27
+          },
+          {
+            "symbol": "DOGEUSDT",
+            "binance_apy": 10.95,
+            "bybit_apy": 5.35,
+            "okx_apy": 7.5,
+            "mark_price": 0.0492,
+            "spread_apy": 5.6
+          },
+          {
+            "symbol": "XRPUSDT",
+            "binance_apy": 7.04,
+            "bybit_apy": 10.95,
+            "okx_apy": 5.37,
+            "mark_price": 0.8067,
+            "spread_apy": 5.58
+          },
+          {
+            "symbol": "BTCUSDT",
+            "binance_apy": 3.71,
+            "bybit_apy": 0.92,
+            "okx_apy": 0.36,
+            "mark_price": 49421.8274,
+            "spread_apy": 3.35
+          },
+          {
+            "symbol": "ETHUSDT",
+            "binance_apy": 4.12,
+            "bybit_apy": 1.61,
+            "okx_apy": 1.31,
+            "mark_price": 1579.41,
+            "spread_apy": 2.81
+          }
+        ]
+      }
+    }
+  ],
+  "backtest_report": {
+    "window_utc": {
+      "start": "2025-12-15 03:00:00+00:00",
+      "end": "2026-12-15 03:00:00+00:00",
+      "bars": 8761,
+      "symbols": [
+        "AAVEUSDT",
+        "ADAUSDT",
+        "APTUSDT",
+        "AVAXUSDT",
+        "BNBUSDT",
+        "BTCUSDT",
+        "DOGEUSDT",
+        "ETHUSDT",
+        "LINKUSDT",
+        "LTCUSDT",
+        "NEARUSDT",
+        "SOLUSDT",
+        "SUIUSDT",
+        "UNIUSDT",
+        "XRPUSDT"
+      ]
+    },
+    "benchmarks": {
+      "BTC_buy_and_hold": {
+        "bars": 8761,
+        "days": 365.04,
+        "total_return_pct": -49.3,
+        "cagr_pct": -49.3,
+        "ann_vol_pct": 46.49,
+        "sharpe": -1.225,
+        "sortino": -1.531,
+        "max_drawdown_pct": 57.68,
+        "calmar": -0.855,
+        "dsr_prob": 0.1058,
+        "dsr_verdict": "UNRELIABLE_OVERFIT"
+      },
+      "EW12_buy_and_hold": {
+        "bars": 8761,
+        "days": 365.04,
+        "total_return_pct": -51.87,
+        "cagr_pct": -51.86,
+        "ann_vol_pct": 60.05,
+        "sharpe": -0.917,
+        "sortino": -1.313,
+        "max_drawdown_pct": 58.62,
+        "calmar": -0.885,
+        "dsr_prob": 0.18,
+        "dsr_verdict": "UNRELIABLE_OVERFIT"
+      }
+    },
+    "lookahead_audit": {
+      "passed": true,
+      "cut_index": 5694,
+      "max_abs_diff": 1.457167719820518e-16,
+      "atol": 1e-12
+    },
+    "cta_meta": {
+      "version": "cta_v4.1_low_turnover_24h",
+      "gp_alpha": 0.3923,
+      "gp_aim_discount": 0.9204,
+      "is_phi": 0.134,
+      "avg_lw_delta": 0.0328,
+      "rebalance_count": 352
+    },
+    "cta_1x_full": {
+      "bars": 8761,
+      "days": 365.04,
+      "total_return_pct": 9.05,
+      "cagr_pct": 9.05,
+      "ann_vol_pct": 8.39,
+      "sharpe": 1.075,
+      "sortino": 1.296,
+      "max_drawdown_pct": 7.79,
+      "calmar": 1.163,
+      "dsr_prob": 0.6251,
+      "dsr_verdict": "MARGINAL_60",
+      "turnover": 12.35,
+      "cost_drag_pct": 0.54
+    },
+    "cta_2x_full": {
+      "bars": 8761,
+      "days": 365.04,
+      "total_return_pct": 8.47,
+      "cagr_pct": 8.47,
+      "ann_vol_pct": 8.39,
+      "sharpe": 1.01,
+      "sortino": 1.218,
+      "max_drawdown_pct": 7.81,
+      "calmar": 1.084,
+      "dsr_prob": 0.6009,
+      "dsr_verdict": "MARGINAL_60",
+      "turnover": 12.35,
+      "cost_drag_pct": 1.08
+    },
+    "cta_1x_oos": {
+      "bars": 1752,
+      "days": 73.0,
+      "total_return_pct": 2.63,
+      "cagr_pct": 13.88,
+      "ann_vol_pct": 6.59,
+      "sharpe": 2.005,
+      "sortino": 4.001,
+      "max_drawdown_pct": 2.07,
+      "calmar": 6.715,
+      "dsr_prob": 0.7405,
+      "dsr_verdict": "MARGINAL_60"
+    },
+    "cta_2x_oos": {
+      "bars": 1752,
+      "days": 73.0,
+      "total_return_pct": 2.57,
+      "cagr_pct": 13.52,
+      "ann_vol_pct": 6.59,
+      "sharpe": 1.958,
+      "sortino": 3.918,
+      "max_drawdown_pct": 2.07,
+      "calmar": 6.528,
+      "dsr_prob": 0.7319,
+      "dsr_verdict": "MARGINAL_60"
+    },
+    "subperiods": {},
+    "dual_60_carry_40_cta_1x": {
+      "correlation": -0.0063,
+      "carry": {
+        "bars": 8761,
+        "days": 365.04,
+        "total_return_pct": 14.75,
+        "cagr_pct": 14.75,
+        "ann_vol_pct": 0.1,
+        "sharpe": 135.768,
+        "sortino": 135.768,
+        "max_drawdown_pct": 0.0,
+        "calmar": 0.0,
+        "dsr_prob": 1.0,
+        "dsr_verdict": "SIGNIFICANT_95"
+      },
+      "combined": {
+        "bars": 8761,
+        "days": 365.04,
+        "total_return_pct": 12.53,
+        "cagr_pct": 12.52,
+        "ann_vol_pct": 3.36,
+        "sharpe": 3.527,
+        "sortino": 3.936,
+        "max_drawdown_pct": 2.91,
+        "calmar": 4.309,
+        "dsr_prob": 0.9993,
+        "dsr_verdict": "SIGNIFICANT_95"
+      }
+    },
+    "dual_60_carry_40_cta_under_2x_stress": {
+      "correlation": -0.006,
+      "carry": {
+        "bars": 8761,
+        "days": 365.04,
+        "total_return_pct": 14.75,
+        "cagr_pct": 14.75,
+        "ann_vol_pct": 0.1,
+        "sharpe": 135.768,
+        "sortino": 135.768,
+        "max_drawdown_pct": 0.0,
+        "calmar": 0.0,
+        "dsr_prob": 1.0,
+        "dsr_verdict": "SIGNIFICANT_95"
+      },
+      "cta_2x": {
+        "bars": 8761,
+        "days": 365.04,
+        "total_return_pct": 8.47,
+        "cagr_pct": 8.47,
+        "ann_vol_pct": 8.39,
+        "sharpe": 1.01,
+        "sortino": 1.218,
+        "max_drawdown_pct": 7.81,
+        "calmar": 1.084,
+        "dsr_prob": 0.8389,
+        "dsr_verdict": "MODERATE_80"
+      },
+      "combined": {
+        "bars": 8761,
+        "days": 365.04,
+        "total_return_pct": 12.28,
+        "cagr_pct": 12.28,
+        "ann_vol_pct": 3.36,
+        "sharpe": 3.461,
+        "sortino": 3.871,
+        "max_drawdown_pct": 2.92,
+        "calmar": 4.21,
+        "dsr_prob": 0.9992,
+        "dsr_verdict": "SIGNIFICANT_95"
+      }
+    },
+    "go_live_gates": {
+      "zero_lookahead_passed": true,
+      "cta_2x_oos_sharpe_gt_1": true,
+      "cta_2x_oos_mdd_lt_20pct": true,
+      "combined_sharpe_gt_1_3": true,
+      "combined_mdd_lt_15pct": true
+    },
+    "verdict": "PASS_FOR_PHASE3_MICRO_LIVE"
+  }
+}
