@@ -1,0 +1,487 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8" />
+<meta name="viewport" content="width=device-width, initial-scale=1" />
+<title>PerpAlpha · 3-Venue Crypto Quant Live Dashboard</title>
+<style>
+  :root {
+    --bg: #0b0f17;
+    --panel: #121826;
+    --panel-2: #182032;
+    --border: #243047;
+    --text: #e6edf7;
+    --muted: #8b9bb4;
+    --green: #10b981;
+    --red: #f43f5e;
+    --amber: #f59e0b;
+    --blue: #3b82f6;
+    --cyan: #06b6d4;
+  }
+  * { box-sizing: border-box; }
+  body {
+    margin: 0;
+    background: var(--bg);
+    color: var(--text);
+    font-family: -apple-system, BlinkMacSystemFont, "SF Pro Text", "Inter", "Segoe UI", Roboto, sans-serif;
+    font-size: 13px;
+    line-height: 1.45;
+  }
+  header {
+    position: sticky; top: 0; z-index: 20;
+    display: flex; flex-wrap: wrap; align-items: center; justify-content: space-between; gap: 12px;
+    padding: 12px 20px;
+    background: rgba(11, 15, 23, 0.92);
+    backdrop-filter: blur(8px);
+    border-bottom: 1px solid var(--border);
+  }
+  .brand { display: flex; flex-wrap: wrap; align-items: center; gap: 10px; font-weight: 700; font-size: 15px; letter-spacing: 0.3px; }
+  .dot { width: 9px; height: 9px; border-radius: 50%; background: var(--green); box-shadow: 0 0 8px var(--green); }
+  .dot.red { background: var(--red); box-shadow: 0 0 8px var(--red); }
+  .pill {
+    display: inline-flex; align-items: center; gap: 6px;
+    padding: 3px 10px; border-radius: 999px; font-size: 11px; font-weight: 600;
+    border: 1px solid var(--border); background: var(--panel-2);
+  }
+  .pill.green { color: var(--green); border-color: rgba(16,185,129,0.4); background: rgba(16,185,129,0.1); }
+  .pill.red { color: var(--red); border-color: rgba(244,63,94,0.5); background: rgba(244,63,94,0.14); }
+  .pill.amber { color: var(--amber); border-color: rgba(245,158,11,0.4); background: rgba(245,158,11,0.12); }
+  .pill.blue { color: var(--blue); border-color: rgba(59,130,246,0.4); background: rgba(59,130,246,0.12); }
+  .pill.cyan { color: var(--cyan); border-color: rgba(6,182,212,0.4); background: rgba(6,182,212,0.12); }
+  .controls { display: flex; align-items: center; gap: 8px; }
+  button {
+    cursor: pointer; border-radius: 6px; padding: 6px 12px; font-size: 12px; font-weight: 600;
+    border: 1px solid var(--border); background: var(--panel-2); color: var(--text);
+  }
+  button:hover { border-color: var(--blue); }
+  button.kill {
+    background: rgba(244,63,94,0.16); border-color: rgba(244,63,94,0.55); color: #fda4af;
+  }
+  button.kill:hover { background: var(--red); color: #fff; }
+  main { max-width: 1420px; margin: 0 auto; padding: 18px 20px 42px; display: flex; flex-direction: column; gap: 16px; }
+  .kpi-grid { display: grid; grid-template-columns: repeat(auto-fit, minmax(205px, 1fr)); gap: 12px; }
+  .card {
+    background: var(--panel); border: 1px solid var(--border); border-radius: 10px; padding: 14px 16px;
+  }
+  .kpi-label { color: var(--muted); font-size: 11px; text-transform: uppercase; letter-spacing: 0.5px; }
+  .kpi-val { font-size: 22px; font-weight: 700; margin-top: 6px; font-variant-numeric: tabular-nums; }
+  .kpi-sub { color: var(--muted); font-size: 11px; margin-top: 4px; }
+  .pos { color: var(--green); }
+  .neg { color: var(--red); }
+  .warn { color: var(--amber); }
+  .grid-2 { display: grid; grid-template-columns: 1.25fr 1fr; gap: 14px; }
+  @media (max-width: 980px) { .grid-2 { grid-template-columns: 1fr; } }
+  .card-hdr {
+    display: flex; align-items: center; justify-content: space-between; gap: 8px;
+    margin-bottom: 12px; font-weight: 600; font-size: 13px;
+  }
+  .card-hdr span.sub { color: var(--muted); font-weight: 400; font-size: 11px; }
+  table { width: 100%; border-collapse: collapse; font-variant-numeric: tabular-nums; }
+  th, td { text-align: left; padding: 7px 8px; border-bottom: 1px solid rgba(36,48,71,0.7); }
+  th { color: var(--muted); font-size: 11px; font-weight: 600; text-transform: uppercase; }
+  tr:last-child td { border-bottom: none; }
+  .num { text-align: right; }
+  .mono { font-family: ui-monospace, SFMono-Regular, Menlo, Consolas, monospace; font-size: 12px; }
+  .empty { color: var(--muted); text-align: center; padding: 18px 8px; }
+  .gates { display: flex; flex-wrap: wrap; gap: 6px; margin-top: 10px; }
+  .bar-row { display: grid; grid-template-columns: 165px 1fr 78px; align-items: center; gap: 10px; margin-bottom: 8px; }
+  .bar-track { height: 10px; background: var(--panel-2); border-radius: 5px; overflow: hidden; }
+  .bar-fill { height: 100%; border-radius: 5px; }
+  .log-list { max-height: 290px; overflow-y: auto; display: flex; flex-direction: column; gap: 6px; }
+  .log-item {
+    background: var(--panel-2); border: 1px solid rgba(36,48,71,0.8); border-radius: 6px;
+    padding: 7px 10px; display: flex; justify-content: space-between; align-items: center; gap: 10px;
+  }
+  .svg-wrap { width: 100%; height: 195px; background: var(--panel-2); border-radius: 8px; padding: 8px; }
+  footer {
+    text-align: center; color: var(--muted); font-size: 11px; padding: 8px 0 18px;
+  }
+</style>
+</head>
+<body>
+<header>
+  <div class="brand">
+    <span id="healthDot" class="dot"></span>
+    <span>PerpAlpha · 3-Venue Quant Desk</span>
+    <span id="modePill" class="pill blue">PAPER</span>
+    <span id="roPill" class="pill cyan" style="display:none">PUBLIC READ-ONLY LIVE TELEMETRY</span>
+    <span id="killPill" class="pill green">KILL_SWITCH: OFF</span>
+  </div>
+  <div class="controls">
+    <span id="utcClock" class="mono" style="color:var(--muted)">UTC --</span>
+    <button id="refreshBtn" onclick="refreshAll()">Refresh</button>
+    <button id="killBtn" class="kill" onclick="triggerKill()">Emergency KILL</button>
+  </div>
+</header>
+
+<main>
+  <section class="kpi-grid">
+    <div class="card">
+      <div class="kpi-label">Model Portfolio / Allocation</div>
+      <div id="kpiCapital" class="kpi-val">--</div>
+      <div id="kpiSplit" class="kpi-sub">60% Carry · 40% Low-Turnover CTA</div>
+    </div>
+    <div class="card">
+      <div class="kpi-label">Live Paper Soak / Reconcile</div>
+      <div id="kpiCycles" class="kpi-val">--</div>
+      <div id="kpiReconcile" class="kpi-sub">Waiting for SQLite WAL</div>
+    </div>
+    <div class="card">
+      <div class="kpi-label">Feed Health / Warnings</div>
+      <div id="kpiErrors" class="kpi-val">--</div>
+      <div id="kpiErrSub" class="kpi-sub">FUNDING_FETCH_ERROR: 0</div>
+    </div>
+    <div class="card">
+      <div class="kpi-label">Live Carry Opportunities</div>
+      <div id="kpiOpps" class="kpi-val">--</div>
+      <div id="kpiOppsSub" class="kpi-sub">Max Spread --</div>
+    </div>
+    <div class="card">
+      <div class="kpi-label">365d Real 2× Stress CAGR</div>
+      <div id="kpiBtCagr" class="kpi-val">--</div>
+      <div id="kpiBtSharpe" class="kpi-sub">Sharpe -- · BTC --</div>
+    </div>
+    <div class="card">
+      <div class="kpi-label">365d Real 2× Stress Max DD</div>
+      <div id="kpiBtMdd" class="kpi-val">--</div>
+      <div id="kpiBtVerdict" class="kpi-sub">Go-Live Gate --</div>
+    </div>
+  </section>
+
+  <section class="grid-2">
+    <div class="card">
+      <div class="card-hdr">
+        <span>Live Soak Telemetry (Last 60 Cycles · Max Cross-Venue Spread APY %)</span>
+        <span id="seriesInfo" class="sub">Auto-refresh 10s</span>
+      </div>
+      <div id="soakChart" class="svg-wrap"></div>
+    </div>
+
+    <div class="card">
+      <div class="card-hdr">
+        <span>365-Day Real 3-Venue Backtest (2× Red-Team Friction)</span>
+        <span id="btWindow" class="sub">Binance + Bybit + OKX</span>
+      </div>
+      <div id="btBars"></div>
+      <div id="btGates" class="gates"></div>
+    </div>
+  </section>
+
+  <section class="grid-2">
+    <div class="card">
+      <div class="card-hdr">
+        <span>Live 3-Venue Funding Rate Matrix (Annualized APY %)</span>
+        <span class="sub">Binance · Bybit · OKX sorted by cross-venue spread</span>
+      </div>
+      <table>
+        <thead>
+          <tr><th>Symbol</th><th class="num">Mark $</th><th class="num">Binance</th><th class="num">Bybit</th><th class="num">OKX</th><th class="num">Spread APY</th></tr>
+        </thead>
+        <tbody id="matrixBody"><tr><td colspan="6" class="empty">Loading live funding quotes...</td></tr></tbody>
+      </table>
+    </div>
+
+    <div class="card">
+      <div class="card-hdr">
+        <span>Eligible Carry Trades (&gt; Entry Hurdle) & Risk Guardrails</span>
+        <span id="ctaVer" class="sub">--</span>
+      </div>
+      <table style="margin-bottom:14px">
+        <thead>
+          <tr><th>Symbol</th><th>Mode</th><th>Long → Short</th><th class="num">Net APY</th></tr>
+        </thead>
+        <tbody id="oppsBody"><tr><td colspan="4" class="empty">Waiting for funding spreads above 10–12% net APY hurdle</td></tr></tbody>
+      </table>
+      <table>
+        <tbody id="riskBody"><tr><td class="empty">Loading risk profile...</td></tr></tbody>
+      </table>
+    </div>
+  </section>
+
+  <section class="grid-2">
+    <div class="card">
+      <div class="card-hdr">
+        <span>Active Carry Pairs & Recent Orders (SQLite WAL)</span>
+        <span id="pairCount" class="sub">0 active pairs</span>
+      </div>
+      <table>
+        <thead>
+          <tr><th>Symbol</th><th>Venue</th><th>Side</th><th>Status</th><th class="num">Qty</th><th class="num">Avg Px</th></tr>
+        </thead>
+        <tbody id="ordersBody"><tr><td colspan="6" class="empty">Paper telemetry mode — zero real-money orders placed</td></tr></tbody>
+      </table>
+    </div>
+
+    <div class="card">
+      <div class="card-hdr">
+        <span>Live Reconciler & Audit Event Stream</span>
+        <span id="eventCount" class="sub">--</span>
+      </div>
+      <div id="eventsList" class="log-list"></div>
+    </div>
+  </section>
+</main>
+
+<footer>
+  PerpAlpha Open-Source Quantitative Research & Paper Telemetry Dashboard · No Financial Advice · Strict Read-Only Public View
+</footer>
+
+<script>
+function fmtPct(v, showSign=true) {
+  if (v === null || v === undefined || Number.isNaN(Number(v))) return "--";
+  const n = Number(v);
+  return (showSign && n > 0 ? "+" : "") + n.toFixed(2) + "%";
+}
+function esc(s) {
+  return String(s ?? "").replace(/[&<>"']/g, c => ({"&":"&amp;","<":"&lt;",">":"&gt;","\"":"&quot;","'":"&#39;"}[c]));
+}
+
+function renderSoakChart(series) {
+  const el = document.getElementById("soakChart");
+  if (!series || series.length === 0) {
+    el.innerHTML = '<div class="empty" style="padding-top:68px">Waiting for daemon RUNNER_CYCLE telemetry...</div>';
+    return;
+  }
+  const w = 680, h = 175, padL = 42, padR = 14, padT = 14, padB = 24;
+  const maxY = Math.max(15, ...series.map(d => Number(d.top_net_apy_pct || 0) * 1.15));
+  const stepX = series.length > 1 ? (w - padL - padR) / (series.length - 1) : 0;
+
+  const pts = series.map((d, i) => {
+    const x = padL + i * stepX;
+    const y = h - padB - (Math.max(0, Number(d.top_net_apy_pct || 0)) / maxY) * (h - padT - padB);
+    return { x, y, ok: d.reconcile_ok, apy: d.top_net_apy_pct, cyc: d.cycle };
+  });
+  const linePath = pts.map((p, i) => `${i === 0 ? "M" : "L"}${p.x.toFixed(1)},${p.y.toFixed(1)}`).join(" ");
+  const areaPath = `${linePath} L${pts[pts.length-1].x.toFixed(1)},${(h-padB).toFixed(1)} L${pts[0].x.toFixed(1)},${(h-padB).toFixed(1)} Z`;
+
+  const gridLines = [0, 0.5, 1].map(frac => {
+    const y = h - padB - frac * (h - padT - padB);
+    const val = (frac * maxY).toFixed(0) + "%";
+    return `<line x1="${padL}" y1="${y.toFixed(1)}" x2="${w-padR}" y2="${y.toFixed(1)}" stroke="#243047" stroke-dasharray="3,3"/>` +
+           `<text x="${padL-6}" y="${(y+4).toFixed(1)}" fill="#8b9bb4" font-size="10" text-anchor="end">${val}</text>`;
+  }).join("");
+
+  const dots = pts.map(p =>
+    `<circle cx="${p.x.toFixed(1)}" cy="${p.y.toFixed(1)}" r="2.8" fill="${p.ok ? '#10b981' : '#f43f5e'}">` +
+    `<title>Cycle #${p.cyc} | Spread/Carry APY: ${p.apy}% | Reconcile OK: ${p.ok}</title></circle>`
+  ).join("");
+
+  el.innerHTML = `<svg viewBox="0 0 ${w} ${h}" width="100%" height="100%" preserveAspectRatio="none">
+    ${gridLines}
+    <path d="${areaPath}" fill="rgba(16,185,129,0.12)" />
+    <path d="${linePath}" fill="none" stroke="#10b981" stroke-width="2" />
+    ${dots}
+    <text x="${padL}" y="${h-5}" fill="#8b9bb4" font-size="10">Cycle #${pts[0].cyc}</text>
+    <text x="${w-padR}" y="${h-5}" fill="#8b9bb4" font-size="10" text-anchor="end">Cycle #${pts[pts.length-1].cyc} (Green = Reconcile OK)</text>
+  </svg>`;
+}
+
+function renderBacktest(bt) {
+  const barsEl = document.getElementById("btBars");
+  const gatesEl = document.getElementById("btGates");
+  if (!bt) {
+    barsEl.innerHTML = '<div class="empty">No backtest JSON found in .runtime/ or docs/evidence/</div>';
+    gatesEl.innerHTML = "";
+    return;
+  }
+  const win = bt.window_utc || {};
+  document.getElementById("btWindow").textContent = `${(win.start||"").slice(0,10)} ~ ${(win.end||"").slice(0,10)} (${(win.symbols||[]).length} coins)`;
+
+  const btc = ((bt.benchmarks || {}).BTC_buy_and_hold || {}).cagr_pct ?? 0;
+  const ew = ((bt.benchmarks || {}).EW12_buy_and_hold || {}).cagr_pct ?? 0;
+  const cta = (bt.cta_2x_full || {}).cagr_pct ?? 0;
+  const carry = (((bt.dual_60_carry_40_cta_under_2x_stress || {}).carry || {}).cagr_pct) ?? 0;
+  const comb = (((bt.dual_60_carry_40_cta_under_2x_stress || {}).combined || {}).cagr_pct) ?? 0;
+
+  const items = [
+    { name: "Dual-Engine (2× Stress)", val: comb, color: "#10b981" },
+    { name: "3-Venue Carry Engine", val: carry, color: "#06b6d4" },
+    { name: "CTA v4.1 (2× Stress)", val: cta, color: "#3b82f6" },
+    { name: "BTC Buy & Hold", val: btc, color: "#f43f5e" },
+    { name: "15-Coin Equal Weight", val: ew, color: "#fb7185" },
+  ];
+  const maxAbs = Math.max(20, ...items.map(x => Math.abs(x.val)));
+  barsEl.innerHTML = items.map(x => {
+    const pct = Math.min(100, (Math.abs(x.val) / maxAbs) * 100);
+    return `<div class="bar-row">
+      <span style="color:var(--muted);font-size:12px">${esc(x.name)}</span>
+      <div class="bar-track"><div class="bar-fill" style="width:${pct.toFixed(1)}%;background:${x.color}"></div></div>
+      <span class="num mono ${x.val>=0?'pos':'neg'}">${fmtPct(x.val)}</span>
+    </div>`;
+  }).join("");
+
+  const gates = bt.go_live_gates || {};
+  gatesEl.innerHTML = Object.entries(gates).map(([k, ok]) =>
+    `<span class="pill ${ok ? 'green' : 'red'}">${ok ? '✓' : '✕'} ${esc(k)}</span>`
+  ).join("");
+}
+
+async function fetchOverviewData() {
+  const isStaticHost = window.location.hostname.endsWith("github.io") || window.location.protocol === "file:";
+  const urls = isStaticHost ? ["./data/overview.json", "/api/overview"] : ["/api/overview", "./data/overview.json"];
+  for (const url of urls) {
+    try {
+      const res = await fetch(url, { cache: "no-store" });
+      if (res.ok) return await res.json();
+    } catch (_e) {}
+  }
+  throw new Error("Unable to load overview telemetry JSON");
+}
+
+async function refreshAll() {
+  try {
+    const d = await fetchOverviewData();
+
+    document.getElementById("utcClock").textContent = "UTC " + (d.server_utc || "--").replace("T", " ").replace("+00:00", "");
+    const modePill = document.getElementById("modePill");
+    modePill.textContent = d.mode || "PAPER";
+    modePill.className = "pill " + (d.mode === "LIVE" ? "amber" : "blue");
+
+    // Hide emergency KILL button in public read-only showcase mode
+    document.getElementById("roPill").style.display = d.read_only ? "inline-flex" : "none";
+    document.getElementById("killBtn").style.display = d.read_only ? "none" : "inline-block";
+
+    const ks = d.kill_switch || {};
+    const killPill = document.getElementById("killPill");
+    const dot = document.getElementById("healthDot");
+    killPill.textContent = ks.active ? "KILL_SWITCH: ENGAGED" : "KILL_SWITCH: OFF";
+    killPill.className = "pill " + (ks.active ? "red" : "green");
+    dot.className = "dot" + (ks.active ? " red" : "");
+
+    const pf = d.portfolio || {};
+    const cap = Number(pf.total_capital_usd || 30000);
+    const budget = pf.strategy_budget || {};
+    document.getElementById("kpiCapital").textContent = "$" + cap.toLocaleString();
+    document.getElementById("kpiSplit").textContent =
+      `Carry ${Math.round((budget.carry_engine||0.6)*100)}% · CTA ${Math.round((budget.cta_engine||0.4)*100)}% (Paper Model)`;
+
+    const soak = d.soak || {};
+    const lc = soak.latest_cycle || {};
+    document.getElementById("kpiCycles").textContent = `${soak.total_events || 0} cycles`;
+    document.getElementById("kpiCycles").className = "kpi-val " + (lc.reconcile_ok === false ? "neg" : "pos");
+    document.getElementById("kpiReconcile").textContent =
+      soak.db_exists ? `Reconcile: ${lc.reconcile_ok === false ? "DRIFT" : "OK"} · ${(lc.ts_utc||"").slice(11,19)} UTC` : "Static evidence preview";
+
+    const errs = Number(soak.error_events || 0);
+    document.getElementById("kpiErrors").textContent = String(errs);
+    document.getElementById("kpiErrors").className = "kpi-val " + (errs > 0 ? "warn" : "pos");
+    document.getElementById("kpiErrSub").textContent = `FUNDING_FETCH_ERROR: ${soak.funding_fetch_errors || 0}`;
+
+    const opps = d.carry_opportunities || [];
+    const fmat = d.funding_matrix || [];
+    document.getElementById("kpiOpps").textContent = `${opps.length} active`;
+    document.getElementById("kpiOppsSub").textContent =
+      opps.length ? `Top Net APY ${fmtPct(opps[0].net_apy_on_capital_pct)} (${opps[0].symbol})`
+      : (fmat.length ? `Max live spread ${fmtPct(fmat[0].spread_apy, false)} (${fmat[0].symbol})` : "Monitoring 3 venues");
+
+    const bt = d.backtest_report;
+    if (bt) {
+      const comb = (bt.dual_60_carry_40_cta_under_2x_stress || {}).combined || {};
+      const btc = (bt.benchmarks || {}).BTC_buy_and_hold || {};
+      document.getElementById("kpiBtCagr").textContent = fmtPct(comb.cagr_pct);
+      document.getElementById("kpiBtCagr").className = "kpi-val " + ((comb.cagr_pct||0) >= 0 ? "pos" : "neg");
+      document.getElementById("kpiBtSharpe").textContent = `Sharpe ${comb.sharpe ?? "--"} · BTC ${fmtPct(btc.cagr_pct)}`;
+      document.getElementById("kpiBtMdd").textContent = fmtPct(-(comb.max_drawdown_pct || 0), false);
+      document.getElementById("kpiBtVerdict").textContent = bt.verdict || "--";
+    }
+
+    renderSoakChart(soak.cycle_series || []);
+    renderBacktest(bt);
+
+    const matrixBody = document.getElementById("matrixBody");
+    if (!fmat.length) {
+      matrixBody.innerHTML = '<tr><td colspan="6" class="empty">Waiting for next 60s 3-venue funding snapshot...</td></tr>';
+    } else {
+      matrixBody.innerHTML = fmat.map(r => `<tr>
+        <td class="mono">${esc(r.symbol)}</td>
+        <td class="num mono">${r.mark_price ? Number(r.mark_price).toLocaleString(undefined,{maximumFractionDigits:4}) : "--"}</td>
+        <td class="num mono ${(r.binance_apy??0)>=0?'pos':'neg'}">${fmtPct(r.binance_apy)}</td>
+        <td class="num mono ${(r.bybit_apy??0)>=0?'pos':'neg'}">${fmtPct(r.bybit_apy)}</td>
+        <td class="num mono ${(r.okx_apy??0)>=0?'pos':'neg'}">${fmtPct(r.okx_apy)}</td>
+        <td class="num mono" style="color:var(--cyan)">${fmtPct(r.spread_apy, false)}</td>
+      </tr>`).join("");
+    }
+
+    const oppsBody = document.getElementById("oppsBody");
+    if (!opps.length) {
+      oppsBody.innerHTML = '<tr><td colspan="4" class="empty">No cross-venue spread exceeds 10–12% net APY hurdle right now (idle capital earns USDT flex yield)</td></tr>';
+    } else {
+      oppsBody.innerHTML = opps.map(o => `<tr>
+        <td class="mono">${esc(o.symbol)}</td>
+        <td><span class="pill blue">${esc(o.mode)}</span></td>
+        <td class="mono">${esc(o.long_venue)} → ${esc(o.short_venue)}</td>
+        <td class="num mono pos">${fmtPct(o.net_apy_on_capital_pct)}</td>
+      </tr>`).join("");
+    }
+
+    const rk = d.risk || {};
+    const cta = d.cta_config || {};
+    const va = pf.venue_allocation || {};
+    document.getElementById("ctaVer").textContent = cta.frozen_version || "cta_v4.1";
+    document.getElementById("riskBody").innerHTML = [
+      ["3-Venue Split", `Binance ${Math.round((va.binance||0.34)*100)}% / Bybit ${Math.round((va.bybit||0.33)*100)}% / OKX ${Math.round((va.okx||0.33)*100)}%`],
+      ["Daily Drawdown Breaker", `${rk.max_daily_drawdown_pct ?? 3.5}%`],
+      ["Leverage Hard Caps (CTA / Carry)", `<= ${rk.cta_hard_leverage_cap ?? 2.0}× / <= ${rk.carry_leg_leverage_cap ?? 3.0}×`],
+      ["Venue MMR Guard", `${Math.round((rk.margin_health_warning_mmr ?? 0.45)*100)}% auto-deleverage`],
+      ["CTA Cadence & Vol Target", `Every ${cta.rebalance_bars ?? 24}h · ${Math.round((cta.target_vol_ann ?? 0.22)*100)}% ann vol`],
+      ["Withdrawal Scope Audit", rk.require_no_withdrawal_scope !== false ? "ENABLED (Fail-Closed)" : "OFF"],
+    ].map(([k,v]) => `<tr><td style="color:var(--muted)">${esc(k)}</td><td class="num mono">${esc(v)}</td></tr>`).join("");
+
+    const pairs = d.active_carry_pairs || [];
+    const orders = d.recent_orders || [];
+    document.getElementById("pairCount").textContent = `${pairs.length} active pairs · ${orders.length} orders`;
+    const ordersBody = document.getElementById("ordersBody");
+    if (!orders.length && !pairs.length) {
+      ordersBody.innerHTML = '<tr><td colspan="6" class="empty">Paper telemetry mode — zero real-money orders placed</td></tr>';
+    } else {
+      ordersBody.innerHTML = orders.slice(0, 10).map(o => `<tr>
+        <td class="mono">${esc(o.symbol)}</td>
+        <td>${esc(o.venue)}</td>
+        <td class="${o.side==='BUY'?'pos':'neg'}">${esc(o.side)}</td>
+        <td><span class="pill">${esc(o.status)}</span></td>
+        <td class="num mono">${o.filled_qty}/${o.quantity}</td>
+        <td class="num mono">${o.avg_fill_price || "--"}</td>
+      </tr>`).join("");
+    }
+
+    const evs = d.recent_events || [];
+    document.getElementById("eventCount").textContent = `Latest ${evs.length} events`;
+    const evList = document.getElementById("eventsList");
+    evList.innerHTML = evs.length ? evs.slice(0, 20).map(e => {
+      const p = e.payload || {};
+      const detail = e.event_type === "RUNNER_CYCLE"
+        ? `Cycle #${p.cycle ?? "?"} · reconcile=${p.reconcile_ok} · matrix=${(p.funding_matrix||[]).length} · opps=${(p.eligible_carry_opps||[]).length}`
+        : JSON.stringify(p).slice(0, 90);
+      return `<div class="log-item">
+        <div>
+          <span class="pill ${e.severity==='INFO'?'green':'amber'}">${esc(e.event_type)}</span>
+          <span class="mono" style="margin-left:6px;color:var(--text)">${esc(detail)}</span>
+        </div>
+        <span class="mono" style="color:var(--muted);white-space:nowrap">${esc((e.ts_utc||"").slice(11,19))}</span>
+      </div>`;
+    }).join("") : '<div class="empty">No live SQLite events yet</div>';
+  } catch (err) {
+    console.error("Dashboard refresh failed:", err);
+  }
+}
+
+async function triggerKill() {
+  const ans = window.prompt("Type KILL to engage global KILL_SWITCH (blocks new opens; cannot be undone from Web UI):");
+  if (!ans || ans.trim().toUpperCase() !== "KILL") return;
+  const res = await fetch("/api/kill", {
+    method: "POST",
+    headers: { "Content-Type": "application/json" },
+    body: JSON.stringify({ confirm: "KILL" }),
+  });
+  const out = await res.json();
+  if (out.ok) {
+    alert("KILL_SWITCH engaged.");
+    refreshAll();
+  }
+}
+
+refreshAll();
+setInterval(refreshAll, 10000);
+</script>
+</body>
+</html>
